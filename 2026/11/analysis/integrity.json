@@ -1,0 +1,5047 @@
+{
+  "seed": 20261127,
+  "perm_reps": 10000,
+  "contract": [
+    {
+      "id": "C-rows-dim_country",
+      "source": "DICTIONARY overview",
+      "claim": "dim_country has 32 rows",
+      "holds": true,
+      "observed": 32
+    },
+    {
+      "id": "C-rows-dim_date",
+      "source": "DICTIONARY overview",
+      "claim": "dim_date has 28 rows",
+      "holds": true,
+      "observed": 28
+    },
+    {
+      "id": "C-rows-dim_health_system",
+      "source": "DICTIONARY overview",
+      "claim": "dim_health_system has 212 rows",
+      "holds": true,
+      "observed": 212
+    },
+    {
+      "id": "C-rows-fact_health_performance",
+      "source": "DICTIONARY overview",
+      "claim": "fact_health_performance has 5,936 rows",
+      "holds": true,
+      "observed": 5936
+    },
+    {
+      "id": "C-rows-fact_workforce",
+      "source": "DICTIONARY overview",
+      "claim": "fact_workforce has 1,484 rows",
+      "holds": true,
+      "observed": 1484
+    },
+    {
+      "id": "C-pk-dim_country",
+      "source": "DICTIONARY overview",
+      "claim": "dim_country.country_id is the primary key",
+      "holds": true,
+      "observed": {
+        "unique": true,
+        "contiguous_1_to_n": true
+      }
+    },
+    {
+      "id": "C-pk-dim_date",
+      "source": "DICTIONARY overview",
+      "claim": "dim_date.date_id is the primary key",
+      "holds": true,
+      "observed": {
+        "unique": true,
+        "contiguous_1_to_n": true
+      }
+    },
+    {
+      "id": "C-pk-dim_health_system",
+      "source": "DICTIONARY overview",
+      "claim": "dim_health_system.system_id is the primary key",
+      "holds": true,
+      "observed": {
+        "unique": true,
+        "contiguous_1_to_n": true
+      }
+    },
+    {
+      "id": "C-pk-fact_health_performance",
+      "source": "DICTIONARY overview",
+      "claim": "fact_health_performance.perf_id is the primary key",
+      "holds": true,
+      "observed": {
+        "unique": true,
+        "contiguous_1_to_n": true
+      }
+    },
+    {
+      "id": "C-pk-fact_workforce",
+      "source": "DICTIONARY overview",
+      "claim": "fact_workforce.workforce_id is the primary key",
+      "holds": true,
+      "observed": {
+        "unique": true,
+        "contiguous_1_to_n": true
+      }
+    },
+    {
+      "id": "C-cols-dim_country",
+      "source": "DICTIONARY column tables",
+      "claim": "dim_country columns are exactly as documented",
+      "holds": true,
+      "observed": {
+        "missing": [],
+        "undocumented": []
+      }
+    },
+    {
+      "id": "C-cols-dim_date",
+      "source": "DICTIONARY column tables",
+      "claim": "dim_date columns are exactly as documented",
+      "holds": true,
+      "observed": {
+        "missing": [],
+        "undocumented": []
+      }
+    },
+    {
+      "id": "C-cols-dim_health_system",
+      "source": "DICTIONARY column tables",
+      "claim": "dim_health_system columns are exactly as documented",
+      "holds": true,
+      "observed": {
+        "missing": [],
+        "undocumented": []
+      }
+    },
+    {
+      "id": "C-cols-fact_health_performance",
+      "source": "DICTIONARY column tables",
+      "claim": "fact_health_performance columns are exactly as documented",
+      "holds": true,
+      "observed": {
+        "missing": [],
+        "undocumented": []
+      }
+    },
+    {
+      "id": "C-cols-fact_workforce",
+      "source": "DICTIONARY column tables",
+      "claim": "fact_workforce columns are exactly as documented",
+      "holds": true,
+      "observed": {
+        "missing": [],
+        "undocumented": []
+      }
+    },
+    {
+      "id": "C-nulls",
+      "source": "DICTIONARY (no column marked nullable)",
+      "claim": "no nulls in any table",
+      "holds": true,
+      "observed": {
+        "dim_country": 0,
+        "dim_date": 0,
+        "dim_health_system": 0,
+        "fact_health_performance": 0,
+        "fact_workforce": 0
+      }
+    },
+    {
+      "id": "C-dups",
+      "source": "implied by the stated grains",
+      "claim": "no exact duplicate rows",
+      "holds": true,
+      "observed": {
+        "dim_country": 0,
+        "dim_date": 0,
+        "dim_health_system": 0,
+        "fact_health_performance": 0,
+        "fact_workforce": 0
+      }
+    },
+    {
+      "id": "C-fk",
+      "source": "DICTIONARY relationships",
+      "claim": "six active many-to-one relationships, no orphans",
+      "holds": true,
+      "observed": {
+        "fact_health_performance.system_id": 0,
+        "fact_health_performance.country_id": 0,
+        "fact_health_performance.date_id": 0,
+        "fact_workforce.system_id": 0,
+        "fact_workforce.country_id": 0,
+        "fact_workforce.date_id": 0
+      }
+    },
+    {
+      "id": "C-path",
+      "source": "DICTIONARY relationships / BRIEF 'How the Tables Relate'",
+      "claim": "both paths to dim_country always give the same country",
+      "holds": true,
+      "observed": {
+        "fact_health_performance": 0,
+        "fact_workforce": 0
+      }
+    },
+    {
+      "id": "C-grain-perf",
+      "source": "DICTIONARY grain",
+      "claim": "one row per region per quarter, 212 x 28 complete",
+      "holds": true,
+      "observed": {
+        "distinct_pairs": 5936,
+        "expected": 5936,
+        "max_rows_per_pair": 1
+      }
+    },
+    {
+      "id": "C-grain-wf",
+      "source": "DICTIONARY grain",
+      "claim": "one row per region per survey year, 212 x 7 complete",
+      "holds": true,
+      "observed": {
+        "distinct_pairs": 1484,
+        "expected": 1484,
+        "max_rows_per_pair": 1
+      }
+    },
+    {
+      "id": "C-wf-q4",
+      "source": "DICTIONARY / BRIEF",
+      "claim": "fact_workforce.date_id is always Q4 of survey_year",
+      "holds": true,
+      "observed": {
+        "exceptions": 0,
+        "survey_years": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024
+        ]
+      }
+    },
+    {
+      "id": "C-date",
+      "source": "DICTIONARY dim_date / 'sorts correctly as text'",
+      "claim": "dim_date is internally consistent and covers 2018-01-01 to 2024-12-31",
+      "holds": true,
+      "observed": {
+        "year_mismatch": 0,
+        "quarter_mismatch": 0,
+        "label_mismatch": 0,
+        "end_before_start": 0,
+        "end_not_quarter_end": 0,
+        "gaps_or_overlaps": 0,
+        "label_sorts_chronologically": true,
+        "scope_start": "2018-01-01",
+        "scope_end": "2024-12-31"
+      }
+    },
+    {
+      "id": "C-fy",
+      "source": "DICTIONARY dim_date",
+      "claim": "uk_fiscal_year is the April-to-March year",
+      "holds": true,
+      "observed": 0
+    },
+    {
+      "id": "C-phase",
+      "source": "DICTIONARY pandemic phases",
+      "claim": "phase boundaries exactly as documented",
+      "holds": true,
+      "observed": {
+        "Acute Pandemic": [
+          "2020 Q2",
+          "2021 Q3",
+          6
+        ],
+        "Post-Pandemic": [
+          "2023 Q1",
+          "2024 Q4",
+          8
+        ],
+        "Pre-Pandemic": [
+          "2018 Q1",
+          "2020 Q1",
+          9
+        ],
+        "Recovery": [
+          "2021 Q4",
+          "2022 Q4",
+          5
+        ]
+      }
+    },
+    {
+      "id": "C-acute",
+      "source": "DICTIONARY dim_date",
+      "claim": "is_acute_pandemic is TRUE for exactly 2020 Q2 - 2021 Q3",
+      "holds": true,
+      "observed": {
+        "n": 6,
+        "quarters": [
+          "2020 Q2",
+          "2020 Q3",
+          "2020 Q4",
+          "2021 Q1",
+          "2021 Q2",
+          "2021 Q3"
+        ]
+      }
+    },
+    {
+      "id": "C-group-who",
+      "source": "DICTIONARY country groups",
+      "claim": "who_region membership exactly as documented",
+      "holds": true,
+      "observed": {
+        "differs": {}
+      }
+    },
+    {
+      "id": "C-group-income",
+      "source": "DICTIONARY country groups",
+      "claim": "income_group membership exactly as documented",
+      "holds": true,
+      "observed": {
+        "differs": {}
+      }
+    },
+    {
+      "id": "C-group-model",
+      "source": "DICTIONARY country groups",
+      "claim": "healthcare_model membership exactly as documented",
+      "holds": true,
+      "observed": {
+        "differs": {}
+      }
+    },
+    {
+      "id": "C-group-eu",
+      "source": "DICTIONARY EU and OECD membership",
+      "claim": "10 EU members exactly as documented, United Kingdom not among them",
+      "holds": true,
+      "observed": {
+        "eu_members": [
+          "Austria",
+          "Denmark",
+          "Finland",
+          "France",
+          "Germany",
+          "Ireland",
+          "Italy",
+          "Netherlands",
+          "Spain",
+          "Sweden"
+        ],
+        "uk_is_eu": false
+      }
+    },
+    {
+      "id": "C-group-oecd",
+      "source": "DICTIONARY EU and OECD membership",
+      "claim": "21 OECD members, 11 non-members as documented",
+      "holds": true,
+      "observed": {
+        "oecd_members": 21,
+        "not_oecd": [
+          "Brazil",
+          "China",
+          "Egypt",
+          "Ethiopia",
+          "India",
+          "Kenya",
+          "Malawi",
+          "Nigeria",
+          "Rwanda",
+          "South Africa",
+          "Uganda"
+        ]
+      }
+    },
+    {
+      "id": "C-rpc",
+      "source": "DICTIONARY 'Regions per country'",
+      "claim": "12/8/4 regions per country as documented",
+      "holds": true,
+      "observed": {
+        "4": 13,
+        "8": 17,
+        "12": 2
+      }
+    },
+    {
+      "id": "C-areamix",
+      "source": "DICTIONARY 'area_type cycles ... so every country has the same mix'",
+      "claim": "every country has an equal count of all four area types",
+      "holds": true,
+      "observed": {
+        "countries_with_unequal_mix": 0,
+        "per_type_totals": {
+          "Metropolitan": 53,
+          "Urban": 53,
+          "Mixed": 53,
+          "Rural": 53
+        }
+      }
+    },
+    {
+      "id": "C-code",
+      "source": "DICTIONARY 'codes such as GBR-R03'",
+      "claim": "system_code is iso3 + -R + two-digit ordinal",
+      "holds": true,
+      "observed": 0
+    },
+    {
+      "id": "C-pop",
+      "source": "DICTIONARY 'population_thousands ... fictional split of the country's real population'",
+      "claim": "region populations sum to the country population within 1%",
+      "holds": true,
+      "observed": {
+        "max_abs_pct_dev": 0.0015,
+        "worst": "United Kingdom",
+        "countries_over_1pct": 0
+      }
+    },
+    {
+      "id": "C-hosp-within",
+      "source": "DICTIONARY 'hospitals_count ... consistent with its population and the country's beds per 1,000'",
+      "claim": "within a country, hospitals_count is exactly proportional to population x beds per 1,000 (CV < 0.06 per country)",
+      "holds": true,
+      "observed": {
+        "max_within_country_cv": 0.049046,
+        "countries_over_cv_0_06": 0,
+        "note": "residual variation is integer rounding of hospitals_count"
+      }
+    },
+    {
+      "id": "C-hosp-across",
+      "source": "DICTIONARY (same sentence), read as a cross-country statement",
+      "claim": "the implied beds-per-hospital is the same constant in every country",
+      "holds": false,
+      "observed": {
+        "r_pooled": 0.724157,
+        "p_pooled": 0.0,
+        "beds_per_hospital_min": {
+          "country": "Mexico",
+          "value": 26.859
+        },
+        "beds_per_hospital_max": {
+          "country": "Austria",
+          "value": 256.431
+        },
+        "max_over_min": 9.547,
+        "median": 134.29,
+        "per_country": {
+          "Mexico": 26.859,
+          "India": 32.777,
+          "Nigeria": 39.518,
+          "Kenya": 49.698,
+          "Uganda": 58.467,
+          "Brazil": 69.372,
+          "Ethiopia": 71.37,
+          "Australia": 72.109,
+          "Finland": 84.03,
+          "New Zealand": 84.607,
+          "Malawi": 95.286,
+          "Netherlands": 106.97,
+          "Egypt": 107.615,
+          "South Africa": 112.361,
+          "Switzerland": 125.368,
+          "France": 125.97,
+          "United States": 142.61,
+          "United Kingdom": 144.026,
+          "Canada": 148.896,
+          "Ireland": 153.112,
+          "T\u00fcrkiye": 156.173,
+          "Rwanda": 159.382,
+          "South Korea": 163.924,
+          "China": 169.143,
+          "Spain": 170.174,
+          "Japan": 188.8,
+          "Italy": 193.093,
+          "Norway": 202.523,
+          "Germany": 226.26,
+          "Sweden": 234.059,
+          "Denmark": 251.676,
+          "Austria": 256.431
+        },
+        "consequence": "hospitals_count is comparable within a country and not across them: any hospitals-per-million or beds-per-hospital ranking inherits an undocumented per-country divisor spanning this range"
+      }
+    },
+    {
+      "id": "C-decimals",
+      "source": "DICTIONARY 'Decimals' column",
+      "claim": "every measure carries its declared precision",
+      "holds": true,
+      "observed": "all exact"
+    },
+    {
+      "id": "C-ranges",
+      "source": "DICTIONARY units (percent 0-100, index 0-100, rates non-negative)",
+      "claim": "every measure sits inside its declared domain",
+      "holds": true,
+      "observed": {
+        "icu_occupancy_pct": 0,
+        "ed_4hr_pct": 0,
+        "readmission_30d_pct": 0,
+        "cardiovascular_prevalence_pct": 0,
+        "diabetes_prevalence_pct": 0,
+        "respiratory_illness_pct": 0,
+        "vacancy_rate_pct": 0,
+        "international_recruit_pct": 0,
+        "burnout_index": 0,
+        "nonneg_measures": 0
+      }
+    },
+    {
+      "id": "C-excess-negative",
+      "source": "DICTIONARY 'can be negative'",
+      "claim": "excess_mortality_per_100k takes negative values, as documented",
+      "holds": true,
+      "observed": {
+        "negative_rows": 1148,
+        "min": -15.5,
+        "max": 100.1
+      }
+    }
+  ],
+  "contract_summary": {
+    "claims": 40,
+    "holds": 39,
+    "fails": [
+      "C-hosp-across"
+    ]
+  },
+  "frames": {
+    "perf_rows": 5936,
+    "wf_rows": 1484,
+    "countries": 32,
+    "regions": 212,
+    "quarters": 28
+  },
+  "declared_nulls": {
+    "D1_area_type_no_gradient": {
+      "claim": "rates carry no urban or rural gradient (DICTIONARY dim_health_system.area_type)",
+      "test": "one value per region (mean over all periods), country mean removed, area_type permuted within country over 10,000 reps - the grain the label lives at",
+      "per_measure": {
+        "beds_per_1000": {
+          "eta2_region_level_within_country": 0.004588,
+          "null_mean": 0.016186,
+          "perm_p": 0.8418,
+          "n_regions": 212,
+          "spread_across_area_types": 0.065721,
+          "group_means": {
+            "Metropolitan": 3.763443,
+            "Mixed": 3.709515,
+            "Rural": 3.775236,
+            "Urban": 3.733571
+          },
+          "max_abs_country_demeaned_group_mean": 0.035927,
+          "residual_sd_across_regions": 0.380437,
+          "mde_amplitude_at_212_regions": 0.200057,
+          "observed_over_mde": 0.1796
+        },
+        "icu_occupancy_pct": {
+          "eta2_region_level_within_country": 0.010485,
+          "null_mean": 0.016827,
+          "perm_p": 0.6037,
+          "n_regions": 212,
+          "spread_across_area_types": 0.54535,
+          "group_means": {
+            "Metropolitan": 74.645822,
+            "Mixed": 75.163208,
+            "Rural": 75.191173,
+            "Urban": 75.040027
+          },
+          "max_abs_country_demeaned_group_mean": 0.364235,
+          "residual_sd_across_regions": 2.132484,
+          "mde_amplitude_at_212_regions": 1.12139,
+          "observed_over_mde": 0.3248
+        },
+        "ed_4hr_pct": {
+          "eta2_region_level_within_country": 0.023626,
+          "null_mean": 0.017022,
+          "perm_p": 0.2472,
+          "n_regions": 212,
+          "spread_across_area_types": 0.996563,
+          "group_means": {
+            "Metropolitan": 74.492385,
+            "Mixed": 74.146563,
+            "Rural": 73.90155,
+            "Urban": 74.898113
+          },
+          "max_abs_country_demeaned_group_mean": 0.53846,
+          "residual_sd_across_regions": 2.446156,
+          "mde_amplitude_at_212_regions": 1.286339,
+          "observed_over_mde": 0.4186
+        },
+        "elective_wait_weeks": {
+          "eta2_region_level_within_country": 0.010494,
+          "null_mean": 0.016933,
+          "perm_p": 0.6031,
+          "n_regions": 212,
+          "spread_across_area_types": 0.319879,
+          "group_means": {
+            "Metropolitan": 12.518935,
+            "Mixed": 12.474528,
+            "Rural": 12.199057,
+            "Urban": 12.296159
+          },
+          "max_abs_country_demeaned_group_mean": 0.173113,
+          "residual_sd_across_regions": 1.273556,
+          "mde_amplitude_at_212_regions": 0.669714,
+          "observed_over_mde": 0.2585
+        },
+        "excess_mortality_per_100k": {
+          "eta2_region_level_within_country": 0.021464,
+          "null_mean": 0.016949,
+          "perm_p": 0.2875,
+          "n_regions": 212,
+          "spread_across_area_types": 0.387871,
+          "group_means": {
+            "Metropolitan": 11.306267,
+            "Mixed": 11.123652,
+            "Rural": 11.415027,
+            "Urban": 11.511523
+          },
+          "max_abs_country_demeaned_group_mean": 0.215465,
+          "residual_sd_across_regions": 0.985505,
+          "mde_amplitude_at_212_regions": 0.518239,
+          "observed_over_mde": 0.4158
+        },
+        "mortality_per_1000": {
+          "eta2_region_level_within_country": 0.013444,
+          "null_mean": 0.016893,
+          "perm_p": 0.4951,
+          "n_regions": 212,
+          "spread_across_area_types": 0.096503,
+          "group_means": {
+            "Metropolitan": 8.708652,
+            "Mixed": 8.654461,
+            "Rural": 8.61215,
+            "Urban": 8.687439
+          },
+          "max_abs_country_demeaned_group_mean": 0.053526,
+          "residual_sd_across_regions": 0.315019,
+          "mde_amplitude_at_212_regions": 0.165656,
+          "observed_over_mde": 0.3231
+        },
+        "readmission_30d_pct": {
+          "eta2_region_level_within_country": 0.039948,
+          "null_mean": 0.016629,
+          "perm_p": 0.0632,
+          "n_regions": 212,
+          "spread_across_area_types": 0.75465,
+          "group_means": {
+            "Metropolitan": 12.901482,
+            "Mixed": 13.119205,
+            "Rural": 13.656132,
+            "Urban": 13.294407
+          },
+          "max_abs_country_demeaned_group_mean": 0.413325,
+          "residual_sd_across_regions": 1.385471,
+          "mde_amplitude_at_212_regions": 0.728565,
+          "observed_over_mde": 0.5673
+        },
+        "avg_length_of_stay_days": {
+          "eta2_region_level_within_country": 0.007239,
+          "null_mean": 0.016518,
+          "perm_p": 0.731,
+          "n_regions": 212,
+          "spread_across_area_types": 0.098248,
+          "group_means": {
+            "Metropolitan": 7.287466,
+            "Mixed": 7.385714,
+            "Rural": 7.330121,
+            "Urban": 7.302493
+          },
+          "max_abs_country_demeaned_group_mean": 0.059265,
+          "residual_sd_across_regions": 0.441566,
+          "mde_amplitude_at_212_regions": 0.232203,
+          "observed_over_mde": 0.2552
+        },
+        "cardiovascular_prevalence_pct": {
+          "eta2_region_level_within_country": 0.000734,
+          "null_mean": 0.016284,
+          "perm_p": 0.9867,
+          "n_regions": 212,
+          "spread_across_area_types": 0.024549,
+          "group_means": {
+            "Metropolitan": 9.011968,
+            "Mixed": 9.00746,
+            "Rural": 9.016712,
+            "Urban": 9.032008
+          },
+          "max_abs_country_demeaned_group_mean": 0.014971,
+          "residual_sd_across_regions": 0.341864,
+          "mde_amplitude_at_212_regions": 0.179773,
+          "observed_over_mde": 0.0833
+        },
+        "diabetes_prevalence_pct": {
+          "eta2_region_level_within_country": 0.02176,
+          "null_mean": 0.016393,
+          "perm_p": 0.2618,
+          "n_regions": 212,
+          "spread_across_area_types": 0.135822,
+          "group_means": {
+            "Metropolitan": 7.344488,
+            "Mixed": 7.359865,
+            "Rural": 7.26715,
+            "Urban": 7.402972
+          },
+          "max_abs_country_demeaned_group_mean": 0.076469,
+          "residual_sd_across_regions": 0.333499,
+          "mde_amplitude_at_212_regions": 0.175374,
+          "observed_over_mde": 0.436
+        },
+        "cancer_incidence_per_100k": {
+          "eta2_region_level_within_country": 0.016206,
+          "null_mean": 0.016274,
+          "perm_p": 0.4037,
+          "n_regions": 212,
+          "spread_across_area_types": 7.608962,
+          "group_means": {
+            "Metropolitan": 545.948383,
+            "Mixed": 541.843261,
+            "Rural": 549.452224,
+            "Urban": 546.330391
+          },
+          "max_abs_country_demeaned_group_mean": 4.050303,
+          "residual_sd_across_regions": 21.297131,
+          "mde_amplitude_at_212_regions": 11.199333,
+          "observed_over_mde": 0.3617
+        },
+        "respiratory_illness_pct": {
+          "eta2_region_level_within_country": 0.061863,
+          "null_mean": 0.016552,
+          "perm_p": 0.0112,
+          "n_regions": 212,
+          "spread_across_area_types": 0.286894,
+          "group_means": {
+            "Metropolitan": 9.219367,
+            "Mixed": 9.262264,
+            "Rural": 9.50626,
+            "Urban": 9.422204
+          },
+          "max_abs_country_demeaned_group_mean": 0.153737,
+          "residual_sd_across_regions": 0.469843,
+          "mde_amplitude_at_212_regions": 0.247072,
+          "observed_over_mde": 0.6222
+        },
+        "health_spend_per_capita_usd": {
+          "eta2_region_level_within_country": 0.020731,
+          "null_mean": 0.016081,
+          "perm_p": 0.2759,
+          "n_regions": 212,
+          "spread_across_area_types": 69.809299,
+          "group_means": {
+            "Metropolitan": 4728.319407,
+            "Mixed": 4777.548518,
+            "Rural": 4741.904987,
+            "Urban": 4798.128706
+          },
+          "max_abs_country_demeaned_group_mean": 36.653302,
+          "residual_sd_across_regions": 193.311138,
+          "mde_amplitude_at_212_regions": 101.654812,
+          "observed_over_mde": 0.3606
+        },
+        "doctors_per_1000": {
+          "eta2_region_level_within_country": 0.003124,
+          "null_mean": 0.016204,
+          "perm_p": 0.9014,
+          "n_regions": 212,
+          "spread_across_area_types": 0.027197,
+          "group_means": {
+            "Metropolitan": 3.060081,
+            "Mixed": 3.040701,
+            "Rural": 3.05345,
+            "Urban": 3.032884
+          },
+          "max_abs_country_demeaned_group_mean": 0.013895,
+          "residual_sd_across_regions": 0.190536,
+          "mde_amplitude_at_212_regions": 0.100196,
+          "observed_over_mde": 0.1387
+        },
+        "nurses_per_1000": {
+          "eta2_region_level_within_country": 0.019806,
+          "null_mean": 0.016136,
+          "perm_p": 0.2964,
+          "n_regions": 212,
+          "spread_across_area_types": 0.21469,
+          "group_means": {
+            "Metropolitan": 9.257332,
+            "Mixed": 9.042642,
+            "Rural": 9.061402,
+            "Urban": 9.055445
+          },
+          "max_abs_country_demeaned_group_mean": 0.153127,
+          "residual_sd_across_regions": 0.63153,
+          "mde_amplitude_at_212_regions": 0.332097,
+          "observed_over_mde": 0.4611
+        },
+        "vacancy_rate_pct": {
+          "eta2_region_level_within_country": 0.025267,
+          "null_mean": 0.017162,
+          "perm_p": 0.2183,
+          "n_regions": 212,
+          "spread_across_area_types": 0.537736,
+          "group_means": {
+            "Metropolitan": 8.916981,
+            "Mixed": 8.495687,
+            "Rural": 8.699191,
+            "Urban": 8.379245
+          },
+          "max_abs_country_demeaned_group_mean": 0.294205,
+          "residual_sd_across_regions": 1.291768,
+          "mde_amplitude_at_212_regions": 0.679291,
+          "observed_over_mde": 0.4331
+        },
+        "burnout_index": {
+          "eta2_region_level_within_country": 0.02931,
+          "null_mean": 0.016617,
+          "perm_p": 0.1513,
+          "n_regions": 212,
+          "spread_across_area_types": 1.116442,
+          "group_means": {
+            "Metropolitan": 65.863881,
+            "Mixed": 64.914555,
+            "Rural": 65.262534,
+            "Urban": 64.747439
+          },
+          "max_abs_country_demeaned_group_mean": 0.666779,
+          "residual_sd_across_regions": 2.50277,
+          "mde_amplitude_at_212_regions": 1.316109,
+          "observed_over_mde": 0.5066
+        },
+        "international_recruit_pct": {
+          "eta2_region_level_within_country": 0.030095,
+          "null_mean": 0.015982,
+          "perm_p": 0.1322,
+          "n_regions": 212,
+          "spread_across_area_types": 0.97655,
+          "group_means": {
+            "Metropolitan": 15.750135,
+            "Mixed": 16.53558,
+            "Rural": 15.895418,
+            "Urban": 15.55903
+          },
+          "max_abs_country_demeaned_group_mean": 0.600539,
+          "residual_sd_across_regions": 2.118635,
+          "mde_amplitude_at_212_regions": 1.114108,
+          "observed_over_mde": 0.539
+        }
+      },
+      "max_eta2": 0.061863,
+      "min_perm_p": 0.0112,
+      "bonferroni_alpha": 0.00277778,
+      "measures_with_p_below_0_05": [
+        "respiratory_illness_pct"
+      ],
+      "measures_surviving_bonferroni": [],
+      "largest_detectable_gradient_missed": {
+        "beds_per_1000": {
+          "mde": 0.200057,
+          "observed": 0.035927
+        },
+        "icu_occupancy_pct": {
+          "mde": 1.12139,
+          "observed": 0.364235
+        },
+        "ed_4hr_pct": {
+          "mde": 1.286339,
+          "observed": 0.53846
+        },
+        "elective_wait_weeks": {
+          "mde": 0.669714,
+          "observed": 0.173113
+        },
+        "excess_mortality_per_100k": {
+          "mde": 0.518239,
+          "observed": 0.215465
+        },
+        "mortality_per_1000": {
+          "mde": 0.165656,
+          "observed": 0.053526
+        },
+        "readmission_30d_pct": {
+          "mde": 0.728565,
+          "observed": 0.413325
+        },
+        "avg_length_of_stay_days": {
+          "mde": 0.232203,
+          "observed": 0.059265
+        },
+        "cardiovascular_prevalence_pct": {
+          "mde": 0.179773,
+          "observed": 0.014971
+        },
+        "diabetes_prevalence_pct": {
+          "mde": 0.175374,
+          "observed": 0.076469
+        },
+        "cancer_incidence_per_100k": {
+          "mde": 11.199333,
+          "observed": 4.050303
+        },
+        "respiratory_illness_pct": {
+          "mde": 0.247072,
+          "observed": 0.153737
+        },
+        "health_spend_per_capita_usd": {
+          "mde": 101.654812,
+          "observed": 36.653302
+        },
+        "doctors_per_1000": {
+          "mde": 0.100196,
+          "observed": 0.013895
+        },
+        "nurses_per_1000": {
+          "mde": 0.332097,
+          "observed": 0.153127
+        },
+        "vacancy_rate_pct": {
+          "mde": 0.679291,
+          "observed": 0.294205
+        },
+        "burnout_index": {
+          "mde": 1.316109,
+          "observed": 0.666779
+        },
+        "international_recruit_pct": {
+          "mde": 1.114108,
+          "observed": 0.600539
+        }
+      },
+      "verdict_note": "the row-level version of this test - permuting area_type across all 5,936 region-quarters instead of across 212 regions within country - reported 11 of 18 measures in violation at eta-squared below 0.024. The difference is entirely the clustering, and it is the same error this month's thesis is about."
+    },
+    "D1b_positive_control": {
+      "claim": "area_type DOES set the region's share of population and hospitals",
+      "test": "identical test and null to D1, on the two columns the archive says area_type drives",
+      "per_measure": {
+        "population_thousands": {
+          "eta2_region_level_within_country": 0.107193,
+          "null_mean": 0.018801,
+          "perm_p": 0.0,
+          "mean_ratio_to_rural": {
+            "Metropolitan": 4.0,
+            "Mixed": 2.0,
+            "Rural": 1.0,
+            "Urban": 3.0
+          }
+        },
+        "hospitals_count": {
+          "eta2_region_level_within_country": 0.076958,
+          "null_mean": 0.018818,
+          "perm_p": 0.0,
+          "mean_ratio_to_rural": {
+            "Metropolitan": 4.0,
+            "Mixed": 2.0,
+            "Rural": 1.0,
+            "Urban": 3.0
+          }
+        }
+      }
+    },
+    "D2_no_seasonality": {
+      "claim": "the quarterly series have no seasonal (winter) pattern by design (DICTIONARY fact_health_performance.date_id)",
+      "test": "centred 4-quarter moving average over each country's full 28-quarter series, tested only on the quarters whose whole window lies inside one phase (2018 Q3 - 2019 Q2 and 2023 Q3 - 2024 Q2), quarter-of-year permuted within country-era blocks of four over 10,000 reps",
+      "interior_windows": {
+        "pre": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "post": [
+          23,
+          24,
+          25,
+          26
+        ]
+      },
+      "per_measure": {
+        "beds_per_1000": {
+          "eta2": 0.004951,
+          "null_mean": 0.014627,
+          "perm_p": 0.8022,
+          "n_country_quarters": 256,
+          "seasonal_factors": {
+            "1": 0.000999,
+            "2": -0.001954,
+            "3": -0.002853,
+            "4": 0.001644
+          },
+          "max_abs_seasonal_factor": 0.002853,
+          "measure_sd": 3.019696,
+          "max_seasonal_factor_as_pct_of_sd": 0.094,
+          "detrended_residual_sd": 0.027102,
+          "mde_amplitude": 0.012624,
+          "mde_as_pct_of_sd": 0.418,
+          "observed_over_mde": 0.226,
+          "per_era": {
+            "pre": {
+              "quarters": [
+                "2018 Q3",
+                "2018 Q4",
+                "2019 Q1",
+                "2019 Q2"
+              ],
+              "eta2": 0.00815,
+              "null_mean": 0.029888,
+              "perm_p": 0.8631,
+              "factors": {
+                "1": -0.000924,
+                "2": -0.001875,
+                "3": 0.001348,
+                "4": 0.005309
+              }
+            },
+            "post": {
+              "quarters": [
+                "2023 Q3",
+                "2023 Q4",
+                "2024 Q1",
+                "2024 Q2"
+              ],
+              "eta2": 0.024,
+              "null_mean": 0.028424,
+              "perm_p": 0.4781,
+              "factors": {
+                "1": 0.002923,
+                "2": -0.002033,
+                "3": -0.007054,
+                "4": -0.002021
+              }
+            }
+          },
+          "factors_by_year": {
+            "2018": {
+              "3": 0.001348,
+              "4": 0.005309
+            },
+            "2019": {
+              "1": -0.000924,
+              "2": -0.001875
+            },
+            "2023": {
+              "3": -0.007054,
+              "4": -0.002021
+            },
+            "2024": {
+              "1": 0.002923,
+              "2": -0.002033
+            }
+          }
+        },
+        "icu_occupancy_pct": {
+          "eta2": 0.007843,
+          "null_mean": 0.014353,
+          "perm_p": 0.6535,
+          "n_country_quarters": 256,
+          "seasonal_factors": {
+            "1": -0.064225,
+            "2": -0.179045,
+            "3": -0.061076,
+            "4": 0.122933
+          },
+          "max_abs_seasonal_factor": 0.179045,
+          "measure_sd": 7.88802,
+          "max_seasonal_factor_as_pct_of_sd": 2.27,
+          "detrended_residual_sd": 1.223715,
+          "mde_amplitude": 0.570017,
+          "mde_as_pct_of_sd": 7.226,
+          "observed_over_mde": 0.3141,
+          "per_era": {
+            "pre": {
+              "quarters": [
+                "2018 Q3",
+                "2018 Q4",
+                "2019 Q1",
+                "2019 Q2"
+              ],
+              "eta2": 0.012568,
+              "null_mean": 0.028723,
+              "perm_p": 0.7318,
+              "factors": {
+                "1": 0.11779,
+                "2": -0.230387,
+                "3": 0.028434,
+                "4": 0.079427
+              }
+            },
+            "post": {
+              "quarters": [
+                "2023 Q3",
+                "2023 Q4",
+                "2024 Q1",
+                "2024 Q2"
+              ],
+              "eta2": 0.015814,
+              "null_mean": 0.029125,
+              "perm_p": 0.6668,
+              "factors": {
+                "1": -0.24624,
+                "2": -0.127702,
+                "3": -0.150586,
+                "4": 0.166439
+              }
+            }
+          },
+          "factors_by_year": {
+            "2018": {
+              "3": 0.028434,
+              "4": 0.079427
+            },
+            "2019": {
+              "1": 0.11779,
+              "2": -0.230387
+            },
+            "2023": {
+              "3": -0.150586,
+              "4": 0.166439
+            },
+            "2024": {
+              "1": -0.24624,
+              "2": -0.127702
+            }
+          }
+        },
+        "ed_4hr_pct": {
+          "eta2": 0.011095,
+          "null_mean": 0.01495,
+          "perm_p": 0.5393,
+          "n_country_quarters": 256,
+          "seasonal_factors": {
+            "1": -0.074976,
+            "2": -0.011792,
+            "3": 0.116862,
+            "4": 0.114803
+          },
+          "max_abs_seasonal_factor": 0.116862,
+          "measure_sd": 9.984504,
+          "max_seasonal_factor_as_pct_of_sd": 1.17,
+          "detrended_residual_sd": 0.78652,
+          "mde_amplitude": 0.366368,
+          "mde_as_pct_of_sd": 3.669,
+          "observed_over_mde": 0.319,
+          "per_era": {
+            "pre": {
+              "quarters": [
+                "2018 Q3",
+                "2018 Q4",
+                "2019 Q1",
+                "2019 Q2"
+              ],
+              "eta2": 0.026125,
+              "null_mean": 0.029681,
+              "perm_p": 0.4572,
+              "factors": {
+                "1": 0.03929,
+                "2": -0.223991,
+                "3": 0.027083,
+                "4": 0.045931
+              }
+            },
+            "post": {
+              "quarters": [
+                "2023 Q3",
+                "2023 Q4",
+                "2024 Q1",
+                "2024 Q2"
+              ],
+              "eta2": 0.038296,
+              "null_mean": 0.030215,
+              "perm_p": 0.2892,
+              "factors": {
+                "1": -0.189242,
+                "2": 0.200407,
+                "3": 0.206641,
+                "4": 0.183675
+              }
+            }
+          },
+          "factors_by_year": {
+            "2018": {
+              "3": 0.027083,
+              "4": 0.045931
+            },
+            "2019": {
+              "1": 0.03929,
+              "2": -0.223991
+            },
+            "2023": {
+              "3": 0.206641,
+              "4": 0.183675
+            },
+            "2024": {
+              "1": -0.189242,
+              "2": 0.200407
+            }
+          }
+        },
+        "elective_wait_weeks": {
+          "eta2": 0.003864,
+          "null_mean": 0.014887,
+          "perm_p": 0.8617,
+          "n_country_quarters": 256,
+          "seasonal_factors": {
+            "1": -0.020833,
+            "2": 0.03304,
+            "3": 0.004899,
+            "4": -0.013281
+          },
+          "max_abs_seasonal_factor": 0.03304,
+          "measure_sd": 4.680485,
+          "max_seasonal_factor_as_pct_of_sd": 0.706,
+          "detrended_residual_sd": 0.334462,
+          "mde_amplitude": 0.155795,
+          "mde_as_pct_of_sd": 3.329,
+          "observed_over_mde": 0.2121,
+          "per_era": {
+            "pre": {
+              "quarters": [
+                "2018 Q3",
+                "2018 Q4",
+                "2019 Q1",
+                "2019 Q2"
+              ],
+              "eta2": 0.003589,
+              "null_mean": 0.029341,
+              "perm_p": 0.9492,
+              "factors": {
+                "1": 0.010254,
+                "2": -0.013509,
+                "3": 0.011442,
+                "4": 0.035612
+              }
+            },
+            "post": {
+              "quarters": [
+                "2023 Q3",
+                "2023 Q4",
+                "2024 Q1",
+                "2024 Q2"
+              ],
+              "eta2": 0.022684,
+              "null_mean": 0.029774,
+              "perm_p": 0.5248,
+              "factors": {
+                "1": -0.051921,
+                "2": 0.07959,
+                "3": -0.001644,
+                "4": -0.062174
+              }
+            }
+          },
+          "factors_by_year": {
+            "2018": {
+              "3": 0.011442,
+              "4": 0.035612
+            },
+            "2019": {
+              "1": 0.010254,
+              "2": -0.013509
+            },
+            "2023": {
+              "3": -0.001644,
+              "4": -0.062174
+            },
+            "2024": {
+              "1": -0.051921,
+              "2": 0.07959
+            }
+          }
+        },
+        "excess_mortality_per_100k": {
+          "eta2": 0.055951,
+          "null_mean": 0.015362,
+          "perm_p": 0.0086,
+          "n_country_quarters": 256,
+          "seasonal_factors": {
+            "1": -0.048657,
+            "2": -0.489559,
+            "3": -0.341089,
+            "4": 0.694678
+          },
+          "max_abs_seasonal_factor": 0.694678,
+          "measure_sd": 14.279504,
+          "max_seasonal_factor_as_pct_of_sd": 4.865,
+          "detrended_residual_sd": 1.932375,
+          "mde_amplitude": 0.900118,
+          "mde_as_pct_of_sd": 6.304,
+          "observed_over_mde": 0.7718,
+          "per_era": {
+            "pre": {
+              "quarters": [
+                "2018 Q3",
+                "2018 Q4",
+                "2019 Q1",
+                "2019 Q2"
+              ],
+              "eta2": 0.010665,
+              "null_mean": 0.029183,
+              "perm_p": 0.7848,
+              "factors": {
+                "1": 0.036149,
+                "2": -0.075488,
+                "3": 0.153044,
+                "4": -0.01569
+              }
+            },
+            "post": {
+              "quarters": [
+                "2023 Q3",
+                "2023 Q4",
+                "2024 Q1",
+                "2024 Q2"
+              ],
+              "eta2": 0.127527,
+              "null_mean": 0.031109,
+              "perm_p": 0.0041,
+              "factors": {
+                "1": -0.133464,
+                "2": -0.90363,
+                "3": -0.835221,
+                "4": 1.405046
+              }
+            }
+          },
+          "factors_by_year": {
+            "2018": {
+              "3": 0.153044,
+              "4": -0.01569
+            },
+            "2019": {
+              "1": 0.036149,
+              "2": -0.075488
+            },
+            "2023": {
+              "3": -0.835221,
+              "4": 1.405046
+            },
+            "2024": {
+              "1": -0.133464,
+              "2": -0.90363
+            }
+          }
+        },
+        "mortality_per_1000": {
+          "eta2": 0.074933,
+          "null_mean": 0.015245,
+          "perm_p": 0.0015,
+          "n_country_quarters": 256,
+          "seasonal_factors": {
+            "1": -0.013631,
+            "2": -0.015675,
+            "3": -0.024023,
+            "4": 0.042026
+          },
+          "max_abs_seasonal_factor": 0.042026,
+          "measure_sd": 1.914786,
+          "max_seasonal_factor_as_pct_of_sd": 2.195,
+          "detrended_residual_sd": 0.095848,
+          "mde_amplitude": 0.044647,
+          "mde_as_pct_of_sd": 2.332,
+          "observed_over_mde": 0.9413,
+          "per_era": {
+            "pre": {
+              "quarters": [
+                "2018 Q3",
+                "2018 Q4",
+                "2019 Q1",
+                "2019 Q2"
+              ],
+              "eta2": 0.007623,
+              "null_mean": 0.030166,
+              "perm_p": 0.8634,
+              "factors": {
+                "1": -0.009748,
+                "2": 0.00098,
+                "3": 0.002708,
+                "4": 0.001551
+              }
+            },
+            "post": {
+              "quarters": [
+                "2023 Q3",
+                "2023 Q4",
+                "2024 Q1",
+                "2024 Q2"
+              ],
+              "eta2": 0.177589,
+              "null_mean": 0.031026,
+              "perm_p": 0.0004,
+              "factors": {
+                "1": -0.017515,
+                "2": -0.032329,
+                "3": -0.050754,
+                "4": 0.082502
+              }
+            }
+          },
+          "factors_by_year": {
+            "2018": {
+              "3": 0.002708,
+              "4": 0.001551
+            },
+            "2019": {
+              "1": -0.009748,
+              "2": 0.00098
+            },
+            "2023": {
+              "3": -0.050754,
+              "4": 0.082502
+            },
+            "2024": {
+              "1": -0.017515,
+              "2": -0.032329
+            }
+          }
+        },
+        "readmission_30d_pct": {
+          "eta2": 0.011174,
+          "null_mean": 0.014473,
+          "perm_p": 0.5081,
+          "n_country_quarters": 256,
+          "seasonal_factors": {
+            "1": 0.018734,
+            "2": -0.006193,
+            "3": -0.080314,
+            "4": 0.026742
+          },
+          "max_abs_seasonal_factor": 0.080314,
+          "measure_sd": 1.969344,
+          "max_seasonal_factor_as_pct_of_sd": 4.078,
+          "detrended_residual_sd": 0.400288,
+          "mde_amplitude": 0.186458,
+          "mde_as_pct_of_sd": 9.468,
+          "observed_over_mde": 0.4307,
+          "per_era": {
+            "pre": {
+              "quarters": [
+                "2018 Q3",
+                "2018 Q4",
+                "2019 Q1",
+                "2019 Q2"
+              ],
+              "eta2": 0.048477,
+              "null_mean": 0.030179,
+              "perm_p": 0.1853,
+              "factors": {
+                "1": -0.004883,
+                "2": 0.014404,
+                "3": -0.143457,
+                "4": 0.111458
+              }
+            },
+            "post": {
+              "quarters": [
+                "2023 Q3",
+                "2023 Q4",
+                "2024 Q1",
+                "2024 Q2"
+              ],
+              "eta2": 0.008893,
+              "null_mean": 0.029097,
+              "perm_p": 0.8248,
+              "factors": {
+                "1": 0.04235,
+                "2": -0.02679,
+                "3": -0.017171,
+                "4": -0.057975
+              }
+            }
+          },
+          "factors_by_year": {
+            "2018": {
+              "3": -0.143457,
+              "4": 0.111458
+            },
+            "2019": {
+              "1": -0.004883,
+              "2": 0.014404
+            },
+            "2023": {
+              "3": -0.017171,
+              "4": -0.057975
+            },
+            "2024": {
+              "1": 0.04235,
+              "2": -0.02679
+            }
+          }
+        },
+        "avg_length_of_stay_days": {
+          "eta2": 0.009505,
+          "null_mean": 0.014932,
+          "perm_p": 0.6055,
+          "n_country_quarters": 256,
+          "seasonal_factors": {
+            "1": 0.010042,
+            "2": -0.007137,
+            "3": -0.024723,
+            "4": -0.001912
+          },
+          "max_abs_seasonal_factor": 0.024723,
+          "measure_sd": 3.19638,
+          "max_seasonal_factor_as_pct_of_sd": 0.773,
+          "detrended_residual_sd": 0.128557,
+          "mde_amplitude": 0.059883,
+          "mde_as_pct_of_sd": 1.873,
+          "observed_over_mde": 0.4129,
+          "per_era": {
+            "pre": {
+              "quarters": [
+                "2018 Q3",
+                "2018 Q4",
+                "2019 Q1",
+                "2019 Q2"
+              ],
+              "eta2": 0.013884,
+              "null_mean": 0.029321,
+              "perm_p": 0.7152,
+              "factors": {
+                "1": -0.002393,
+                "2": 0.013721,
+                "3": -0.014307,
+                "4": -0.020671
+              }
+            },
+            "post": {
+              "quarters": [
+                "2023 Q3",
+                "2023 Q4",
+                "2024 Q1",
+                "2024 Q2"
+              ],
+              "eta2": 0.032399,
+              "null_mean": 0.030106,
+              "perm_p": 0.3722,
+              "factors": {
+                "1": 0.022477,
+                "2": -0.027995,
+                "3": -0.03514,
+                "4": 0.016846
+              }
+            }
+          },
+          "factors_by_year": {
+            "2018": {
+              "3": -0.014307,
+              "4": -0.020671
+            },
+            "2019": {
+              "1": -0.002393,
+              "2": 0.013721
+            },
+            "2023": {
+              "3": -0.03514,
+              "4": 0.016846
+            },
+            "2024": {
+              "1": 0.022477,
+              "2": -0.027995
+            }
+          }
+        },
+        "cardiovascular_prevalence_pct": {
+          "eta2": 0.009931,
+          "null_mean": 0.014975,
+          "perm_p": 0.5823,
+          "n_country_quarters": 256,
+          "seasonal_factors": {
+            "1": -0.010062,
+            "2": 0.00632,
+            "3": -7.3e-05,
+            "4": -0.002118
+          },
+          "max_abs_seasonal_factor": 0.010062,
+          "measure_sd": 3.049969,
+          "max_seasonal_factor_as_pct_of_sd": 0.33,
+          "detrended_residual_sd": 0.058815,
+          "mde_amplitude": 0.027397,
+          "mde_as_pct_of_sd": 0.898,
+          "observed_over_mde": 0.3673,
+          "per_era": {
+            "pre": {
+              "quarters": [
+                "2018 Q3",
+                "2018 Q4",
+                "2019 Q1",
+                "2019 Q2"
+              ],
+              "eta2": 0.059183,
+              "null_mean": 0.029886,
+              "perm_p": 0.1109,
+              "factors": {
+                "1": -0.01667,
+                "2": 0.023792,
+                "3": -0.002671,
+                "4": -0.00541
+              }
+            },
+            "post": {
+              "quarters": [
+                "2023 Q3",
+                "2023 Q4",
+                "2024 Q1",
+                "2024 Q2"
+              ],
+              "eta2": 0.009014,
+              "null_mean": 0.03004,
+              "perm_p": 0.8275,
+              "factors": {
+                "1": -0.003454,
+                "2": -0.011152,
+                "3": 0.002524,
+                "4": 0.001175
+              }
+            }
+          },
+          "factors_by_year": {
+            "2018": {
+              "3": -0.002671,
+              "4": -0.00541
+            },
+            "2019": {
+              "1": -0.01667,
+              "2": 0.023792
+            },
+            "2023": {
+              "3": 0.002524,
+              "4": 0.001175
+            },
+            "2024": {
+              "1": -0.003454,
+              "2": -0.011152
+            }
+          }
+        },
+        "diabetes_prevalence_pct": {
+          "eta2": 0.006368,
+          "null_mean": 0.014853,
+          "perm_p": 0.7365,
+          "n_country_quarters": 256,
+          "seasonal_factors": {
+            "1": -0.006012,
+            "2": 0.001617,
+            "3": 0.005638,
+            "4": 0.002765
+          },
+          "max_abs_seasonal_factor": 0.006012,
+          "measure_sd": 3.457473,
+          "max_seasonal_factor_as_pct_of_sd": 0.174,
+          "detrended_residual_sd": 0.054073,
+          "mde_amplitude": 0.025187,
+          "mde_as_pct_of_sd": 0.728,
+          "observed_over_mde": 0.2387,
+          "per_era": {
+            "pre": {
+              "quarters": [
+                "2018 Q3",
+                "2018 Q4",
+                "2019 Q1",
+                "2019 Q2"
+              ],
+              "eta2": 0.023639,
+              "null_mean": 0.029961,
+              "perm_p": 0.5083,
+              "factors": {
+                "1": -0.001517,
+                "2": -0.003853,
+                "3": 0.014772,
+                "4": -0.008252
+              }
+            },
+            "post": {
+              "quarters": [
+                "2023 Q3",
+                "2023 Q4",
+                "2024 Q1",
+                "2024 Q2"
+              ],
+              "eta2": 0.033521,
+              "null_mean": 0.029419,
+              "perm_p": 0.3361,
+              "factors": {
+                "1": -0.010508,
+                "2": 0.007087,
+                "3": -0.003496,
+                "4": 0.013783
+              }
+            }
+          },
+          "factors_by_year": {
+            "2018": {
+              "3": 0.014772,
+              "4": -0.008252
+            },
+            "2019": {
+              "1": -0.001517,
+              "2": -0.003853
+            },
+            "2023": {
+              "3": -0.003496,
+              "4": 0.013783
+            },
+            "2024": {
+              "1": -0.010508,
+              "2": 0.007087
+            }
+          }
+        },
+        "cancer_incidence_per_100k": {
+          "eta2": 0.001048,
+          "null_mean": 0.014911,
+          "perm_p": 0.9762,
+          "n_country_quarters": 256,
+          "seasonal_factors": {
+            "1": -0.066699,
+            "2": -0.122087,
+            "3": 0.004785,
+            "4": 0.046232
+          },
+          "max_abs_seasonal_factor": 0.122087,
+          "measure_sd": 244.248919,
+          "max_seasonal_factor_as_pct_of_sd": 0.05,
+          "detrended_residual_sd": 2.003815,
+          "mde_amplitude": 0.933395,
+          "mde_as_pct_of_sd": 0.382,
+          "observed_over_mde": 0.1308,
+          "per_era": {
+            "pre": {
+              "quarters": [
+                "2018 Q3",
+                "2018 Q4",
+                "2019 Q1",
+                "2019 Q2"
+              ],
+              "eta2": 0.026138,
+              "null_mean": 0.030129,
+              "perm_p": 0.4632,
+              "factors": {
+                "1": -0.230794,
+                "2": -0.194987,
+                "3": 0.635482,
+                "4": -0.035384
+              }
+            },
+            "post": {
+              "quarters": [
+                "2023 Q3",
+                "2023 Q4",
+                "2024 Q1",
+                "2024 Q2"
+              ],
+              "eta2": 0.027885,
+              "null_mean": 0.029698,
+              "perm_p": 0.4272,
+              "factors": {
+                "1": 0.097396,
+                "2": -0.049186,
+                "3": -0.625911,
+                "4": 0.127848
+              }
+            }
+          },
+          "factors_by_year": {
+            "2018": {
+              "3": 0.635482,
+              "4": -0.035384
+            },
+            "2019": {
+              "1": -0.230794,
+              "2": -0.194987
+            },
+            "2023": {
+              "3": -0.625911,
+              "4": 0.127848
+            },
+            "2024": {
+              "1": 0.097396,
+              "2": -0.049186
+            }
+          }
+        },
+        "respiratory_illness_pct": {
+          "eta2": 0.019067,
+          "null_mean": 0.014512,
+          "perm_p": 0.2698,
+          "n_country_quarters": 256,
+          "seasonal_factors": {
+            "1": -0.006092,
+            "2": -0.010037,
+            "3": 0.032504,
+            "4": -0.009836
+          },
+          "max_abs_seasonal_factor": 0.032504,
+          "measure_sd": 1.597839,
+          "max_seasonal_factor_as_pct_of_sd": 2.034,
+          "detrended_residual_sd": 0.129825,
+          "mde_amplitude": 0.060474,
+          "mde_as_pct_of_sd": 3.785,
+          "observed_over_mde": 0.5375,
+          "per_era": {
+            "pre": {
+              "quarters": [
+                "2018 Q3",
+                "2018 Q4",
+                "2019 Q1",
+                "2019 Q2"
+              ],
+              "eta2": 0.040897,
+              "null_mean": 0.029153,
+              "perm_p": 0.2408,
+              "factors": {
+                "1": 0.00113,
+                "2": -0.007031,
+                "3": 0.041854,
+                "4": -0.029831
+              }
+            },
+            "post": {
+              "quarters": [
+                "2023 Q3",
+                "2023 Q4",
+                "2024 Q1",
+                "2024 Q2"
+              ],
+              "eta2": 0.014185,
+              "null_mean": 0.029132,
+              "perm_p": 0.7012,
+              "factors": {
+                "1": -0.013314,
+                "2": -0.013044,
+                "3": 0.023154,
+                "4": 0.01016
+              }
+            }
+          },
+          "factors_by_year": {
+            "2018": {
+              "3": 0.041854,
+              "4": -0.029831
+            },
+            "2019": {
+              "1": 0.00113,
+              "2": -0.007031
+            },
+            "2023": {
+              "3": 0.023154,
+              "4": 0.01016
+            },
+            "2024": {
+              "1": -0.013314,
+              "2": -0.013044
+            }
+          }
+        },
+        "health_spend_per_capita_usd": {
+          "eta2": 0.007269,
+          "null_mean": 0.014724,
+          "perm_p": 0.6918,
+          "n_country_quarters": 256,
+          "seasonal_factors": {
+            "1": 0.367025,
+            "2": 2.475179,
+            "3": -3.503499,
+            "4": 1.489746
+          },
+          "max_abs_seasonal_factor": 3.503499,
+          "measure_sd": 3331.709153,
+          "max_seasonal_factor_as_pct_of_sd": 0.105,
+          "detrended_residual_sd": 26.65837,
+          "mde_amplitude": 12.417712,
+          "mde_as_pct_of_sd": 0.373,
+          "observed_over_mde": 0.2821,
+          "per_era": {
+            "pre": {
+              "quarters": [
+                "2018 Q3",
+                "2018 Q4",
+                "2019 Q1",
+                "2019 Q2"
+              ],
+              "eta2": 0.003871,
+              "null_mean": 0.028998,
+              "perm_p": 0.9416,
+              "factors": {
+                "1": -0.158366,
+                "2": -0.927572,
+                "3": -1.971029,
+                "4": 2.638184
+              }
+            },
+            "post": {
+              "quarters": [
+                "2023 Q3",
+                "2023 Q4",
+                "2024 Q1",
+                "2024 Q2"
+              ],
+              "eta2": 0.0226,
+              "null_mean": 0.030755,
+              "perm_p": 0.5434,
+              "factors": {
+                "1": 0.892415,
+                "2": 5.87793,
+                "3": -5.03597,
+                "4": 0.341309
+              }
+            }
+          },
+          "factors_by_year": {
+            "2018": {
+              "3": -1.971029,
+              "4": 2.638184
+            },
+            "2019": {
+              "1": -0.158366,
+              "2": -0.927572
+            },
+            "2023": {
+              "3": -5.03597,
+              "4": 0.341309
+            },
+            "2024": {
+              "1": 0.892415,
+              "2": 5.87793
+            }
+          }
+        }
+      },
+      "max_eta2": 0.074933,
+      "min_perm_p": 0.0015,
+      "bonferroni_alpha": 0.00384615,
+      "measures_with_p_below_0_05": [
+        "excess_mortality_per_100k",
+        "mortality_per_1000"
+      ],
+      "measures_surviving_bonferroni": [
+        "mortality_per_1000"
+      ],
+      "pre_era_measures_surviving_bonferroni": [],
+      "post_era_measures_surviving_bonferroni": [
+        "mortality_per_1000"
+      ],
+      "verdict_note": "the claim holds outright in the pre-pandemic window: nothing is flagged there, at amplitudes well above each measure's MDE. Whatever is flagged is confined to the post-pandemic window, sits on the two mortality measures whose annual level the archive says is anchored to an external published series, and - per factors_by_year - does not repeat between the two years in that window, which is what a season would have to do."
+    },
+    "D3_no_age_structure": {
+      "claim": "four measures are documented as crude all-age rates that are higher where populations are older; the archive carries no age column, so the stated explanation is not testable inside the file",
+      "columns_matching_age_like_names": [],
+      "population_columns": [
+        "dim_country.population_millions",
+        "dim_health_system.population_thousands"
+      ],
+      "crude_rate_measures": [
+        "mortality_per_1000",
+        "cardiovascular_prevalence_pct",
+        "cancer_incidence_per_100k",
+        "respiratory_illness_pct"
+      ],
+      "age_adjusted_measures": [
+        "diabetes_prevalence_pct"
+      ]
+    }
+  },
+  "variance_shares": {
+    "beds_per_1000": {
+      "country": 0.982159,
+      "region": 0.997959,
+      "area_type": 7.2e-05,
+      "year": 0.000622,
+      "phase": 0.000588,
+      "quarter_of_year": 1.2e-05,
+      "who_region": 0.412856,
+      "income_group": 0.201099,
+      "healthcare_model": 0.333234
+    },
+    "icu_occupancy_pct": {
+      "country": 0.457398,
+      "region": 0.530152,
+      "area_type": 0.000763,
+      "year": 0.220429,
+      "phase": 0.239326,
+      "quarter_of_year": 0.001235,
+      "who_region": 0.207554,
+      "income_group": 0.168875,
+      "healthcare_model": 0.115914
+    },
+    "ed_4hr_pct": {
+      "country": 0.454486,
+      "region": 0.514236,
+      "area_type": 0.001412,
+      "year": 0.380972,
+      "phase": 0.367977,
+      "quarter_of_year": 0.004068,
+      "who_region": 0.236163,
+      "income_group": 0.284384,
+      "healthcare_model": 0.144701
+    },
+    "elective_wait_weeks": {
+      "country": 0.382127,
+      "region": 0.455828,
+      "area_type": 0.000773,
+      "year": 0.321241,
+      "phase": 0.286029,
+      "quarter_of_year": 6.5e-05,
+      "who_region": 0.093654,
+      "income_group": 0.085081,
+      "healthcare_model": 0.072079
+    },
+    "excess_mortality_per_100k": {
+      "country": 0.089576,
+      "region": 0.094318,
+      "area_type": 0.000102,
+      "year": 0.357007,
+      "phase": 0.395682,
+      "quarter_of_year": 0.005226,
+      "who_region": 0.023,
+      "income_group": 0.005063,
+      "healthcare_model": 0.017846
+    },
+    "mortality_per_1000": {
+      "country": 0.887049,
+      "region": 0.913992,
+      "area_type": 0.000362,
+      "year": 0.03168,
+      "phase": 0.035072,
+      "quarter_of_year": 0.000442,
+      "who_region": 0.169985,
+      "income_group": 0.175433,
+      "healthcare_model": 0.217505
+    },
+    "readmission_30d_pct": {
+      "country": 0.170047,
+      "region": 0.662734,
+      "area_type": 0.019682,
+      "year": 0.000255,
+      "phase": 0.000177,
+      "quarter_of_year": 3.2e-05,
+      "who_region": 0.008892,
+      "income_group": 0.005028,
+      "healthcare_model": 0.032674
+    },
+    "avg_length_of_stay_days": {
+      "country": 0.966395,
+      "region": 0.985393,
+      "area_type": 0.000138,
+      "year": 1.4e-05,
+      "phase": 1.4e-05,
+      "quarter_of_year": 1.3e-05,
+      "who_region": 0.382796,
+      "income_group": 0.11595,
+      "healthcare_model": 0.191294
+    },
+    "cardiovascular_prevalence_pct": {
+      "country": 0.974214,
+      "region": 0.98672,
+      "area_type": 9e-06,
+      "year": 0.009452,
+      "phase": 0.008946,
+      "quarter_of_year": 0.000177,
+      "who_region": 0.736848,
+      "income_group": 0.74722,
+      "healthcare_model": 0.404105
+    },
+    "diabetes_prevalence_pct": {
+      "country": 0.983105,
+      "region": 0.992367,
+      "area_type": 0.000202,
+      "year": 0.004699,
+      "phase": 0.004491,
+      "quarter_of_year": 9.4e-05,
+      "who_region": 0.548181,
+      "income_group": 0.380605,
+      "healthcare_model": 0.085438
+    },
+    "cancer_incidence_per_100k": {
+      "country": 0.990688,
+      "region": 0.998257,
+      "area_type": 0.000123,
+      "year": 0.000647,
+      "phase": 0.000605,
+      "quarter_of_year": 1.3e-05,
+      "who_region": 0.723604,
+      "income_group": 0.90655,
+      "healthcare_model": 0.415062
+    },
+    "respiratory_illness_pct": {
+      "country": 0.613334,
+      "region": 0.699405,
+      "area_type": 0.005325,
+      "year": 0.175326,
+      "phase": 0.205316,
+      "quarter_of_year": 0.001162,
+      "who_region": 0.310003,
+      "income_group": 0.270607,
+      "healthcare_model": 0.285478
+    },
+    "health_spend_per_capita_usd": {
+      "country": 0.980475,
+      "region": 0.983826,
+      "area_type": 6.9e-05,
+      "year": 0.009906,
+      "phase": 0.009375,
+      "quarter_of_year": 0.000195,
+      "who_region": 0.450565,
+      "income_group": 0.58918,
+      "healthcare_model": 0.472605
+    },
+    "doctors_per_1000": {
+      "country": 0.977428,
+      "region": 0.99364,
+      "area_type": 5.1e-05,
+      "year": 0.001725,
+      "phase": null,
+      "quarter_of_year": null,
+      "who_region": 0.796049,
+      "income_group": 0.716889,
+      "healthcare_model": 0.446326
+    },
+    "nurses_per_1000": {
+      "country": 0.979127,
+      "region": 0.995251,
+      "area_type": 0.000319,
+      "year": 0.001258,
+      "phase": null,
+      "quarter_of_year": null,
+      "who_region": 0.487025,
+      "income_group": 0.623214,
+      "healthcare_model": 0.326004
+    },
+    "vacancy_rate_pct": {
+      "country": 0.366833,
+      "region": 0.540026,
+      "area_type": 0.004376,
+      "year": 0.206566,
+      "phase": null,
+      "quarter_of_year": null,
+      "who_region": 0.063402,
+      "income_group": 0.112587,
+      "healthcare_model": 0.049617
+    },
+    "burnout_index": {
+      "country": 0.143419,
+      "region": 0.303001,
+      "area_type": 0.004677,
+      "year": 0.552743,
+      "phase": null,
+      "quarter_of_year": null,
+      "who_region": 0.020625,
+      "income_group": 0.008552,
+      "healthcare_model": 0.018918
+    },
+    "international_recruit_pct": {
+      "country": 0.971871,
+      "region": 0.99258,
+      "area_type": 0.000623,
+      "year": 3.6e-05,
+      "phase": null,
+      "quarter_of_year": null,
+      "who_region": 0.11804,
+      "income_group": 0.229291,
+      "healthcare_model": 0.212104
+    }
+  },
+  "design_effect": {
+    "beds_per_1000": {
+      "icc_country": 0.982159,
+      "rows": 5936,
+      "mean_cluster_size": 185.5,
+      "design_effect": 182.21,
+      "effective_n": 32.6,
+      "se_inflation": 13.5
+    },
+    "icu_occupancy_pct": {
+      "icc_country": 0.457398,
+      "rows": 5936,
+      "mean_cluster_size": 185.5,
+      "design_effect": 85.39,
+      "effective_n": 69.5,
+      "se_inflation": 9.24
+    },
+    "ed_4hr_pct": {
+      "icc_country": 0.454486,
+      "rows": 5936,
+      "mean_cluster_size": 185.5,
+      "design_effect": 84.85,
+      "effective_n": 70.0,
+      "se_inflation": 9.21
+    },
+    "elective_wait_weeks": {
+      "icc_country": 0.382127,
+      "rows": 5936,
+      "mean_cluster_size": 185.5,
+      "design_effect": 71.5,
+      "effective_n": 83.0,
+      "se_inflation": 8.46
+    },
+    "excess_mortality_per_100k": {
+      "icc_country": 0.089576,
+      "rows": 5936,
+      "mean_cluster_size": 185.5,
+      "design_effect": 17.53,
+      "effective_n": 338.7,
+      "se_inflation": 4.19
+    },
+    "mortality_per_1000": {
+      "icc_country": 0.887049,
+      "rows": 5936,
+      "mean_cluster_size": 185.5,
+      "design_effect": 164.66,
+      "effective_n": 36.0,
+      "se_inflation": 12.83
+    },
+    "readmission_30d_pct": {
+      "icc_country": 0.170047,
+      "rows": 5936,
+      "mean_cluster_size": 185.5,
+      "design_effect": 32.37,
+      "effective_n": 183.4,
+      "se_inflation": 5.69
+    },
+    "avg_length_of_stay_days": {
+      "icc_country": 0.966395,
+      "rows": 5936,
+      "mean_cluster_size": 185.5,
+      "design_effect": 179.3,
+      "effective_n": 33.1,
+      "se_inflation": 13.39
+    },
+    "cardiovascular_prevalence_pct": {
+      "icc_country": 0.974214,
+      "rows": 5936,
+      "mean_cluster_size": 185.5,
+      "design_effect": 180.74,
+      "effective_n": 32.8,
+      "se_inflation": 13.44
+    },
+    "diabetes_prevalence_pct": {
+      "icc_country": 0.983105,
+      "rows": 5936,
+      "mean_cluster_size": 185.5,
+      "design_effect": 182.38,
+      "effective_n": 32.5,
+      "se_inflation": 13.5
+    },
+    "cancer_incidence_per_100k": {
+      "icc_country": 0.990688,
+      "rows": 5936,
+      "mean_cluster_size": 185.5,
+      "design_effect": 183.78,
+      "effective_n": 32.3,
+      "se_inflation": 13.56
+    },
+    "respiratory_illness_pct": {
+      "icc_country": 0.613334,
+      "rows": 5936,
+      "mean_cluster_size": 185.5,
+      "design_effect": 114.16,
+      "effective_n": 52.0,
+      "se_inflation": 10.68
+    },
+    "health_spend_per_capita_usd": {
+      "icc_country": 0.980475,
+      "rows": 5936,
+      "mean_cluster_size": 185.5,
+      "design_effect": 181.9,
+      "effective_n": 32.6,
+      "se_inflation": 13.49
+    },
+    "doctors_per_1000": {
+      "icc_country": 0.977428,
+      "rows": 1484,
+      "mean_cluster_size": 46.38,
+      "design_effect": 45.35,
+      "effective_n": 32.7,
+      "se_inflation": 6.73
+    },
+    "nurses_per_1000": {
+      "icc_country": 0.979127,
+      "rows": 1484,
+      "mean_cluster_size": 46.38,
+      "design_effect": 45.43,
+      "effective_n": 32.7,
+      "se_inflation": 6.74
+    },
+    "vacancy_rate_pct": {
+      "icc_country": 0.366833,
+      "rows": 1484,
+      "mean_cluster_size": 46.38,
+      "design_effect": 17.65,
+      "effective_n": 84.1,
+      "se_inflation": 4.2
+    },
+    "burnout_index": {
+      "icc_country": 0.143419,
+      "rows": 1484,
+      "mean_cluster_size": 46.38,
+      "design_effect": 7.51,
+      "effective_n": 197.7,
+      "se_inflation": 2.74
+    },
+    "international_recruit_pct": {
+      "icc_country": 0.971871,
+      "rows": 1484,
+      "mean_cluster_size": 46.38,
+      "design_effect": 45.1,
+      "effective_n": 32.9,
+      "se_inflation": 6.72
+    }
+  },
+  "region_identity": {
+    "beds_per_1000": {
+      "r_split_half": 0.996092,
+      "p": 0.0,
+      "ci_lo": 0.994878,
+      "ci_hi": 0.997019,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "icu_occupancy_pct": {
+      "r_split_half": 0.890259,
+      "p": 0.0,
+      "ci_lo": 0.858497,
+      "ci_hi": 0.915217,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "ed_4hr_pct": {
+      "r_split_half": 0.939804,
+      "p": 0.0,
+      "ci_lo": 0.921789,
+      "ci_hi": 0.95377,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "elective_wait_weeks": {
+      "r_split_half": 0.951824,
+      "p": 0.0,
+      "ci_lo": 0.93729,
+      "ci_hi": 0.963055,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "excess_mortality_per_100k": {
+      "r_split_half": 0.654181,
+      "p": 0.0,
+      "ci_lo": 0.569647,
+      "ci_hi": 0.72502,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "mortality_per_1000": {
+      "r_split_half": 0.981575,
+      "p": 0.0,
+      "ci_lo": 0.975905,
+      "ci_hi": 0.98592,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "readmission_30d_pct": {
+      "r_split_half": 0.958184,
+      "p": 0.0,
+      "ci_lo": 0.945515,
+      "ci_hi": 0.967956,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "avg_length_of_stay_days": {
+      "r_split_half": 0.951848,
+      "p": 0.0,
+      "ci_lo": 0.937321,
+      "ci_hi": 0.963073,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "cardiovascular_prevalence_pct": {
+      "r_split_half": 0.982252,
+      "p": 0.0,
+      "ci_lo": 0.976788,
+      "ci_hi": 0.986439,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "diabetes_prevalence_pct": {
+      "r_split_half": 0.979709,
+      "p": 0.0,
+      "ci_lo": 0.973473,
+      "ci_hi": 0.984491,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "cancer_incidence_per_100k": {
+      "r_split_half": 0.992524,
+      "p": 0.0,
+      "ci_lo": 0.990206,
+      "ci_hi": 0.994294,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "respiratory_illness_pct": {
+      "r_split_half": 0.962748,
+      "p": 0.0,
+      "ci_lo": 0.951426,
+      "ci_hi": 0.971469,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "health_spend_per_capita_usd": {
+      "r_split_half": 0.978535,
+      "p": 0.0,
+      "ci_lo": 0.971943,
+      "ci_hi": 0.983591,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "doctors_per_1000": {
+      "r_split_half": 0.92596,
+      "p": 0.0,
+      "ci_lo": 0.904005,
+      "ci_hi": 0.943043,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "nurses_per_1000": {
+      "r_split_half": 0.946572,
+      "p": 0.0,
+      "ci_lo": 0.930509,
+      "ci_hi": 0.959001,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "vacancy_rate_pct": {
+      "r_split_half": 0.688937,
+      "p": 0.0,
+      "ci_lo": 0.610901,
+      "ci_hi": 0.753716,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "burnout_index": {
+      "r_split_half": 0.813461,
+      "p": 0.0,
+      "ci_lo": 0.762266,
+      "ci_hi": 0.854541,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    },
+    "international_recruit_pct": {
+      "r_split_half": 0.90287,
+      "p": 0.0,
+      "ci_lo": 0.874515,
+      "ci_hi": 0.925074,
+      "n_regions": 212,
+      "mde_r_at_212": 0.1914
+    }
+  },
+  "questions": {
+    "Q1_icu": {
+      "pooled_pre": 72.3091,
+      "pooled_acute": 81.8149,
+      "pooled_delta_pp": 9.5058,
+      "country_mean_of_means_pre": 71.1647,
+      "country_mean_of_means_acute": 81.3163,
+      "country_delta_mean_pp": 10.1516,
+      "country_delta_ci": {
+        "n": 32,
+        "mean": 10.151606,
+        "lo": 8.462304,
+        "hi": 11.840908,
+        "sd": 4.685497
+      },
+      "countries_rising": 32,
+      "countries_falling": 0,
+      "largest_rise": {
+        "country": "Egypt",
+        "pp": 19.8569
+      },
+      "smallest_rise": {
+        "country": "Australia",
+        "pp": 0.4875
+      },
+      "delta_by_country": {
+        "Australia": 0.4875,
+        "New Zealand": 3.1639,
+        "China": 3.4875,
+        "Japan": 3.8792,
+        "South Korea": 4.3521,
+        "Norway": 5.4826,
+        "Brazil": 6.7069,
+        "Italy": 6.8361,
+        "Finland": 7.5819,
+        "Switzerland": 8.0076,
+        "United Kingdom": 8.2662,
+        "Sweden": 8.5764,
+        "Denmark": 8.8188,
+        "France": 9.4007,
+        "Spain": 9.5861,
+        "Mexico": 9.6167,
+        "South Africa": 10.0278,
+        "United States": 10.1324,
+        "Uganda": 10.4569,
+        "T\u00fcrkiye": 10.6208,
+        "Canada": 11.5215,
+        "Germany": 12.2028,
+        "Ireland": 12.3951,
+        "Austria": 12.8208,
+        "Malawi": 13.6903,
+        "India": 13.8028,
+        "Kenya": 14.3347,
+        "Rwanda": 16.3236,
+        "Ethiopia": 17.0167,
+        "Netherlands": 17.0451,
+        "Nigeria": 18.3528,
+        "Egypt": 19.8569
+      },
+      "delta_spread_pp": 19.3694,
+      "paired_t": {
+        "t": 12.2561504202,
+        "p": 0.0
+      }
+    },
+    "Q2_ed": {
+      "by_phase": {
+        "Acute Pandemic": 77.4256,
+        "Post-Pandemic": 70.2763,
+        "Pre-Pandemic": 81.0926,
+        "Recovery": 65.0947
+      },
+      "drop_from_pre_pp": {
+        "Acute Pandemic": -3.667,
+        "Post-Pandemic": -10.8163,
+        "Pre-Pandemic": 0.0,
+        "Recovery": -15.9978
+      },
+      "worst_phase": "Recovery",
+      "worst_phase_drop_pp": -15.9978,
+      "by_quarter": {
+        "2018 Q1": 80.9877,
+        "2018 Q2": 81.2722,
+        "2018 Q3": 81.1873,
+        "2018 Q4": 81.234,
+        "2019 Q1": 81.1929,
+        "2019 Q2": 81.0472,
+        "2019 Q3": 81.2392,
+        "2019 Q4": 81.2665,
+        "2020 Q1": 80.4061,
+        "2020 Q2": 83.4991,
+        "2020 Q3": 81.3538,
+        "2020 Q4": 77.8259,
+        "2021 Q1": 76.941,
+        "2021 Q2": 74.4448,
+        "2021 Q3": 70.4887,
+        "2021 Q4": 65.8825,
+        "2022 Q1": 65.2646,
+        "2022 Q2": 64.8882,
+        "2022 Q3": 64.642,
+        "2022 Q4": 64.7962,
+        "2023 Q1": 66.9547,
+        "2023 Q2": 69.1189,
+        "2023 Q3": 69.8307,
+        "2023 Q4": 70.3193,
+        "2024 Q1": 70.759,
+        "2024 Q2": 71.4024,
+        "2024 Q3": 71.6269,
+        "2024 Q4": 72.1986
+      },
+      "by_quarter_country_weighted": {
+        "2018 Q1": 79.5077,
+        "2018 Q2": 79.7452,
+        "2018 Q3": 79.7271,
+        "2018 Q4": 79.7296,
+        "2019 Q1": 79.6887,
+        "2019 Q2": 79.4332,
+        "2019 Q3": 79.7651,
+        "2019 Q4": 79.754,
+        "2020 Q1": 78.8628,
+        "2020 Q2": 82.1159,
+        "2020 Q3": 79.8628,
+        "2020 Q4": 76.2134,
+        "2021 Q1": 75.2224,
+        "2021 Q2": 72.7133,
+        "2021 Q3": 68.6307,
+        "2021 Q4": 64.1042,
+        "2022 Q1": 63.4034,
+        "2022 Q2": 62.997,
+        "2022 Q3": 62.859,
+        "2022 Q4": 62.9221,
+        "2023 Q1": 65.1172,
+        "2023 Q2": 67.3263,
+        "2023 Q3": 67.922,
+        "2023 Q4": 68.6517,
+        "2024 Q1": 68.8057,
+        "2024 Q2": 69.659,
+        "2024 Q3": 69.8049,
+        "2024 Q4": 70.4776
+      },
+      "trough_quarter": "2022 Q3",
+      "trough_value": 64.642,
+      "pre_mean": 81.0926,
+      "trough_drop_from_pre_pp": -16.4506,
+      "post_mean": 70.2763,
+      "share_of_gap_recovered_post_phase_mean": 0.3425,
+      "share_of_gap_recovered_by_2024_q4": 0.4594,
+      "final_quarter": {
+        "quarter": "2024 Q4",
+        "value": 72.1986,
+        "gap_to_pre_pp": -8.894
+      }
+    },
+    "Q3_resp": {
+      "by_phase": {
+        "Acute Pandemic": 10.69,
+        "Post-Pandemic": 8.8583,
+        "Pre-Pandemic": 8.8832,
+        "Recovery": 9.383
+      },
+      "acute_vs_pre_pp": 1.8068,
+      "acute_vs_pre_ratio": 1.2034,
+      "post_vs_pre_pp": -0.025,
+      "post_vs_pre_ratio": 0.9972,
+      "by_quarter": {
+        "2018 Q1": 8.8461,
+        "2018 Q2": 8.8129,
+        "2018 Q3": 8.8929,
+        "2018 Q4": 8.8159,
+        "2019 Q1": 8.828,
+        "2019 Q2": 8.846,
+        "2019 Q3": 8.8709,
+        "2019 Q4": 8.8616,
+        "2020 Q1": 9.1749,
+        "2020 Q2": 11.0007,
+        "2020 Q3": 10.0667,
+        "2020 Q4": 10.9125,
+        "2021 Q1": 11.1976,
+        "2021 Q2": 10.4389,
+        "2021 Q3": 10.5238,
+        "2021 Q4": 9.7275,
+        "2022 Q1": 9.535,
+        "2022 Q2": 9.3161,
+        "2022 Q3": 9.2434,
+        "2022 Q4": 9.0933,
+        "2023 Q1": 8.8011,
+        "2023 Q2": 8.8538,
+        "2023 Q3": 8.8887,
+        "2023 Q4": 8.88,
+        "2024 Q1": 8.8783,
+        "2024 Q2": 8.8389,
+        "2024 Q3": 8.8986,
+        "2024 Q4": 8.8267
+      },
+      "peak_quarter": "2021 Q1",
+      "peak_value": 11.1976,
+      "first_quarter_within_5pct_of_pre_after_acute": "2022 Q2",
+      "countries_rising_in_acute": 32
+    },
+    "Q4_elective_2021_vs_2019": {
+      "pooled_2019": 9.0169,
+      "pooled_2021": 16.9761,
+      "pooled_ratio": 1.8827,
+      "pooled_rise_pct": 88.27,
+      "country_ratio_mean": 1.877,
+      "country_ratio_ci": {
+        "n": 32,
+        "mean": 1.877031,
+        "lo": 1.728203,
+        "hi": 2.025858,
+        "sd": 0.412792
+      },
+      "country_ratio_min": {
+        "country": "New Zealand",
+        "ratio": 1.1923
+      },
+      "country_ratio_max": {
+        "country": "France",
+        "ratio": 3.1952
+      },
+      "country_ratio_sd": 0.4128,
+      "countries_rising": 32,
+      "countries_falling": 0,
+      "countries_within_10pp_of_pooled": 10,
+      "ratio_by_country": {
+        "New Zealand": 1.1923,
+        "South Korea": 1.2055,
+        "Japan": 1.2414,
+        "China": 1.278,
+        "Australia": 1.3896,
+        "Finland": 1.5436,
+        "Rwanda": 1.6345,
+        "Nigeria": 1.6761,
+        "Sweden": 1.6787,
+        "Norway": 1.7331,
+        "Denmark": 1.7677,
+        "United Kingdom": 1.7761,
+        "Egypt": 1.8196,
+        "Brazil": 1.8299,
+        "Mexico": 1.8458,
+        "Uganda": 1.8618,
+        "Austria": 1.8755,
+        "Switzerland": 1.8794,
+        "Spain": 1.9187,
+        "South Africa": 1.9208,
+        "Ethiopia": 1.922,
+        "Kenya": 1.9569,
+        "United States": 2.0029,
+        "India": 2.0283,
+        "Malawi": 2.0854,
+        "Italy": 2.1129,
+        "Canada": 2.1841,
+        "T\u00fcrkiye": 2.2052,
+        "Ireland": 2.2712,
+        "Netherlands": 2.5081,
+        "Germany": 2.5248,
+        "France": 3.1952
+      },
+      "iqr": [
+        1.678,
+        2.0426
+      ]
+    },
+    "Q5_nordics_germany": {
+      "Sweden": {
+        "wait_2019": 8.8594,
+        "wait_h2_2022": 9.2312,
+        "ratio_to_2019": 1.042,
+        "gap_weeks": 0.3719,
+        "quarters_after_2021": {
+          "2021 Q4": 13.2625,
+          "2022 Q1": 11.75,
+          "2022 Q2": 10.1,
+          "2022 Q3": 9.0375,
+          "2022 Q4": 9.425,
+          "2023 Q1": 9.7375,
+          "2023 Q2": 9.2375,
+          "2023 Q3": 9.35,
+          "2023 Q4": 8.95,
+          "2024 Q1": 9.35,
+          "2024 Q2": 9.175,
+          "2024 Q3": 8.875,
+          "2024 Q4": 8.45
+        },
+        "peak_quarter": "2021 Q1"
+      },
+      "Norway": {
+        "wait_2019": 7.75,
+        "wait_h2_2022": 8.6375,
+        "ratio_to_2019": 1.1145,
+        "gap_weeks": 0.8875,
+        "quarters_after_2021": {
+          "2021 Q4": 12.0875,
+          "2022 Q1": 10.4125,
+          "2022 Q2": 9.275,
+          "2022 Q3": 8.8,
+          "2022 Q4": 8.475,
+          "2023 Q1": 8.275,
+          "2023 Q2": 8.1375,
+          "2023 Q3": 7.625,
+          "2023 Q4": 7.9875,
+          "2024 Q1": 8.4875,
+          "2024 Q2": 7.5,
+          "2024 Q3": 7.95,
+          "2024 Q4": 7.5125
+        },
+        "peak_quarter": "2021 Q1"
+      },
+      "Denmark": {
+        "wait_2019": 8.7844,
+        "wait_h2_2022": 9.4313,
+        "ratio_to_2019": 1.0736,
+        "gap_weeks": 0.6469,
+        "quarters_after_2021": {
+          "2021 Q4": 13.675,
+          "2022 Q1": 11.775,
+          "2022 Q2": 10.7875,
+          "2022 Q3": 9.4625,
+          "2022 Q4": 9.4,
+          "2023 Q1": 9.3,
+          "2023 Q2": 8.825,
+          "2023 Q3": 9.1,
+          "2023 Q4": 8.8875,
+          "2024 Q1": 9.0875,
+          "2024 Q2": 9.1375,
+          "2024 Q3": 9.125,
+          "2024 Q4": 8.875
+        },
+        "peak_quarter": "2021 Q1"
+      },
+      "Finland": {
+        "wait_2019": 8.4906,
+        "wait_h2_2022": 8.8625,
+        "ratio_to_2019": 1.0438,
+        "gap_weeks": 0.3719,
+        "quarters_after_2021": {
+          "2021 Q4": 12.3875,
+          "2022 Q1": 10.8,
+          "2022 Q2": 9.8375,
+          "2022 Q3": 8.7,
+          "2022 Q4": 9.025,
+          "2023 Q1": 8.7875,
+          "2023 Q2": 8.575,
+          "2023 Q3": 8.875,
+          "2023 Q4": 8.525,
+          "2024 Q1": 8.4625,
+          "2024 Q2": 8.475,
+          "2024 Q3": 8.925,
+          "2024 Q4": 8.5875
+        },
+        "peak_quarter": "2021 Q2"
+      },
+      "Germany": {
+        "wait_2019": 8.825,
+        "wait_h2_2022": 9.5,
+        "ratio_to_2019": 1.0765,
+        "gap_weeks": 0.675,
+        "quarters_after_2021": {
+          "2021 Q4": 18.5,
+          "2022 Q1": 14.5625,
+          "2022 Q2": 11.775,
+          "2022 Q3": 9.55,
+          "2022 Q4": 9.45,
+          "2023 Q1": 9.3125,
+          "2023 Q2": 9.4125,
+          "2023 Q3": 9.2,
+          "2023 Q4": 9.0875,
+          "2024 Q1": 8.9875,
+          "2024 Q2": 9.175,
+          "2024 Q3": 8.575,
+          "2024 Q4": 9.05
+        },
+        "peak_quarter": "2021 Q1"
+      },
+      "_group_mean_ratio": 1.0701,
+      "_other_27_mean_ratio": 1.6181,
+      "_five_vs_other_27": {
+        "n_a": 5,
+        "n_b": 27,
+        "mean_a": 1.07008,
+        "mean_b": 1.618066,
+        "diff": -0.547986,
+        "lo": -0.644636,
+        "hi": -0.451337,
+        "t": -11.591997,
+        "p": 0.0,
+        "cohen_d": -2.493233
+      }
+    },
+    "Q6_uk_elective": {
+      "uk_2019": 7.7958,
+      "2020": {
+        "uk": 11.9125,
+        "ratio_to_uk_2019": 1.5281,
+        "gap_weeks": 4.1167,
+        "eu_row_mean": 13.4044,
+        "eu_country_mean_of_means": 13.4044,
+        "eu_country_ci": {
+          "n": 10,
+          "mean": 13.404375,
+          "lo": 11.851338,
+          "hi": 14.957412,
+          "sd": 2.170996
+        },
+        "uk_minus_eu_weeks": -1.4919,
+        "uk_to_eu_ratio": 0.8887,
+        "eu_countries_above_uk": 7
+      },
+      "2021": {
+        "uk": 13.8458,
+        "ratio_to_uk_2019": 1.7761,
+        "gap_weeks": 6.05,
+        "eu_row_mean": 19.1978,
+        "eu_country_mean_of_means": 19.1978,
+        "eu_country_ci": {
+          "n": 10,
+          "mean": 19.197812,
+          "lo": 15.326234,
+          "hi": 23.069391,
+          "sd": 5.412094
+        },
+        "uk_minus_eu_weeks": -5.352,
+        "uk_to_eu_ratio": 0.7212,
+        "eu_countries_above_uk": 9
+      },
+      "2022": {
+        "uk": 15.0771,
+        "ratio_to_uk_2019": 1.934,
+        "gap_weeks": 7.2813,
+        "eu_row_mean": 14.8906,
+        "eu_country_mean_of_means": 14.8906,
+        "eu_country_ci": {
+          "n": 10,
+          "mean": 14.890625,
+          "lo": 11.310867,
+          "hi": 18.470383,
+          "sd": 5.004156
+        },
+        "uk_minus_eu_weeks": 0.1865,
+        "uk_to_eu_ratio": 1.0125,
+        "eu_countries_above_uk": 4
+      },
+      "2023": {
+        "uk": 15.7583,
+        "ratio_to_uk_2019": 2.0214,
+        "gap_weeks": 7.9625,
+        "eu_row_mean": 12.5987,
+        "eu_country_mean_of_means": 12.5987,
+        "eu_country_ci": {
+          "n": 10,
+          "mean": 12.59875,
+          "lo": 9.980753,
+          "hi": 15.216747,
+          "sd": 3.659707
+        },
+        "uk_minus_eu_weeks": 3.1596,
+        "uk_to_eu_ratio": 1.2508,
+        "eu_countries_above_uk": 2
+      },
+      "2024": {
+        "uk": 15.4917,
+        "ratio_to_uk_2019": 1.9872,
+        "gap_weeks": 7.6958,
+        "eu_row_mean": 11.4891,
+        "eu_country_mean_of_means": 11.4891,
+        "eu_country_ci": {
+          "n": 10,
+          "mean": 11.489062,
+          "lo": 9.55726,
+          "hi": 13.420865,
+          "sd": 2.700473
+        },
+        "uk_minus_eu_weeks": 4.0026,
+        "uk_to_eu_ratio": 1.3484,
+        "eu_countries_above_uk": 1
+      }
+    },
+    "Q7_spending": {
+      "uk_mean": 4781.2,
+      "eu_row_mean": 5537.09,
+      "eu_country_mean_of_means": 5537.09,
+      "eu_country_ci": {
+        "n": 10,
+        "mean": 5537.091518,
+        "lo": 4599.681998,
+        "hi": 6474.501038,
+        "sd": 1310.40815
+      },
+      "uk_minus_eu_usd": -755.9,
+      "uk_to_eu_ratio": 0.8635,
+      "eu_countries_above_uk": 8,
+      "eu_members_ranked": {
+        "Denmark": 7022.89,
+        "Sweden": 6771.34,
+        "Germany": 6192.58,
+        "Ireland": 6174.02,
+        "Austria": 6096.32,
+        "Netherlands": 5958.51,
+        "France": 5351.08,
+        "Finland": 5256.55,
+        "Italy": 3414.75,
+        "Spain": 3132.88
+      },
+      "uk_rank_among_11": 9,
+      "by_year": {
+        "2018": {
+          "uk": 4295.27,
+          "eu": 4974.77,
+          "diff": -679.5,
+          "ratio": 0.8634
+        },
+        "2019": {
+          "uk": 4437.0,
+          "eu": 5157.01,
+          "diff": -720.01,
+          "ratio": 0.8604
+        },
+        "2020": {
+          "uk": 4605.12,
+          "eu": 5335.77,
+          "diff": -730.64,
+          "ratio": 0.8631
+        },
+        "2021": {
+          "uk": 4773.21,
+          "eu": 5519.39,
+          "diff": -746.19,
+          "ratio": 0.8648
+        },
+        "2022": {
+          "uk": 4924.96,
+          "eu": 5728.57,
+          "diff": -803.61,
+          "ratio": 0.8597
+        },
+        "2023": {
+          "uk": 5126.15,
+          "eu": 5917.73,
+          "diff": -791.58,
+          "ratio": 0.8662
+        },
+        "2024": {
+          "uk": 5306.67,
+          "eu": 6126.4,
+          "diff": -819.74,
+          "ratio": 0.8662
+        }
+      }
+    },
+    "Q8_burnout_year": {
+      "by_year": {
+        "2018": 58.0632,
+        "2019": 60.0698,
+        "2020": 65.5269,
+        "2021": 69.1802,
+        "2022": 72.2604,
+        "2023": 67.6042,
+        "2024": 63.675
+      },
+      "by_year_country_weighted": {
+        "2018": 57.9516,
+        "2019": 60.0344,
+        "2020": 65.3206,
+        "2021": 68.8757,
+        "2022": 72.1374,
+        "2023": 67.3694,
+        "2024": 63.3905
+      },
+      "peak_year": 2022,
+      "peak_value": 72.2604,
+      "rose_every_year_to_peak": true,
+      "year_on_year_pp": {
+        "2019": 2.0066,
+        "2020": 5.4571,
+        "2021": 3.6533,
+        "2022": 3.0802,
+        "2023": -4.6561,
+        "2024": -3.9292
+      },
+      "peak_year_ci_across_countries": {
+        "n": 32,
+        "mean": 72.13737,
+        "lo": 71.298785,
+        "hi": 72.975955,
+        "sd": 2.325924
+      },
+      "countries_peaking_in_peak_year": 32,
+      "2018_value": 58.0632,
+      "2024_value": 63.675,
+      "fall_from_peak_to_2024_pp": -8.5854
+    },
+    "Q9_burnout_vacancy": {
+      "grains": {
+        "region_year": {
+          "n": 1484,
+          "r": 0.579804,
+          "p": 4.959087051310753e-134,
+          "ci": [
+            0.544998,
+            0.612615
+          ],
+          "r2": 0.336173
+        },
+        "country_year": {
+          "n": 224,
+          "r": 0.588851,
+          "p": 2.6844097637233627e-22,
+          "ci": [
+            0.496058,
+            0.668345
+          ],
+          "r2": 0.346745
+        },
+        "country_means": {
+          "n": 32,
+          "r": 0.164367,
+          "p": 0.3686836508,
+          "ci": [
+            -0.195534,
+            0.485249
+          ],
+          "r2": 0.027016,
+          "mde_r_at_32": 0.477886,
+          "spearman": -0.01173,
+          "spearman_p": 0.9491946977
+        },
+        "year_means": {
+          "n": 7,
+          "r": 0.988275,
+          "p": 2.84132e-05,
+          "r2": 0.976687,
+          "mde_r_at_7": 0.885523
+        },
+        "within_country": {
+          "n": 1484,
+          "r": 0.727274,
+          "p": 1.6314155032594692e-244,
+          "r2": 0.528927
+        },
+        "within_country_year": {
+          "n": 1484,
+          "r": 0.565557,
+          "p": 3.3205844243024683e-126,
+          "r2": 0.319855
+        },
+        "within_country_over_time": {
+          "n": 224,
+          "r": 0.904336,
+          "p": 4.852191428269647e-84,
+          "r2": 0.817824
+        }
+      },
+      "country_ranks": {
+        "Sweden": {
+          "burnout": 70.1143,
+          "vacancy": 8.5393,
+          "rank_burnout": 1,
+          "rank_vacancy": 17
+        },
+        "China": {
+          "burnout": 70.0036,
+          "vacancy": 13.7607,
+          "rank_burnout": 2,
+          "rank_vacancy": 1
+        },
+        "Germany": {
+          "burnout": 68.7054,
+          "vacancy": 7.7036,
+          "rank_burnout": 3,
+          "rank_vacancy": 21
+        },
+        "United Kingdom": {
+          "burnout": 67.9655,
+          "vacancy": 12.9452,
+          "rank_burnout": 4,
+          "rank_vacancy": 2
+        },
+        "United States": {
+          "burnout": 67.7548,
+          "vacancy": 7.5024,
+          "rank_burnout": 5,
+          "rank_vacancy": 24
+        },
+        "New Zealand": {
+          "burnout": 66.5321,
+          "vacancy": 7.2786,
+          "rank_burnout": 6,
+          "rank_vacancy": 28
+        },
+        "Canada": {
+          "burnout": 66.5143,
+          "vacancy": 7.4982,
+          "rank_burnout": 7,
+          "rank_vacancy": 25
+        },
+        "India": {
+          "burnout": 66.4393,
+          "vacancy": 11.2429,
+          "rank_burnout": 8,
+          "rank_vacancy": 5
+        },
+        "Austria": {
+          "burnout": 66.1375,
+          "vacancy": 6.5143,
+          "rank_burnout": 9,
+          "rank_vacancy": 31
+        },
+        "Uganda": {
+          "burnout": 65.8393,
+          "vacancy": 10.1143,
+          "rank_burnout": 10,
+          "rank_vacancy": 8
+        },
+        "Ireland": {
+          "burnout": 65.8196,
+          "vacancy": 8.1054,
+          "rank_burnout": 11,
+          "rank_vacancy": 19
+        },
+        "Brazil": {
+          "burnout": 65.7821,
+          "vacancy": 9.1286,
+          "rank_burnout": 12,
+          "rank_vacancy": 13
+        },
+        "Netherlands": {
+          "burnout": 65.3482,
+          "vacancy": 8.1196,
+          "rank_burnout": 13,
+          "rank_vacancy": 18
+        },
+        "Norway": {
+          "burnout": 65.2036,
+          "vacancy": 7.6393,
+          "rank_burnout": 14,
+          "rank_vacancy": 22
+        },
+        "South Africa": {
+          "burnout": 65.1464,
+          "vacancy": 8.5821,
+          "rank_burnout": 15,
+          "rank_vacancy": 16
+        },
+        "Egypt": {
+          "burnout": 64.8929,
+          "vacancy": 10.3357,
+          "rank_burnout": 16,
+          "rank_vacancy": 7
+        },
+        "Denmark": {
+          "burnout": 64.8643,
+          "vacancy": 6.1982,
+          "rank_burnout": 17,
+          "rank_vacancy": 32
+        },
+        "Spain": {
+          "burnout": 64.6536,
+          "vacancy": 7.5696,
+          "rank_burnout": 18,
+          "rank_vacancy": 23
+        },
+        "France": {
+          "burnout": 64.4929,
+          "vacancy": 8.7339,
+          "rank_burnout": 19,
+          "rank_vacancy": 15
+        },
+        "Japan": {
+          "burnout": 64.4714,
+          "vacancy": 7.2839,
+          "rank_burnout": 20,
+          "rank_vacancy": 27
+        },
+        "Mexico": {
+          "burnout": 64.3464,
+          "vacancy": 9.9536,
+          "rank_burnout": 21,
+          "rank_vacancy": 9
+        },
+        "T\u00fcrkiye": {
+          "burnout": 64.1643,
+          "vacancy": 9.3,
+          "rank_burnout": 22,
+          "rank_vacancy": 12
+        },
+        "Kenya": {
+          "burnout": 63.8857,
+          "vacancy": 9.7679,
+          "rank_burnout": 23,
+          "rank_vacancy": 10
+        },
+        "Italy": {
+          "burnout": 63.8732,
+          "vacancy": 7.3071,
+          "rank_burnout": 24,
+          "rank_vacancy": 26
+        },
+        "Malawi": {
+          "burnout": 63.55,
+          "vacancy": 12.2643,
+          "rank_burnout": 25,
+          "rank_vacancy": 3
+        },
+        "Australia": {
+          "burnout": 63.3304,
+          "vacancy": 9.0339,
+          "rank_burnout": 26,
+          "rank_vacancy": 14
+        },
+        "Switzerland": {
+          "burnout": 62.4286,
+          "vacancy": 6.8464,
+          "rank_burnout": 27,
+          "rank_vacancy": 29
+        },
+        "Nigeria": {
+          "burnout": 62.4,
+          "vacancy": 8.0571,
+          "rank_burnout": 28,
+          "rank_vacancy": 20
+        },
+        "Rwanda": {
+          "burnout": 62.3679,
+          "vacancy": 11.8321,
+          "rank_burnout": 29,
+          "rank_vacancy": 4
+        },
+        "Ethiopia": {
+          "burnout": 62.1821,
+          "vacancy": 10.5893,
+          "rank_burnout": 30,
+          "rank_vacancy": 6
+        },
+        "Finland": {
+          "burnout": 61.0893,
+          "vacancy": 9.3839,
+          "rank_burnout": 31,
+          "rank_vacancy": 11
+        },
+        "South Korea": {
+          "burnout": 60.0643,
+          "vacancy": 6.6125,
+          "rank_burnout": 32,
+          "rank_vacancy": 30
+        }
+      },
+      "largest_rank_disagreements": [
+        {
+          "country": "Rwanda",
+          "rank_burnout": 29,
+          "rank_vacancy": 4
+        },
+        {
+          "country": "Ethiopia",
+          "rank_burnout": 30,
+          "rank_vacancy": 6
+        },
+        {
+          "country": "Malawi",
+          "rank_burnout": 25,
+          "rank_vacancy": 3
+        },
+        {
+          "country": "New Zealand",
+          "rank_burnout": 6,
+          "rank_vacancy": 28
+        },
+        {
+          "country": "Austria",
+          "rank_burnout": 9,
+          "rank_vacancy": 31
+        }
+      ],
+      "per_country_time_r": {
+        "Australia": {
+          "r": 0.968534,
+          "p": 0.00033167,
+          "n": 7
+        },
+        "Austria": {
+          "r": 0.940908,
+          "p": 0.001579,
+          "n": 7
+        },
+        "Brazil": {
+          "r": 0.926789,
+          "p": 0.00267702,
+          "n": 7
+        },
+        "Canada": {
+          "r": 0.934928,
+          "p": 0.00200278,
+          "n": 7
+        },
+        "China": {
+          "r": 0.943174,
+          "p": 0.00143374,
+          "n": 7
+        },
+        "Denmark": {
+          "r": 0.983099,
+          "p": 7.068e-05,
+          "n": 7
+        },
+        "Egypt": {
+          "r": 0.856475,
+          "p": 0.01385285,
+          "n": 7
+        },
+        "Ethiopia": {
+          "r": 0.91331,
+          "p": 0.00405413,
+          "n": 7
+        },
+        "Finland": {
+          "r": 0.928008,
+          "p": 0.00256867,
+          "n": 7
+        },
+        "France": {
+          "r": 0.948722,
+          "p": 0.00111238,
+          "n": 7
+        },
+        "Germany": {
+          "r": 0.978398,
+          "p": 0.00013021,
+          "n": 7
+        },
+        "India": {
+          "r": 0.897525,
+          "p": 0.00610561,
+          "n": 7
+        },
+        "Ireland": {
+          "r": 0.9226,
+          "p": 0.00306945,
+          "n": 7
+        },
+        "Italy": {
+          "r": 0.926022,
+          "p": 0.00274651,
+          "n": 7
+        },
+        "Japan": {
+          "r": 0.989211,
+          "p": 2.309e-05,
+          "n": 7
+        },
+        "Kenya": {
+          "r": 0.927151,
+          "p": 0.00264454,
+          "n": 7
+        },
+        "Malawi": {
+          "r": 0.964771,
+          "p": 0.000439,
+          "n": 7
+        },
+        "Mexico": {
+          "r": 0.93244,
+          "p": 0.00219669,
+          "n": 7
+        },
+        "Netherlands": {
+          "r": 0.974551,
+          "p": 0.00019573,
+          "n": 7
+        },
+        "New Zealand": {
+          "r": 0.970995,
+          "p": 0.00027092,
+          "n": 7
+        },
+        "Nigeria": {
+          "r": 0.904654,
+          "p": 0.00511866,
+          "n": 7
+        },
+        "Norway": {
+          "r": 0.983501,
+          "p": 6.656e-05,
+          "n": 7
+        },
+        "Rwanda": {
+          "r": 0.971697,
+          "p": 0.00025494,
+          "n": 7
+        },
+        "South Africa": {
+          "r": 0.911208,
+          "p": 0.00429939,
+          "n": 7
+        },
+        "South Korea": {
+          "r": 0.912597,
+          "p": 0.00413642,
+          "n": 7
+        },
+        "Spain": {
+          "r": 0.954696,
+          "p": 0.00081881,
+          "n": 7
+        },
+        "Sweden": {
+          "r": 0.987779,
+          "p": 3.151e-05,
+          "n": 7
+        },
+        "Switzerland": {
+          "r": 0.980318,
+          "p": 0.00010328,
+          "n": 7
+        },
+        "T\u00fcrkiye": {
+          "r": 0.89748,
+          "p": 0.00611212,
+          "n": 7
+        },
+        "Uganda": {
+          "r": 0.86202,
+          "p": 0.01259244,
+          "n": 7
+        },
+        "United Kingdom": {
+          "r": 0.97954,
+          "p": 0.00011375,
+          "n": 7
+        },
+        "United States": {
+          "r": 0.96816,
+          "p": 0.00034155,
+          "n": 7
+        }
+      },
+      "countries_with_positive_time_r": 32,
+      "countries_total": 32,
+      "per_country_r_median": 0.942041,
+      "mde_r_at_7": 0.885523,
+      "note": "the pooled region-year r the brief asks for is the sum of a strong within-country time relationship and a country-level relationship that is absent"
+    },
+    "Q10_uk_vacancy": {
+      "uk_mean": 12.9452,
+      "eu_row_mean": 7.8175,
+      "eu_country_mean_of_means": 7.8175,
+      "eu_country_ci": {
+        "n": 10,
+        "mean": 7.8175,
+        "lo": 7.116434,
+        "hi": 8.518566,
+        "sd": 0.980023
+      },
+      "uk_minus_eu_pp": 5.1277,
+      "uk_to_eu_ratio": 1.6559,
+      "eu_countries_above_uk": 0,
+      "eu_ranked": {
+        "Finland": 9.3839,
+        "France": 8.7339,
+        "Sweden": 8.5393,
+        "Netherlands": 8.1196,
+        "Ireland": 8.1054,
+        "Germany": 7.7036,
+        "Spain": 7.5696,
+        "Italy": 7.3071,
+        "Austria": 6.5143,
+        "Denmark": 6.1982
+      },
+      "uk_vs_eu_countries_t": {
+        "n_a": 7,
+        "n_b": 10,
+        "mean_a": 12.945238,
+        "mean_b": 7.8175,
+        "diff": 5.127738,
+        "lo": 2.640777,
+        "hi": 7.614699,
+        "t": 4.855917,
+        "p": 0.0017422049,
+        "cohen_d": 2.768884
+      },
+      "by_year": {
+        "2018": {
+          "uk": 9.225,
+          "eu": 6.295
+        },
+        "2019": {
+          "uk": 9.9167,
+          "eu": 6.5362
+        },
+        "2020": {
+          "uk": 12.2,
+          "eu": 7.585
+        },
+        "2021": {
+          "uk": 14.65,
+          "eu": 8.9812
+        },
+        "2022": {
+          "uk": 16.675,
+          "eu": 9.68
+        },
+        "2023": {
+          "uk": 14.3583,
+          "eu": 8.4863
+        },
+        "2024": {
+          "uk": 13.5917,
+          "eu": 7.1588
+        }
+      }
+    },
+    "Q11_burnout_2024_vs_2022": {
+      "uk_2022": 74.1,
+      "uk_2024": 69.85,
+      "uk_change_pp": -4.25,
+      "other_high_income_2022": 72.172,
+      "other_high_income_2024": 63.3387,
+      "other_high_income_change_pp": -8.8333,
+      "other_high_income_change_ci": {
+        "n": 18,
+        "mean": -8.833333,
+        "lo": -9.567592,
+        "hi": -8.099074,
+        "sd": 1.476526
+      },
+      "countries_falling": 18,
+      "countries_rising": 0,
+      "uk_minus_other_hi_2024_pp": 6.5113,
+      "all_32_change_pp": -8.7469,
+      "countries_falling_all32": 32
+    },
+    "Q12_disease_slopes": {
+      "cardiovascular_prevalence_pct": {
+        "African Region": {
+          "slope_pp_per_year": 0.140373,
+          "ci": [
+            0.13608,
+            0.144666
+          ],
+          "r2": 0.999293,
+          "p": 4.5e-09,
+          "endpoint_slope": 0.139658,
+          "n_countries": 7,
+          "country_slope_mean": 0.140373,
+          "country_slope_min": 0.118683,
+          "country_slope_max": 0.178214,
+          "country_slope_ci": {
+            "n": 7,
+            "mean": 0.140373,
+            "lo": 0.119686,
+            "hi": 0.16106,
+            "sd": 0.022368
+          },
+          "level_2018": 2.5879,
+          "level_2024": 3.4258
+        },
+        "Eastern Mediterranean Region": {
+          "slope_pp_per_year": 0.134487,
+          "ci": [
+            0.126324,
+            0.142649
+          ],
+          "r2": 0.99722,
+          "p": 1.385e-07,
+          "endpoint_slope": 0.1325,
+          "n_countries": 1,
+          "country_slope_mean": 0.134487,
+          "country_slope_min": 0.134487,
+          "country_slope_max": 0.134487,
+          "country_slope_ci": {
+            "n": 1,
+            "mean": 0.134487
+          },
+          "level_2018": 6.0644,
+          "level_2024": 6.8594
+        },
+        "European Region": {
+          "slope_pp_per_year": 0.149153,
+          "ci": [
+            0.145861,
+            0.152444
+          ],
+          "r2": 0.999632,
+          "p": 9e-10,
+          "endpoint_slope": 0.149342,
+          "n_countries": 14,
+          "country_slope_mean": 0.150383,
+          "country_slope_min": 0.126596,
+          "country_slope_max": 0.180949,
+          "country_slope_ci": {
+            "n": 14,
+            "mean": 0.150383,
+            "lo": 0.14136,
+            "hi": 0.159405,
+            "sd": 0.015627
+          },
+          "level_2018": 10.3158,
+          "level_2024": 11.2119
+        },
+        "Region of the Americas": {
+          "slope_pp_per_year": 0.150925,
+          "ci": [
+            0.146407,
+            0.155443
+          ],
+          "r2": 0.999322,
+          "p": 4.1e-09,
+          "endpoint_slope": 0.150565,
+          "n_countries": 4,
+          "country_slope_mean": 0.145395,
+          "country_slope_min": 0.131083,
+          "country_slope_max": 0.171905,
+          "country_slope_ci": {
+            "n": 4,
+            "mean": 0.145395,
+            "lo": 0.115487,
+            "hi": 0.175303,
+            "sd": 0.018796
+          },
+          "level_2018": 8.1993,
+          "level_2024": 9.1027
+        },
+        "South-East Asia Region": {
+          "slope_pp_per_year": 0.192076,
+          "ci": [
+            0.177564,
+            0.206588
+          ],
+          "r2": 0.995699,
+          "p": 4.125e-07,
+          "endpoint_slope": 0.191354,
+          "n_countries": 1,
+          "country_slope_mean": 0.192076,
+          "country_slope_min": 0.192076,
+          "country_slope_max": 0.192076,
+          "country_slope_ci": {
+            "n": 1,
+            "mean": 0.192076
+          },
+          "level_2018": 4.45,
+          "level_2024": 5.5981
+        },
+        "Western Pacific Region": {
+          "slope_pp_per_year": 0.145977,
+          "ci": [
+            0.13277,
+            0.159184
+          ],
+          "r2": 0.993845,
+          "p": 1.0115e-06,
+          "endpoint_slope": 0.140729,
+          "n_countries": 5,
+          "country_slope_mean": 0.143681,
+          "country_slope_min": 0.123013,
+          "country_slope_max": 0.166172,
+          "country_slope_ci": {
+            "n": 5,
+            "mean": 0.143681,
+            "lo": 0.121139,
+            "hi": 0.166223,
+            "sd": 0.018155
+          },
+          "level_2018": 8.8367,
+          "level_2024": 9.6811
+        }
+      },
+      "diabetes_prevalence_pct": {
+        "African Region": {
+          "slope_pp_per_year": 0.12448,
+          "ci": [
+            0.120338,
+            0.128623
+          ],
+          "r2": 0.999163,
+          "p": 6.9e-09,
+          "endpoint_slope": 0.123006,
+          "n_countries": 7,
+          "country_slope_mean": 0.12448,
+          "country_slope_min": 0.082187,
+          "country_slope_max": 0.141384,
+          "country_slope_ci": {
+            "n": 7,
+            "mean": 0.12448,
+            "lo": 0.106122,
+            "hi": 0.142838,
+            "sd": 0.01985
+          },
+          "level_2018": 4.4379,
+          "level_2024": 5.176
+        },
+        "Eastern Mediterranean Region": {
+          "slope_pp_per_year": 0.116473,
+          "ci": [
+            0.091766,
+            0.14118
+          ],
+          "r2": 0.967073,
+          "p": 6.75966e-05,
+          "endpoint_slope": 0.110208,
+          "n_countries": 1,
+          "country_slope_mean": 0.116473,
+          "country_slope_min": 0.116473,
+          "country_slope_max": 0.116473,
+          "country_slope_ci": {
+            "n": 1,
+            "mean": 0.116473
+          },
+          "level_2018": 20.8181,
+          "level_2024": 21.4794
+        },
+        "European Region": {
+          "slope_pp_per_year": 0.117102,
+          "ci": [
+            0.113155,
+            0.121049
+          ],
+          "r2": 0.999141,
+          "p": 7.3e-09,
+          "endpoint_slope": 0.115294,
+          "n_countries": 14,
+          "country_slope_mean": 0.117516,
+          "country_slope_min": 0.093177,
+          "country_slope_max": 0.145469,
+          "country_slope_ci": {
+            "n": 14,
+            "mean": 0.117516,
+            "lo": 0.109008,
+            "hi": 0.126023,
+            "sd": 0.014735
+          },
+          "level_2018": 6.1616,
+          "level_2024": 6.8533
+        },
+        "Region of the Americas": {
+          "slope_pp_per_year": 0.111802,
+          "ci": [
+            0.105792,
+            0.117811
+          ],
+          "r2": 0.997818,
+          "p": 7.55e-08,
+          "endpoint_slope": 0.11247,
+          "n_countries": 4,
+          "country_slope_mean": 0.125242,
+          "country_slope_min": 0.087999,
+          "country_slope_max": 0.158326,
+          "country_slope_ci": {
+            "n": 4,
+            "mean": 0.125242,
+            "lo": 0.071439,
+            "hi": 0.179045,
+            "sd": 0.033812
+          },
+          "level_2018": 10.5082,
+          "level_2024": 11.183
+        },
+        "South-East Asia Region": {
+          "slope_pp_per_year": 0.127188,
+          "ci": [
+            0.122006,
+            0.132369
+          ],
+          "r2": 0.998746,
+          "p": 1.89e-08,
+          "endpoint_slope": 0.12875,
+          "n_countries": 1,
+          "country_slope_mean": 0.127188,
+          "country_slope_min": 0.127188,
+          "country_slope_max": 0.127188,
+          "country_slope_ci": {
+            "n": 1,
+            "mean": 0.127188
+          },
+          "level_2018": 9.7175,
+          "level_2024": 10.49
+        },
+        "Western Pacific Region": {
+          "slope_pp_per_year": 0.122376,
+          "ci": [
+            0.114596,
+            0.130156
+          ],
+          "r2": 0.996951,
+          "p": 1.744e-07,
+          "endpoint_slope": 0.119444,
+          "n_countries": 5,
+          "country_slope_mean": 0.12385,
+          "country_slope_min": 0.100134,
+          "country_slope_max": 0.137121,
+          "country_slope_ci": {
+            "n": 5,
+            "mean": 0.12385,
+            "lo": 0.105593,
+            "hi": 0.142108,
+            "sd": 0.014704
+          },
+          "level_2018": 6.9944,
+          "level_2024": 7.7111
+        }
+      }
+    },
+    "Q13_cancer": {
+      "High income": {
+        "n_countries": 19,
+        "by_year_row_mean": {
+          "2018": 664.9306,
+          "2019": 668.9108,
+          "2020": 672.4217,
+          "2021": 676.2216,
+          "2022": 680.2323,
+          "2023": 684.0122,
+          "2024": 688.493
+        },
+        "by_year_country_mean": {
+          "2018": 664.3562,
+          "2019": 668.4258,
+          "2020": 672.0119,
+          "2021": 675.8129,
+          "2022": 679.9451,
+          "2023": 683.6237,
+          "2024": 688.2543
+        },
+        "slope_row": {
+          "n": 7,
+          "slope": 3.88216,
+          "lo": 3.754064,
+          "hi": 4.010255,
+          "p": 6.6e-09,
+          "r2": 0.999177,
+          "intercept": -7169.384235
+        },
+        "slope_country_weighted": {
+          "n": 7,
+          "slope": 3.929404,
+          "lo": 3.794319,
+          "hi": 4.064488,
+          "p": 8.1e-09,
+          "r2": 0.999107,
+          "intercept": -7265.263223
+        },
+        "level_2018": 664.3562,
+        "level_2024": 688.2543,
+        "pct_change_2018_2024": 3.5972,
+        "relative_slope_pct_per_year": 0.5915
+      },
+      "Low income": {
+        "n_countries": 4,
+        "by_year_row_mean": {
+          "2018": 77.1437,
+          "2019": 74.8734,
+          "2020": 74.0297,
+          "2021": 71.6391,
+          "2022": 71.3312,
+          "2023": 69.5672,
+          "2024": 68.45
+        },
+        "by_year_country_mean": {
+          "2018": 77.1437,
+          "2019": 74.8734,
+          "2020": 74.0297,
+          "2021": 71.6391,
+          "2022": 71.3312,
+          "2023": 69.5672,
+          "2024": 68.45
+        },
+        "slope_row": {
+          "n": 7,
+          "slope": -1.406864,
+          "lo": -1.644677,
+          "hi": -1.16905,
+          "p": 2.22924e-05,
+          "r2": 0.978837,
+          "intercept": 2915.705301
+        },
+        "slope_country_weighted": {
+          "n": 7,
+          "slope": -1.406864,
+          "lo": -1.644677,
+          "hi": -1.16905,
+          "p": 2.22924e-05,
+          "r2": 0.978837,
+          "intercept": 2915.705301
+        },
+        "level_2018": 77.1437,
+        "level_2024": 68.45,
+        "pct_change_2018_2024": -11.2695,
+        "relative_slope_pct_per_year": -1.8237
+      },
+      "ratio_high_to_low_2018": 8.6119,
+      "ratio_high_to_low_2024": 10.0548,
+      "absolute_slope_ratio": -2.793
+    }
+  },
+  "probes": {
+    "country_level_driver_pairs": {
+      "pairs": {
+        "health_spend_per_capita_usd__mortality_per_1000": {
+          "n": 32,
+          "r": 0.332055,
+          "p": 0.0633491785,
+          "ci": [
+            -0.018817,
+            0.610108
+          ],
+          "spearman": 0.447581,
+          "spearman_p": 0.0102100585
+        },
+        "health_spend_per_capita_usd__excess_mortality_per_100k": {
+          "n": 32,
+          "r": -0.242445,
+          "p": 0.181235373,
+          "ci": [
+            -0.54506,
+            0.11606
+          ],
+          "spearman": -0.229106,
+          "spearman_p": 0.2071969849
+        },
+        "health_spend_per_capita_usd__elective_wait_weeks": {
+          "n": 32,
+          "r": -0.542054,
+          "p": 0.001352662,
+          "ci": [
+            -0.749151,
+            -0.238426
+          ],
+          "spearman": -0.545455,
+          "spearman_p": 0.0012436873
+        },
+        "health_spend_per_capita_usd__ed_4hr_pct": {
+          "n": 32,
+          "r": 0.581622,
+          "p": 0.0004804802,
+          "ci": [
+            0.292185,
+            0.773453
+          ],
+          "spearman": 0.559018,
+          "spearman_p": 0.0008816695
+        },
+        "health_spend_per_capita_usd__readmission_30d_pct": {
+          "n": 32,
+          "r": -0.083768,
+          "p": 0.648525014,
+          "ci": [
+            -0.420188,
+            0.272897
+          ],
+          "spearman": -0.026393,
+          "spearman_p": 0.8859854894
+        },
+        "beds_per_1000__icu_occupancy_pct": {
+          "n": 32,
+          "r": 0.252262,
+          "p": 0.1636555294,
+          "ci": [
+            -0.105732,
+            0.552369
+          ],
+          "spearman": 0.392595,
+          "spearman_p": 0.026243469
+        },
+        "beds_per_1000__elective_wait_weeks": {
+          "n": 32,
+          "r": -0.115449,
+          "p": 0.529216155,
+          "ci": [
+            -0.446181,
+            0.243029
+          ],
+          "spearman": -0.223607,
+          "spearman_p": 0.2186084887
+        },
+        "beds_per_1000__avg_length_of_stay_days": {
+          "n": 32,
+          "r": 0.898362,
+          "p": 0.0,
+          "ci": [
+            0.800395,
+            0.949593
+          ],
+          "spearman": 0.714443,
+          "spearman_p": 4.3734e-06
+        },
+        "doctors_per_1000__elective_wait_weeks": {
+          "n": 32,
+          "r": -0.416021,
+          "p": 0.0178739481,
+          "ci": [
+            -0.667836,
+            -0.078751
+          ],
+          "spearman": -0.43695,
+          "spearman_p": 0.0124000043
+        },
+        "nurses_per_1000__vacancy_rate_pct": {
+          "n": 32,
+          "r": -0.56252,
+          "p": 0.0008047836,
+          "ci": [
+            -0.761791,
+            -0.266002
+          ],
+          "spearman": -0.525293,
+          "spearman_p": 0.0020209529
+        },
+        "vacancy_rate_pct__ed_4hr_pct": {
+          "n": 32,
+          "r": -0.559525,
+          "p": 0.000870148,
+          "ci": [
+            -0.75995,
+            -0.261935
+          ],
+          "spearman": -0.508065,
+          "spearman_p": 0.0029907525
+        },
+        "vacancy_rate_pct__elective_wait_weeks": {
+          "n": 32,
+          "r": 0.208884,
+          "p": 0.2512465973,
+          "ci": [
+            -0.150793,
+            0.519723
+          ],
+          "spearman": 0.334311,
+          "spearman_p": 0.0614669847
+        },
+        "burnout_index__ed_4hr_pct": {
+          "n": 32,
+          "r": 0.080327,
+          "p": 0.6620915508,
+          "ci": [
+            -0.2761,
+            0.417332
+          ],
+          "spearman": 0.089076,
+          "spearman_p": 0.6278116801
+        },
+        "burnout_index__readmission_30d_pct": {
+          "n": 32,
+          "r": -0.105984,
+          "p": 0.5637277917,
+          "ci": [
+            -0.438474,
+            0.252024
+          ],
+          "spearman": -0.184384,
+          "spearman_p": 0.3123842742
+        },
+        "international_recruit_pct__vacancy_rate_pct": {
+          "n": 32,
+          "r": -0.205286,
+          "p": 0.2596878648,
+          "ci": [
+            -0.516974,
+            0.154464
+          ],
+          "spearman": -0.173754,
+          "spearman_p": 0.3415766964
+        },
+        "health_spend_per_capita_usd__cancer_incidence_per_100k": {
+          "n": 32,
+          "r": 0.820615,
+          "p": 8.9e-09,
+          "ci": [
+            0.661086,
+            0.909159
+          ],
+          "spearman": 0.796921,
+          "spearman_p": 4.83e-08
+        },
+        "health_spend_per_capita_usd__diabetes_prevalence_pct": {
+          "n": 32,
+          "r": -0.235662,
+          "p": 0.194134459,
+          "ci": [
+            -0.539983,
+            0.123152
+          ],
+          "spearman": -0.002933,
+          "spearman_p": 0.9872910278
+        },
+        "population_millions__icu_occupancy_pct": {
+          "n": 32,
+          "r": -0.138461,
+          "p": 0.4498032307,
+          "ci": [
+            -0.464718,
+            0.220898
+          ],
+          "spearman": -0.124267,
+          "spearman_p": 0.4980091266
+        }
+      },
+      "n_countries": 32,
+      "mde_r_at_32": 0.477886,
+      "bonferroni_alpha": 0.00277778,
+      "surviving_bonferroni": [
+        "beds_per_1000__avg_length_of_stay_days",
+        "health_spend_per_capita_usd__cancer_incidence_per_100k",
+        "health_spend_per_capita_usd__ed_4hr_pct",
+        "health_spend_per_capita_usd__elective_wait_weeks",
+        "nurses_per_1000__vacancy_rate_pct",
+        "vacancy_rate_pct__ed_4hr_pct"
+      ],
+      "nominally_significant": [
+        "beds_per_1000__avg_length_of_stay_days",
+        "doctors_per_1000__elective_wait_weeks",
+        "health_spend_per_capita_usd__cancer_incidence_per_100k",
+        "health_spend_per_capita_usd__ed_4hr_pct",
+        "health_spend_per_capita_usd__elective_wait_weeks",
+        "nurses_per_1000__vacancy_rate_pct",
+        "vacancy_rate_pct__ed_4hr_pct"
+      ]
+    },
+    "simpson_spend_mortality": {
+      "all_32": {
+        "r": 0.332055,
+        "p": 0.0633491785,
+        "n": 32
+      },
+      "High income": {
+        "r": -0.066438,
+        "p": 0.7869809625,
+        "n": 19
+      },
+      "Low income": {
+        "r": 0.001596,
+        "p": 0.9984035164,
+        "n": 4
+      },
+      "Lower middle income": {
+        "r": -0.560311,
+        "p": 0.4396886339,
+        "n": 4
+      },
+      "Upper middle income": {
+        "r": 0.171782,
+        "p": 0.7823614172,
+        "n": 5
+      }
+    },
+    "spread_across_countries": {
+      "health_spend_per_capita_usd": {
+        "top5_share_of_total_rate": 0.3799,
+        "top5": [
+          "United States",
+          "Switzerland",
+          "Norway",
+          "Denmark",
+          "Sweden"
+        ],
+        "max_over_min": 432.482,
+        "max": {
+          "country": "United States",
+          "value": 11615.23
+        },
+        "min": {
+          "country": "Ethiopia",
+          "value": 26.86
+        }
+      },
+      "cancer_incidence_per_100k": {
+        "top5_share_of_total_rate": 0.2639,
+        "top5": [
+          "Japan",
+          "Australia",
+          "Germany",
+          "France",
+          "Denmark"
+        ],
+        "max_over_min": 16.754,
+        "max": {
+          "country": "Japan",
+          "value": 841.85
+        },
+        "min": {
+          "country": "Uganda",
+          "value": 50.25
+        }
+      },
+      "doctors_per_1000": {
+        "top5_share_of_total_rate": 0.2844,
+        "top5": [
+          "Austria",
+          "Norway",
+          "Sweden",
+          "Germany",
+          "Switzerland"
+        ],
+        "max_over_min": 108.232,
+        "max": {
+          "country": "Austria",
+          "value": 5.41
+        },
+        "min": {
+          "country": "Malawi",
+          "value": 0.05
+        }
+      }
+    },
+    "icu_shock_vs_pre_beds_per_1000": {
+      "r": -0.458333,
+      "p": 0.0083365667,
+      "ci": [
+        -0.695822,
+        -0.130495
+      ],
+      "n": 32
+    },
+    "icu_shock_vs_pre_icu_occupancy_pct": {
+      "r": -0.566619,
+      "p": 0.0007223637,
+      "ci": [
+        -0.764304,
+        -0.271583
+      ],
+      "n": 32
+    },
+    "elective_rise_vs_icu_shock": {
+      "r": 0.454924,
+      "p": 0.008896038,
+      "ci": [
+        0.126259,
+        0.693594
+      ],
+      "n": 32,
+      "mde_r_at_32": 0.477886
+    },
+    "elective_rise_vs_resp_shock": {
+      "r": 0.044769,
+      "p": 0.8077749532,
+      "n": 32
+    },
+    "recovery_2024_ratio_drivers": {
+      "pairs": {
+        "health_spend_per_capita_usd": {
+          "r": -0.091612,
+          "p": 0.6180120886,
+          "ci": [
+            -0.426676,
+            0.265565
+          ]
+        },
+        "beds_per_1000": {
+          "r": -0.230971,
+          "p": 0.2034209079,
+          "ci": [
+            -0.536459,
+            0.128035
+          ]
+        },
+        "doctors_per_1000": {
+          "r": -0.166259,
+          "p": 0.3631203429,
+          "ci": [
+            -0.486735,
+            0.193662
+          ]
+        },
+        "nurses_per_1000": {
+          "r": -0.190371,
+          "p": 0.296654126,
+          "ci": [
+            -0.505508,
+            0.16958
+          ]
+        },
+        "vacancy_rate_pct": {
+          "r": 0.327437,
+          "p": 0.0673441113,
+          "ci": [
+            -0.023997,
+            0.606844
+          ]
+        },
+        "burnout_index": {
+          "r": 0.060931,
+          "p": 0.740439496,
+          "ci": [
+            -0.29401,
+            0.401103
+          ]
+        }
+      },
+      "n": 32,
+      "mde_r_at_32": 0.477886,
+      "ratio_mean": 1.2881,
+      "ratio_ci": {
+        "n": 32,
+        "mean": 1.28809,
+        "lo": 1.214632,
+        "hi": 1.361548,
+        "sd": 0.203745
+      },
+      "ratio_by_country": {
+        "Sweden": 1.0116,
+        "Germany": 1.0138,
+        "Finland": 1.0144,
+        "Norway": 1.0145,
+        "Denmark": 1.0309,
+        "New Zealand": 1.0809,
+        "Japan": 1.096,
+        "South Korea": 1.1082,
+        "China": 1.1455,
+        "Australia": 1.1722,
+        "Nigeria": 1.2547,
+        "South Africa": 1.2783,
+        "Egypt": 1.2791,
+        "Rwanda": 1.2831,
+        "Brazil": 1.302,
+        "Mexico": 1.3053,
+        "T\u00fcrkiye": 1.3102,
+        "Ethiopia": 1.3236,
+        "Kenya": 1.327,
+        "Uganda": 1.3335,
+        "Switzerland": 1.3395,
+        "United States": 1.3397,
+        "Austria": 1.3397,
+        "Spain": 1.3509,
+        "India": 1.357,
+        "Malawi": 1.3618,
+        "Canada": 1.3896,
+        "Italy": 1.4184,
+        "Ireland": 1.46,
+        "Netherlands": 1.5239,
+        "France": 1.6661,
+        "United Kingdom": 1.9872
+      },
+      "countries_back_at_or_below_2019": 0,
+      "countries_within_5pct_of_2019": 5
+    },
+    "country_level_group_tests": {
+      "tests": {
+        "elective_wait_weeks__income_group": {
+          "eta2_country_level": 0.275734,
+          "null_mean": 0.096281,
+          "perm_p": 0.029,
+          "kw_p": 0.0301310509,
+          "n_countries": 32,
+          "group_sizes": {
+            "High income": 19,
+            "Upper middle income": 5,
+            "Lower middle income": 4,
+            "Low income": 4
+          },
+          "group_means": {
+            "High income": 11.7044,
+            "Low income": 14.4297,
+            "Lower middle income": 13.4569,
+            "Upper middle income": 15.7105
+          }
+        },
+        "elective_wait_weeks__healthcare_model": {
+          "eta2_country_level": 0.12691,
+          "null_mean": 0.128385,
+          "perm_p": 0.427,
+          "kw_p": 0.3278626784,
+          "n_countries": 32,
+          "group_sizes": {
+            "Beveridge": 12,
+            "Bismarck": 8,
+            "National Health Insurance": 6,
+            "Out-of-Pocket Led": 5,
+            "Private Insurance Led": 1
+          },
+          "group_means": {
+            "Beveridge": 12.6874,
+            "Bismarck": 13.644,
+            "National Health Insurance": 12.1185,
+            "Out-of-Pocket Led": 14.0064,
+            "Private Insurance Led": 8.339
+          }
+        },
+        "elective_wait_weeks__who_region": {
+          "eta2_country_level": 0.262891,
+          "null_mean": 0.157156,
+          "perm_p": 0.132,
+          "kw_p": 0.1488144853,
+          "n_countries": 32,
+          "group_sizes": {
+            "European Region": 14,
+            "African Region": 7,
+            "Western Pacific Region": 5,
+            "Region of the Americas": 4,
+            "Eastern Mediterranean Region": 1,
+            "South-East Asia Region": 1
+          },
+          "group_means": {
+            "African Region": 15.2462,
+            "Eastern Mediterranean Region": 9.9545,
+            "European Region": 12.6515,
+            "Region of the Americas": 12.3522,
+            "South-East Asia Region": 14.8857,
+            "Western Pacific Region": 10.8781
+          }
+        },
+        "ed_4hr_pct__income_group": {
+          "eta2_country_level": 0.702899,
+          "null_mean": 0.101119,
+          "perm_p": 0.0,
+          "kw_p": 0.0007412307,
+          "n_countries": 32,
+          "group_sizes": {
+            "High income": 19,
+            "Upper middle income": 5,
+            "Lower middle income": 4,
+            "Low income": 4
+          },
+          "group_means": {
+            "High income": 76.8318,
+            "Low income": 58.3138,
+            "Lower middle income": 67.1743,
+            "Upper middle income": 72.7966
+          }
+        },
+        "ed_4hr_pct__healthcare_model": {
+          "eta2_country_level": 0.326837,
+          "null_mean": 0.128069,
+          "perm_p": 0.0205,
+          "kw_p": 0.0408589726,
+          "n_countries": 32,
+          "group_sizes": {
+            "Beveridge": 12,
+            "Bismarck": 8,
+            "National Health Insurance": 6,
+            "Out-of-Pocket Led": 5,
+            "Private Insurance Led": 1
+          },
+          "group_means": {
+            "Beveridge": 75.3379,
+            "Bismarck": 75.8443,
+            "National Health Insurance": 69.3932,
+            "Out-of-Pocket Led": 64.3598,
+            "Private Insurance Led": 76.7723
+          }
+        },
+        "ed_4hr_pct__who_region": {
+          "eta2_country_level": 0.54307,
+          "null_mean": 0.16552,
+          "perm_p": 0.001,
+          "kw_p": 0.0055396536,
+          "n_countries": 32,
+          "group_sizes": {
+            "European Region": 14,
+            "African Region": 7,
+            "Western Pacific Region": 5,
+            "Region of the Americas": 4,
+            "Eastern Mediterranean Region": 1,
+            "South-East Asia Region": 1
+          },
+          "group_means": {
+            "African Region": 64.3665,
+            "Eastern Mediterranean Region": 62.7214,
+            "European Region": 77.6347,
+            "Region of the Americas": 74.2569,
+            "South-East Asia Region": 65.758,
+            "Western Pacific Region": 72.5563
+          }
+        },
+        "icu_occupancy_pct__income_group": {
+          "eta2_country_level": 0.443496,
+          "null_mean": 0.09945,
+          "perm_p": 0.001,
+          "kw_p": 0.0088438132,
+          "n_countries": 32,
+          "group_sizes": {
+            "High income": 19,
+            "Upper middle income": 5,
+            "Lower middle income": 4,
+            "Low income": 4
+          },
+          "group_means": {
+            "High income": 76.4152,
+            "Low income": 66.3429,
+            "Lower middle income": 68.4942,
+            "Upper middle income": 75.4618
+          }
+        },
+        "icu_occupancy_pct__healthcare_model": {
+          "eta2_country_level": 0.245664,
+          "null_mean": 0.129943,
+          "perm_p": 0.111,
+          "kw_p": 0.0665590163,
+          "n_countries": 32,
+          "group_sizes": {
+            "Beveridge": 12,
+            "Bismarck": 8,
+            "National Health Insurance": 6,
+            "Out-of-Pocket Led": 5,
+            "Private Insurance Led": 1
+          },
+          "group_means": {
+            "Beveridge": 76.4748,
+            "Bismarck": 74.6847,
+            "National Health Insurance": 73.5679,
+            "Out-of-Pocket Led": 67.9541,
+            "Private Insurance Led": 72.1937
+          }
+        },
+        "icu_occupancy_pct__who_region": {
+          "eta2_country_level": 0.515513,
+          "null_mean": 0.16481,
+          "perm_p": 0.0035,
+          "kw_p": 0.0464591688,
+          "n_countries": 32,
+          "group_sizes": {
+            "European Region": 14,
+            "African Region": 7,
+            "Western Pacific Region": 5,
+            "Region of the Americas": 4,
+            "Eastern Mediterranean Region": 1,
+            "South-East Asia Region": 1
+          },
+          "group_means": {
+            "African Region": 69.7861,
+            "Eastern Mediterranean Region": 57.3714,
+            "European Region": 77.1286,
+            "Region of the Americas": 74.6143,
+            "South-East Asia Region": 70.4839,
+            "Western Pacific Region": 74.7862
+          }
+        },
+        "health_spend_per_capita_usd__income_group": {
+          "eta2_country_level": 0.726116,
+          "null_mean": 0.09741,
+          "perm_p": 0.0,
+          "kw_p": 2.16718e-05,
+          "n_countries": 32,
+          "group_sizes": {
+            "High income": 19,
+            "Upper middle income": 5,
+            "Lower middle income": 4,
+            "Low income": 4
+          },
+          "group_means": {
+            "High income": 6112.8716,
+            "Low income": 38.2232,
+            "Lower middle income": 86.5625,
+            "Upper middle income": 634.7018
+          }
+        },
+        "health_spend_per_capita_usd__healthcare_model": {
+          "eta2_country_level": 0.423699,
+          "null_mean": 0.122302,
+          "perm_p": 0.0025,
+          "kw_p": 0.00841905,
+          "n_countries": 32,
+          "group_sizes": {
+            "Beveridge": 12,
+            "Bismarck": 8,
+            "National Health Insurance": 6,
+            "Out-of-Pocket Led": 5,
+            "Private Insurance Led": 1
+          },
+          "group_means": {
+            "Beveridge": 4311.8244,
+            "Bismarck": 5023.9085,
+            "National Health Insurance": 2657.4449,
+            "Out-of-Pocket Led": 64.8304,
+            "Private Insurance Led": 11615.2292
+          }
+        },
+        "health_spend_per_capita_usd__who_region": {
+          "eta2_country_level": 0.493695,
+          "null_mean": 0.161771,
+          "perm_p": 0.004,
+          "kw_p": 0.0019007089,
+          "n_countries": 32,
+          "group_sizes": {
+            "European Region": 14,
+            "African Region": 7,
+            "Western Pacific Region": 5,
+            "Region of the Americas": 4,
+            "Eastern Mediterranean Region": 1,
+            "South-East Asia Region": 1
+          },
+          "group_means": {
+            "African Region": 132.1224,
+            "Eastern Mediterranean Region": 126.4911,
+            "European Region": 5763.9544,
+            "Region of the Americas": 4742.7336,
+            "South-East Asia Region": 63.2857,
+            "Western Pacific Region": 3807.2562
+          }
+        },
+        "mortality_per_1000__income_group": {
+          "eta2_country_level": 0.243825,
+          "null_mean": 0.09714,
+          "perm_p": 0.0425,
+          "kw_p": 0.0258906641,
+          "n_countries": 32,
+          "group_sizes": {
+            "High income": 19,
+            "Upper middle income": 5,
+            "Lower middle income": 4,
+            "Low income": 4
+          },
+          "group_means": {
+            "High income": 9.0457,
+            "Low income": 6.5191,
+            "Lower middle income": 8.4911,
+            "Upper middle income": 7.3162
+          }
+        },
+        "mortality_per_1000__healthcare_model": {
+          "eta2_country_level": 0.16782,
+          "null_mean": 0.128492,
+          "perm_p": 0.263,
+          "kw_p": 0.1582349283,
+          "n_countries": 32,
+          "group_sizes": {
+            "Beveridge": 12,
+            "Bismarck": 8,
+            "National Health Insurance": 6,
+            "Out-of-Pocket Led": 5,
+            "Private Insurance Led": 1
+          },
+          "group_means": {
+            "Beveridge": 8.6754,
+            "Bismarck": 9.2065,
+            "National Health Insurance": 7.1079,
+            "Out-of-Pocket Led": 7.7413,
+            "Private Insurance Led": 9.3798
+          }
+        },
+        "mortality_per_1000__who_region": {
+          "eta2_country_level": 0.190577,
+          "null_mean": 0.162594,
+          "perm_p": 0.336,
+          "kw_p": 0.1387550339,
+          "n_countries": 32,
+          "group_sizes": {
+            "European Region": 14,
+            "African Region": 7,
+            "Western Pacific Region": 5,
+            "Region of the Americas": 4,
+            "Eastern Mediterranean Region": 1,
+            "South-East Asia Region": 1
+          },
+          "group_means": {
+            "African Region": 8.039,
+            "Eastern Mediterranean Region": 5.7834,
+            "European Region": 9.2222,
+            "Region of the Americas": 7.7441,
+            "South-East Asia Region": 7.3262,
+            "Western Pacific Region": 7.8043
+          }
+        },
+        "excess_mortality_per_100k__income_group": {
+          "eta2_country_level": 0.092084,
+          "null_mean": 0.095886,
+          "perm_p": 0.4255,
+          "kw_p": 0.4554642678,
+          "n_countries": 32,
+          "group_sizes": {
+            "High income": 19,
+            "Upper middle income": 5,
+            "Lower middle income": 4,
+            "Low income": 4
+          },
+          "group_means": {
+            "High income": 10.6419,
+            "Low income": 11.2712,
+            "Lower middle income": 12.948,
+            "Upper middle income": 13.9829
+          }
+        },
+        "excess_mortality_per_100k__healthcare_model": {
+          "eta2_country_level": 0.165214,
+          "null_mean": 0.13042,
+          "perm_p": 0.2875,
+          "kw_p": 0.1658135486,
+          "n_countries": 32,
+          "group_sizes": {
+            "Beveridge": 12,
+            "Bismarck": 8,
+            "National Health Insurance": 6,
+            "Out-of-Pocket Led": 5,
+            "Private Insurance Led": 1
+          },
+          "group_means": {
+            "Beveridge": 11.7903,
+            "Bismarck": 12.3367,
+            "National Health Insurance": 8.2995,
+            "Out-of-Pocket Led": 12.5629,
+            "Private Insurance Led": 16.1991
+          }
+        },
+        "excess_mortality_per_100k__who_region": {
+          "eta2_country_level": 0.287269,
+          "null_mean": 0.159861,
+          "perm_p": 0.0855,
+          "kw_p": 0.0917050021,
+          "n_countries": 32,
+          "group_sizes": {
+            "European Region": 14,
+            "African Region": 7,
+            "Western Pacific Region": 5,
+            "Region of the Americas": 4,
+            "Eastern Mediterranean Region": 1,
+            "South-East Asia Region": 1
+          },
+          "group_means": {
+            "African Region": 12.5379,
+            "Eastern Mediterranean Region": 12.833,
+            "European Region": 11.6067,
+            "Region of the Americas": 14.0089,
+            "South-East Asia Region": 15.9929,
+            "Western Pacific Region": 6.7732
+          }
+        }
+      },
+      "bonferroni_alpha": 0.00277778,
+      "surviving_bonferroni": [
+        "ed_4hr_pct__income_group",
+        "ed_4hr_pct__who_region",
+        "health_spend_per_capita_usd__healthcare_model",
+        "health_spend_per_capita_usd__income_group",
+        "icu_occupancy_pct__income_group"
+      ]
+    },
+    "excess_mortality": {
+      "by_quarter": {
+        "2018 Q1": -0.1269,
+        "2018 Q2": -0.467,
+        "2018 Q3": -0.0358,
+        "2018 Q4": -0.3255,
+        "2019 Q1": -0.0849,
+        "2019 Q2": -0.2811,
+        "2019 Q3": -0.1575,
+        "2019 Q4": -0.3519,
+        "2020 Q1": 2.5222,
+        "2020 Q2": 30.5363,
+        "2020 Q3": 9.8542,
+        "2020 Q4": 26.5934,
+        "2021 Q1": 31.7094,
+        "2021 Q2": 17.4377,
+        "2021 Q3": 18.8821,
+        "2021 Q4": 14.1717,
+        "2022 Q1": 24.3854,
+        "2022 Q2": 18.4906,
+        "2022 Q3": 20.2745,
+        "2022 Q4": 21.8717,
+        "2023 Q1": 16.7976,
+        "2023 Q2": 12.9632,
+        "2023 Q3": 11.7009,
+        "2023 Q4": 12.5349,
+        "2024 Q1": 9.0288,
+        "2024 Q2": 6.8991,
+        "2024 Q3": 6.784,
+        "2024 Q4": 5.8882
+      },
+      "by_phase": {
+        "Acute Pandemic": 22.5022,
+        "Post-Pandemic": 10.3246,
+        "Pre-Pandemic": 0.0768,
+        "Recovery": 19.8388
+      },
+      "peak_quarter": "2021 Q1",
+      "peak_value": 31.7094,
+      "quarters_negative": 8,
+      "post_mean": 10.3246,
+      "pre_mean": 0.0768,
+      "country_variance_share": 0.089576,
+      "phase_variance_share": 0.395682
+    },
+    "phase_response_by_measure": {
+      "ranked_by_abs_pct": [
+        "excess_mortality_per_100k",
+        "elective_wait_weeks",
+        "respiratory_illness_pct",
+        "icu_occupancy_pct",
+        "mortality_per_1000",
+        "health_spend_per_capita_usd",
+        "cardiovascular_prevalence_pct",
+        "ed_4hr_pct",
+        "diabetes_prevalence_pct",
+        "beds_per_1000",
+        "cancer_incidence_per_100k",
+        "readmission_30d_pct",
+        "avg_length_of_stay_days"
+      ],
+      "per_measure": {
+        "beds_per_1000": {
+          "mean_abs_change": -0.0634,
+          "mean_pct_change": -1.9586,
+          "ci_pct": {
+            "n": 32,
+            "mean": -1.958596,
+            "lo": -2.105303,
+            "hi": -1.811889,
+            "sd": 0.406911
+          },
+          "paired_t": -6.7037,
+          "paired_p": 1.68615e-07,
+          "countries_rising": 0,
+          "cohen_dz": -1.1851
+        },
+        "icu_occupancy_pct": {
+          "mean_abs_change": 10.1516,
+          "mean_pct_change": 14.777,
+          "ci_pct": {
+            "n": 32,
+            "mean": 14.776983,
+            "lo": 11.857113,
+            "hi": 17.696853,
+            "sd": 8.098636
+          },
+          "paired_t": 12.2562,
+          "paired_p": 0.0,
+          "countries_rising": 32,
+          "cohen_dz": 2.1666
+        },
+        "ed_4hr_pct": {
+          "mean_abs_change": -3.7862,
+          "mean_pct_change": -4.8436,
+          "ci_pct": {
+            "n": 32,
+            "mean": -4.843616,
+            "lo": -5.435874,
+            "hi": -4.251358,
+            "sd": 1.642704
+          },
+          "paired_t": -20.5684,
+          "paired_p": 0.0,
+          "countries_rising": 0,
+          "cohen_dz": -3.636
+        },
+        "elective_wait_weeks": {
+          "mean_abs_change": 6.1707,
+          "mean_pct_change": 64.5311,
+          "ci_pct": {
+            "n": 32,
+            "mean": 64.531112,
+            "lo": 54.125922,
+            "hi": 74.936302,
+            "sd": 28.86014
+          },
+          "paired_t": 11.6618,
+          "paired_p": 1e-12,
+          "countries_rising": 32,
+          "cohen_dz": 2.0615
+        },
+        "excess_mortality_per_100k": {
+          "mean_abs_change": 24.2218,
+          "mean_pct_change": 3892.8124,
+          "ci_pct": {
+            "n": 32,
+            "mean": 3892.812365,
+            "lo": -14464.86271,
+            "hi": 22250.487441,
+            "sd": 50917.38544
+          },
+          "paired_t": 7.6537,
+          "paired_p": 1.2449e-08,
+          "countries_rising": 32,
+          "cohen_dz": 1.353
+        },
+        "mortality_per_1000": {
+          "mean_abs_change": 0.9602,
+          "mean_pct_change": 12.8232,
+          "ci_pct": {
+            "n": 32,
+            "mean": 12.823183,
+            "lo": 9.031049,
+            "hi": 16.615318,
+            "sd": 10.517976
+          },
+          "paired_t": 7.615,
+          "paired_p": 1.3818e-08,
+          "countries_rising": 32,
+          "cohen_dz": 1.3462
+        },
+        "readmission_30d_pct": {
+          "mean_abs_change": -0.0884,
+          "mean_pct_change": -0.6561,
+          "ci_pct": {
+            "n": 32,
+            "mean": -0.656053,
+            "lo": -1.345071,
+            "hi": 0.032966,
+            "sd": 1.911082
+          },
+          "paired_t": -1.9475,
+          "paired_p": 0.060577523933,
+          "countries_rising": 12,
+          "cohen_dz": -0.3443
+        },
+        "avg_length_of_stay_days": {
+          "mean_abs_change": 0.0206,
+          "mean_pct_change": 0.1991,
+          "ci_pct": {
+            "n": 32,
+            "mean": 0.19914,
+            "lo": -0.289577,
+            "hi": 0.687857,
+            "sd": 1.355519
+          },
+          "paired_t": 1.0022,
+          "paired_p": 0.324022862796,
+          "countries_rising": 16,
+          "cohen_dz": 0.1772
+        },
+        "cardiovascular_prevalence_pct": {
+          "mean_abs_change": 0.269,
+          "mean_pct_change": 4.8586,
+          "ci_pct": {
+            "n": 32,
+            "mean": 4.858555,
+            "lo": 3.519867,
+            "hi": 6.197244,
+            "sd": 3.713025
+          },
+          "paired_t": 31.3227,
+          "paired_p": 0.0,
+          "countries_rising": 32,
+          "cohen_dz": 5.5371
+        },
+        "diabetes_prevalence_pct": {
+          "mean_abs_change": 0.2196,
+          "mean_pct_change": 3.9614,
+          "ci_pct": {
+            "n": 32,
+            "mean": 3.961415,
+            "lo": 3.132045,
+            "hi": 4.790786,
+            "sd": 2.300367
+          },
+          "paired_t": 21.5823,
+          "paired_p": 0.0,
+          "countries_rising": 32,
+          "cohen_dz": 3.8152
+        },
+        "cancer_incidence_per_100k": {
+          "mean_abs_change": 4.5326,
+          "mean_pct_change": 0.7403,
+          "ci_pct": {
+            "n": 32,
+            "mean": 0.740348,
+            "lo": -0.063186,
+            "hi": 1.543883,
+            "sd": 2.228707
+          },
+          "paired_t": 5.8237,
+          "paired_p": 2.028149e-06,
+          "countries_rising": 27,
+          "cohen_dz": 1.0295
+        },
+        "respiratory_illness_pct": {
+          "mean_abs_change": 1.7807,
+          "mean_pct_change": 20.9958,
+          "ci_pct": {
+            "n": 32,
+            "mean": 20.995808,
+            "lo": 18.417407,
+            "hi": 23.574209,
+            "sd": 7.151528
+          },
+          "paired_t": 18.8905,
+          "paired_p": 0.0,
+          "countries_rising": 32,
+          "cohen_dz": 3.3394
+        },
+        "health_spend_per_capita_usd": {
+          "mean_abs_change": 230.9731,
+          "mean_pct_change": 6.7048,
+          "ci_pct": {
+            "n": 32,
+            "mean": 6.704805,
+            "lo": 6.518315,
+            "hi": 6.891295,
+            "sd": 0.517254
+          },
+          "paired_t": 6.1055,
+          "paired_p": 9.09168e-07,
+          "countries_rising": 32,
+          "cohen_dz": 1.0793
+        }
+      },
+      "bonferroni_alpha": 0.00384615,
+      "responded": [
+        "beds_per_1000",
+        "cancer_incidence_per_100k",
+        "cardiovascular_prevalence_pct",
+        "diabetes_prevalence_pct",
+        "ed_4hr_pct",
+        "elective_wait_weeks",
+        "excess_mortality_per_100k",
+        "health_spend_per_capita_usd",
+        "icu_occupancy_pct",
+        "mortality_per_1000",
+        "respiratory_illness_pct"
+      ],
+      "did_not_respond": [
+        "avg_length_of_stay_days",
+        "readmission_30d_pct"
+      ]
+    }
+  }
+}

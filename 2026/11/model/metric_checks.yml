@@ -1,0 +1,184 @@
+# G7 verification spec - every number the UI renders, and the SQL that reproduces it.
+#
+# ZERO TOLERANCE (1e-6 relative). These run against the curated PARQUET via DuckDB - a
+# different engine and code path from the browser's TypeScript aggregation (app/src/data.ts),
+# so agreement means something.
+#
+# `metrics` - scalars. DOM: <el data-metric="NAME" data-value="N">.
+#
+# Written straight from app/src/data.ts, definition by definition, which is what made 2026/10
+# reconcile on the first run. The definitions that matter:
+#
+#   * Every figure is a MEAN. No measure is summed anywhere.
+#   * A country figure is the mean of 32 COUNTRY MEANS, not of 5,936 region-quarters. Where the
+#     pooled version differs it is a different quantity with a different name, never an alias:
+#     the page's ED phase levels are country means (79.58 pre-pandemic), the pooled figure is
+#     81.09, and `fct_region_quarter` carries the pooled one under `pooled_*`.
+#   * The band index is a quarter's country mean divided by that country's own 2019 ANNUAL mean.
+#     Both operands are quantised to 6dp once in build.py, so SQL over parquet reproduces the
+#     browser's double exactly rather than approximately.
+#   * p-values, permutation results and MDEs are LOOKUPS into dim_evidence. They are not
+#     recomputed here, because the same test with a different replication count is a different
+#     number (LEARNINGS 2026/04).
+
+metrics:
+  # ---------------------------------------------------------------- masthead
+  kpi.icu_rose: SELECT count(*) FROM mart_country WHERE icu_shock_pp > 0
+  kpi.back_to_2019: SELECT count(*) FROM mart_country WHERE recovery_ratio_2024 <= 1.0
+  kpi.uk_recovery_ratio: SELECT recovery_ratio_2024 FROM mart_country WHERE is_uk
+  kpi.contract_holds: SELECT count(*) FROM dim_contract WHERE verdict = 'HOLDS'
+
+  # ---------------------------------------------------------------- scope bar, default state
+  selected.countries: SELECT count(*) FROM mart_country
+
+  # ---------------------------------------------------------------- the signature band
+  # one trajectory per country, indexed to its own 2019 annual mean; "above baseline" is the
+  # SINGLE FINAL QUARTER cut, which is 30 of 32 - the annual-mean cut is 32 of 32 and is the
+  # figure the KPI strip reports. Both are published, each naming its cut.
+  band.above_baseline: |
+    WITH ix AS (
+      SELECT q.country_id,
+             q.elective_wait_weeks / c.wait_2019 AS ix
+      FROM mart_country_quarter q JOIN mart_country c USING (country_id)
+      WHERE q.date_id = (SELECT max(date_id) FROM dim_date))
+    SELECT count(*) FROM ix WHERE ix > 1
+  band.pre_spread: &pre_spread |
+    WITH ix AS (
+      SELECT q.date_id, q.elective_wait_weeks / c.wait_2019 AS ix
+      FROM mart_country_quarter q JOIN mart_country c USING (country_id)),
+         s AS (
+      SELECT i.date_id, stddev_samp(i.ix) AS sd FROM ix i JOIN dim_date d USING (date_id)
+      WHERE d.year <= 2019 GROUP BY 1)
+    SELECT avg(sd) FROM s
+  band.end_spread: &end_spread |
+    WITH ix AS (
+      SELECT q.date_id, q.elective_wait_weeks / c.wait_2019 AS ix
+      FROM mart_country_quarter q JOIN mart_country c USING (country_id))
+    SELECT stddev_samp(ix) FROM ix WHERE date_id = (SELECT max(date_id) FROM dim_date)
+  band.spread_ratio: |
+    WITH ix AS (
+      SELECT q.date_id, q.elective_wait_weeks / c.wait_2019 AS ix
+      FROM mart_country_quarter q JOIN mart_country c USING (country_id)),
+         pre AS (
+      SELECT avg(sd) AS v FROM (
+        SELECT stddev_samp(i.ix) AS sd FROM ix i JOIN dim_date d USING (date_id)
+        WHERE d.year <= 2019 GROUP BY i.date_id)),
+         fin AS (
+      SELECT stddev_samp(ix) AS v FROM ix
+      WHERE date_id = (SELECT max(date_id) FROM dim_date))
+    SELECT (SELECT v FROM fin) / (SELECT v FROM pre)
+
+  # ---------------------------------------------------------------- acute care after the acute phase
+  # country-mean phase levels, matching the panel's stated cut
+  ed.worst_drop_pp: |
+    WITH p AS (SELECT pandemic_phase, avg(ed_4hr_pct) AS ed FROM mart_country_phase GROUP BY 1)
+    SELECT min(ed - (SELECT ed FROM p WHERE pandemic_phase = 'Pre-Pandemic')) FROM p
+  ed.final_gap_pp: |
+    WITH q AS (
+      SELECT date_id, avg(ed_4hr_pct) AS ed FROM mart_country_quarter GROUP BY 1),
+         pre AS (
+      SELECT avg(ed_4hr_pct) AS ed FROM mart_country_phase WHERE pandemic_phase = 'Pre-Pandemic')
+    SELECT (SELECT ed FROM q WHERE date_id = (SELECT max(date_id) FROM dim_date))
+         - (SELECT ed FROM pre)
+  ed.share_recovered: |
+    WITH q AS (
+      SELECT date_id, avg(ed_4hr_pct) AS ed FROM mart_country_quarter GROUP BY 1),
+         pre AS (
+      SELECT avg(ed_4hr_pct) AS ed FROM mart_country_phase WHERE pandemic_phase = 'Pre-Pandemic'),
+         t AS (SELECT min(ed) AS ed FROM q),
+         f AS (SELECT ed FROM q WHERE date_id = (SELECT max(date_id) FROM dim_date))
+    SELECT ((SELECT ed FROM f) - (SELECT ed FROM t))
+         / ((SELECT ed FROM pre) - (SELECT ed FROM t))
+
+  # ---------------------------------------------------------------- the crossover
+  cross.eu_worse_2021: &eu_worse_2021 |
+    SELECT count(*) FROM mart_country_year y JOIN dim_country c USING (country_id)
+    WHERE c.is_eu_member AND y.year = 2021
+      AND y.elective_wait_weeks > (
+        SELECT elective_wait_weeks FROM mart_country_year y2
+        JOIN dim_country c2 USING (country_id) WHERE c2.is_uk AND y2.year = 2021)
+  cross.eu_worse_2024: |
+    SELECT count(*) FROM mart_country_year y JOIN dim_country c USING (country_id)
+    WHERE c.is_eu_member AND y.year = 2024
+      AND y.elective_wait_weeks > (
+        SELECT elective_wait_weeks FROM mart_country_year y2
+        JOIN dim_country c2 USING (country_id) WHERE c2.is_uk AND y2.year = 2024)
+  cross.uk_to_eu_2021: |
+    SELECT (SELECT y.elective_wait_weeks FROM mart_country_year y
+            JOIN dim_country c USING (country_id) WHERE c.is_uk AND y.year = 2021)
+         / (SELECT avg(y.elective_wait_weeks) FROM mart_country_year y
+            JOIN dim_country c USING (country_id) WHERE c.is_eu_member AND y.year = 2021)
+  cross.uk_to_eu_2024: |
+    SELECT (SELECT y.elective_wait_weeks FROM mart_country_year y
+            JOIN dim_country c USING (country_id) WHERE c.is_uk AND y.year = 2024)
+         / (SELECT avg(y.elective_wait_weeks) FROM mart_country_year y
+            JOIN dim_country c USING (country_id) WHERE c.is_eu_member AND y.year = 2024)
+
+  # ---------------------------------------------------------------- the UK triptych
+  # NOTE the two different comparison sets, exactly as the archive brief defines them:
+  # is_eu_member is 10 countries; in_other_high_income is 18 and includes all ten of them.
+  uk.vacancy_ratio: |
+    SELECT (SELECT vacancy_rate_pct FROM mart_country WHERE is_uk)
+         / (SELECT avg(vacancy_rate_pct) FROM mart_country WHERE is_eu_member)
+  uk.eu_above_vacancy: |
+    SELECT count(*) FROM mart_country
+    WHERE is_eu_member
+      AND vacancy_rate_pct > (SELECT vacancy_rate_pct FROM mart_country WHERE is_uk)
+  uk.burnout_change: SELECT burnout_change FROM mart_country WHERE is_uk
+  uk.other_hi_burnout_change: SELECT avg(burnout_change) FROM mart_country WHERE in_other_high_income
+  uk.spend_ratio: |
+    SELECT (SELECT health_spend_per_capita_usd FROM mart_country WHERE is_uk)
+         / (SELECT avg(health_spend_per_capita_usd) FROM mart_country WHERE is_eu_member)
+
+  # ---------------------------------------------------------------- the null and its control
+  corr.mde: SELECT value FROM dim_evidence WHERE evidence_key = 'recovery.mde_r'
+
+  # ---------------------------------------------------------------- what moved
+  # restricted to the quarterly fact and excluding excess mortality, as the panel states
+  resp.responded: |
+    SELECT count(*) FROM dim_measure
+    WHERE fact = 'fct_region_quarter' AND responded_to_pandemic
+      AND measure <> 'excess_mortality_per_100k'
+  resp.inert: |
+    SELECT count(*) FROM dim_measure
+    WHERE fact = 'fct_region_quarter' AND NOT responded_to_pandemic
+      AND measure <> 'excess_mortality_per_100k'
+
+  # ---------------------------------------------------------------- recorded, not true
+  cancer.slope_high: SELECT value FROM dim_evidence WHERE evidence_key = 'cancer.slope.high_income'
+  cancer.slope_low: SELECT value FROM dim_evidence WHERE evidence_key = 'cancer.slope.low_income'
+  cancer.ratio_start: |
+    SELECT (SELECT avg(y.cancer_incidence_per_100k) FROM mart_country_year y
+            JOIN dim_country c USING (country_id)
+            WHERE c.income_group = 'High income' AND y.year = 2018)
+         / (SELECT avg(y.cancer_incidence_per_100k) FROM mart_country_year y
+            JOIN dim_country c USING (country_id)
+            WHERE c.income_group = 'Low income' AND y.year = 2018)
+  cancer.ratio_end: |
+    SELECT (SELECT avg(y.cancer_incidence_per_100k) FROM mart_country_year y
+            JOIN dim_country c USING (country_id)
+            WHERE c.income_group = 'High income' AND y.year = 2024)
+         / (SELECT avg(y.cancer_incidence_per_100k) FROM mart_country_year y
+            JOIN dim_country c USING (country_id)
+            WHERE c.income_group = 'Low income' AND y.year = 2024)
+
+  # ---------------------------------------------------------------- the evidence panel
+  ev.contract_holds: SELECT count(*) FROM dim_contract WHERE verdict = 'HOLDS'
+  ev.area_min_p: SELECT value FROM dim_evidence WHERE evidence_key = 'area_type.min_perm_p'
+  ev.area_alpha: SELECT value FROM dim_evidence WHERE evidence_key = 'area_type.bonferroni_alpha'
+  ev.season_survivors: SELECT value FROM dim_evidence WHERE evidence_key = 'seasonality.pre_era_survivors'
+  ev.bv_region_year: SELECT value FROM dim_evidence WHERE evidence_key = 'burnout_vacancy.r.region_year'
+  ev.bv_within: SELECT value FROM dim_evidence WHERE evidence_key = 'burnout_vacancy.r.within_country_over_time'
+  ev.bv_country: SELECT value FROM dim_evidence WHERE evidence_key = 'burnout_vacancy.r.country_means'
+  ev.bv_rho: SELECT value FROM dim_evidence WHERE evidence_key = 'burnout_vacancy.spearman.country_means'
+  ev.readmit_region_var: SELECT var_region FROM dim_measure WHERE measure = 'readmission_30d_pct'
+  ev.readmit_country_var: SELECT var_country FROM dim_measure WHERE measure = 'readmission_30d_pct'
+  ev.readmit_persistence: SELECT region_split_half_r FROM dim_measure WHERE measure = 'readmission_30d_pct'
+
+  # ---------------------------------------------------------------- the method note
+  # the ICC threshold used to be prose; it is now read off the model and recomputed here
+  method.high_icc_count: SELECT count(*) FROM dim_measure WHERE var_country >= 0.89
+  method.icc_floor: SELECT min(icc_country) FROM dim_measure WHERE var_country >= 0.89
+
+  # ---------------------------------------------------------------- the ranking (live route)
+  rank.back_to_2019: SELECT count(*) FROM mart_country WHERE recovery_ratio_2024 <= 1.0

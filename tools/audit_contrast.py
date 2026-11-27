@@ -106,7 +106,10 @@ def parse_theme(css: str) -> dict[str, dict[str, str]]:
         consumed.append((m.start(), i))
         label = "light" if "light" in cond else "dark" if "dark" in cond else cond[:24]
         for r in re.finditer(r"([^{}]+)\{([^{}]*)\}", inner):
-            add(label, r.group(2))
+            sel = " ".join(r.group(1).split())
+            # a media block usually carries one :root; if it carries several selectors they
+            # are separate palettes and must not merge (see block_name)
+            add(label if sel == ":root" else f"{label} {block_name(sel)}", r.group(2))
 
     # then top-level rules, skipping anything already inside a media block
     outside = css
@@ -114,10 +117,29 @@ def parse_theme(css: str) -> dict[str, dict[str, str]]:
         outside = outside[:lo] + outside[hi:]
     for r in re.finditer(r"([^{}]+)\{([^{}]*)\}", outside):
         sel = r.group(1).strip().split("\n")[-1].strip()
-        name = "base" if sel.startswith(":root") else sel[:28]
-        add(name, r.group(2))
+        add(block_name(sel), r.group(2))
 
     return blocks
+
+
+def block_name(sel: str) -> str:
+    """One name per PALETTE, keyed on the selector that declares it.
+
+    This used to read `"base" if sel.startswith(":root") else sel[:28]`, which gave the same
+    name to `:root` and to `:root[data-theme="dark"]` - so the two merged, the dark block
+    overwrote the light one, and the tool audited ONE palette while printing a per-block
+    heading that implied two. 2026/10 shipped a light `--revenue` at 2.5:1 and this tool
+    passed it; the light palette of every month written that way had never been measured.
+    It is the second time this tool has failed by passing on a theme it could not see
+    (the first was `prefers-color-scheme`, fixed in 2026/05), so the rule now is: the
+    selector IS the identity.
+    """
+    sel = " ".join(sel.split())
+    if sel == ":root":
+        return "base"
+    if sel.startswith(":root") or sel.startswith("html"):
+        return sel[:40]
+    return sel[:40]
 
 
 def decorative_tokens(css: str) -> dict[str, str]:

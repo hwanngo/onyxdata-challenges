@@ -1,0 +1,27 @@
+# QA evidence - 2026/11 Health System Performance
+# regenerated 2026-11-27T08:02:14Z
+
+## typecheck
+clean
+
+## prose-number lint
+2026/11  ok - every published statistic is tagged or declared
+
+## model tests
+.............................                                            [100%]
+29 passed in 0.78s
+
+## integrity tests
+.......................                                                  [100%]
+23 passed in 20.04s
+
+## data-layer unit tests
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  15:02:36
+   Duration  154ms (transform 20ms, setup 0ms, import 35ms, tests 56ms, environment 0ms)
+
+
+## malloy views
+
+29/29 views ran clean.

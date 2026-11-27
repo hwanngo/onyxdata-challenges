@@ -1,0 +1,96 @@
+metric                                           rendered         recomputed  
+--------------------------------------------------------------------------------
+band.above_baseline                               30.0000            30.0000  ok
+band.end_spread                                    0.1887             0.1887  ok
+band.pre_spread                                    0.0347             0.0347  ok
+band.spread_ratio                                  5.4435             5.4435  ok
+cancer.ratio_end                                  10.0548            10.0548  ok
+cancer.ratio_start                                 8.6119             8.6119  ok
+cancer.slope_high                                  3.9294             3.9294  ok
+cancer.slope_low                                  -1.4069            -1.4069  ok
+corr.mde                                           0.4779             0.4779  ok
+cross.eu_worse_2021                                9.0000             9.0000  ok
+cross.eu_worse_2024                                1.0000             1.0000  ok
+cross.uk_to_eu_2021                                0.7212             0.7212  ok
+cross.uk_to_eu_2024                                1.3484             1.3484  ok
+ed.final_gap_pp                                   -9.1016            -9.1016  ok
+ed.share_recovered                                 0.4557             0.4557  ok
+ed.worst_drop_pp                                 -16.3221           -16.3221  ok
+ev.area_alpha                                      0.0028             0.0028  ok
+ev.area_min_p                                      0.0112             0.0112  ok
+ev.bv_country                                      0.1644             0.1644  ok
+ev.bv_region_year                                  0.5798             0.5798  ok
+ev.bv_rho                                         -0.0117            -0.0117  ok
+ev.bv_within                                       0.9043             0.9043  ok
+ev.contract_holds                                 39.0000            39.0000  ok
+ev.readmit_country_var                             0.1700             0.1700  ok
+ev.readmit_persistence                             0.9582             0.9582  ok
+ev.readmit_region_var                              0.6627             0.6627  ok
+ev.season_survivors                                0.0000             0.0000  ok
+kpi.back_to_2019                                   0.0000             0.0000  ok
+kpi.contract_holds                                39.0000            39.0000  ok
+kpi.icu_rose                                      32.0000            32.0000  ok
+kpi.uk_recovery_ratio                              1.9872             1.9872  ok
+method.high_icc_count                              9.0000             9.0000  ok
+method.icc_floor                                   0.9664             0.9664  ok
+rank.back_to_2019                                  0.0000             0.0000  ok
+resp.inert                                         2.0000             2.0000  ok
+resp.responded                                    10.0000            10.0000  ok
+selected.countries                                32.0000            32.0000  ok
+uk.burnout_change                                 -4.2500            -4.2500  ok
+uk.eu_above_vacancy                                0.0000             0.0000  ok
+uk.other_hi_burnout_change                        -8.8333            -8.8333  ok
+uk.spend_ratio                                     0.8635             0.8635  ok
+uk.vacancy_ratio                                   1.6559             1.6559  ok
+--------------------------------------------------------------------------------
+
+All 42 rendered metrics reconcile.
+
+=== poster route ===
+metric                                           rendered         recomputed  
+--------------------------------------------------------------------------------
+band.above_baseline                               30.0000            30.0000  ok
+band.end_spread                                    0.1887             0.1887  ok
+band.pre_spread                                    0.0347             0.0347  ok
+band.spread_ratio                                  5.4435             5.4435  ok
+cancer.ratio_end                                  10.0548            10.0548  ok
+cancer.ratio_start                                 8.6119             8.6119  ok
+cancer.slope_high                                  3.9294             3.9294  ok
+cancer.slope_low                                  -1.4069            -1.4069  ok
+corr.mde                                           0.4779             0.4779  ok
+cross.eu_worse_2021                                9.0000             9.0000  ok
+cross.eu_worse_2024                                1.0000             1.0000  ok
+cross.uk_to_eu_2021                                0.7212             0.7212  ok
+cross.uk_to_eu_2024                                1.3484             1.3484  ok
+ed.final_gap_pp                                   -9.1016            -9.1016  ok
+ed.share_recovered                                 0.4557             0.4557  ok
+ed.worst_drop_pp                                 -16.3221           -16.3221  ok
+ev.area_alpha                                      0.0028             0.0028  ok
+ev.area_min_p                                      0.0112             0.0112  ok
+ev.bv_country                                      0.1644             0.1644  ok
+ev.bv_region_year                                  0.5798             0.5798  ok
+ev.bv_rho                                         -0.0117            -0.0117  ok
+ev.bv_within                                       0.9043             0.9043  ok
+ev.contract_holds                                 39.0000            39.0000  ok
+ev.readmit_country_var                             0.1700             0.1700  ok
+ev.readmit_persistence                             0.9582             0.9582  ok
+ev.readmit_region_var                              0.6627             0.6627  ok
+ev.season_survivors                                0.0000             0.0000  ok
+kpi.back_to_2019                                   0.0000             0.0000  ok
+kpi.contract_holds                                39.0000            39.0000  ok
+kpi.icu_rose                                      32.0000            32.0000  ok
+kpi.uk_recovery_ratio                              1.9872             1.9872  ok
+method.high_icc_count                              9.0000             9.0000  ok
+method.icc_floor                                   0.9664             0.9664  ok
+rank.back_to_2019                                  0.0000             0.0000  ok
+resp.inert                                         2.0000             2.0000  ok
+resp.responded                                    10.0000            10.0000  ok
+selected.countries                                32.0000            32.0000  ok
+uk.burnout_change                                 -4.2500            -4.2500  ok
+uk.eu_above_vacancy                                0.0000             0.0000  ok
+uk.other_hi_burnout_change                        -8.8333            -8.8333  ok
+uk.spend_ratio                                     0.8635             0.8635  ok
+uk.vacancy_ratio                                   1.6559             1.6559  ok
+--------------------------------------------------------------------------------
+
+All 42 rendered metrics reconcile.

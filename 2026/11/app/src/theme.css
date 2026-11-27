@@ -1,0 +1,540 @@
+/* 2026/11 Health System Performance - this month's identity.
+   Palette and type from design/direction.md. Every ratio in that table is
+   tools/audit_contrast.py output, not an estimate. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter+Tight:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap");
+
+/* a11y-decorative: grid -- chart gridlines and the 0.5-step rules behind the band only; never
+   used for an axis, a data mark or a boundary that carries meaning. WCAG 1.4.11 exempts pure
+   decoration, and a 3:1 gridline competes with the data it sits behind. */
+/* a11y-decorative: band -- the interquartile region's interior fill. Its MEANING is carried by
+   the two 1px edges drawn in --field (3.36:1 light, 3.94:1 dark) and by the median line; the
+   fill is a tint of the page by design, the same exemption 2026/10 declared for --cogs. */
+/* a11y-decorative: shock -- column shading behind the Acute Pandemic quarters. The phase is
+   named in words inside the chart and on every phase bar, so the tint carries nothing on its own. */
+
+:root {
+  --bg: #e6e9ef;
+  --bg-raised: #f7f8fb;
+  --bg-sunken: #d6dce5;
+  --ink: #11161c;
+  --ink-muted: #4b545e;
+  --field: #747f8a;
+  --returned: #0a6476;
+  --adrift: #7e1b33;
+  --band: #bfcad6;
+  --shock: #dadfe8;
+  --grid: #cdd5de;
+  --focus: #0a6476;
+
+  /* dna-kit components read these. A month that does not define them inherits the KIT's
+     defaults - a generic blue --accent at #2b5cff - which is how the "see chart" links in the
+     recommendations block failed axe colour-contrast on this pale slate page. The month owns
+     its identity, so the month supplies every token the kit consumes. */
+  --accent: #0a6476;
+  --accent-weak: #d3e1e6;
+  --border: #cdd5de;
+  --focus-ring: 3px solid var(--focus);
+  --poster-w: 2560px;
+  --poster-h: 1440px;
+
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-body: "Inter Tight", system-ui, sans-serif;
+  --font-num: "Spline Sans Mono", ui-monospace, monospace;
+
+  /* one type scale, declared once. Nothing below 13px anywhere, including the poster. */
+  --t-display: 44px;
+  --t-h2: 20px;
+  --t-body: 16px;
+  --t-small: 13px;
+
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1216;
+    --bg-raised: #161d23;
+    --bg-sunken: #080b0e;
+    --ink: #e6ecf2;
+    --ink-muted: #9facb8;
+    --field: #68747f;
+    --returned: #6fdcec;
+    --adrift: #f0919f;
+    --band: #26313a;
+    --shock: #1a2228;
+    --grid: #2b353e;
+    --focus: #6fdcec;
+    --accent: #6fdcec;
+    --accent-weak: #16323a;
+    --border: #2b353e;
+    --focus-ring: 3px solid var(--focus);
+    --poster-w: 2560px;
+    --poster-h: 1440px;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0d1216;
+  --bg-raised: #161d23;
+  --bg-sunken: #080b0e;
+  --ink: #e6ecf2;
+  --ink-muted: #9facb8;
+  --field: #68747f;
+  --returned: #6fdcec;
+  --adrift: #f0919f;
+  --band: #26313a;
+  --shock: #1a2228;
+  --grid: #2b353e;
+  --focus: #6fdcec;
+  --accent: #6fdcec;
+  --accent-weak: #16323a;
+  --border: #2b353e;
+  --focus-ring: 3px solid var(--focus);
+  --poster-w: 2560px;
+  --poster-h: 1440px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.014em;
+  font-weight: 600;
+  margin: 0;
+}
+
+.num,
+svg .t-num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+svg text {
+  font-family: var(--font-body);
+  fill: var(--ink);
+  font-size: 14px;
+}
+
+svg .t-small {
+  font-size: var(--t-small);
+}
+
+/* Decoration must not be in the pointer path, and `fill: none` is not a hit target -
+   both enforced in dna-kit tokens.css and restated here for this month's own classes. */
+svg .deco,
+svg [aria-hidden="true"] {
+  pointer-events: none;
+}
+
+/* a link is never identified by colour alone */
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+code {
+  font-family: var(--font-num);
+  font-size: 0.92em;
+}
+
+/* ------------------------------------------------------------------ live route */
+.live {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3) var(--space-5);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--bg-raised);
+  color: var(--ink);
+  padding: var(--space-1) var(--space-2);
+  border: 2px solid var(--focus);
+  z-index: 50;
+}
+.skip-link:focus {
+  left: var(--space-3);
+  top: var(--space-1);
+}
+
+.mast {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
+  gap: var(--space-4);
+  align-items: start;
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid var(--ink);
+}
+
+.mast__title {
+  font-size: var(--t-display);
+  line-height: 1.04;
+}
+
+.mast__thesis {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-h2);
+  margin: var(--space-1) 0 0;
+}
+
+.mast__sub,
+.axisnote,
+.scopeline,
+.panel__note,
+.foot__line,
+.kpi__note {
+  color: var(--ink-muted);
+  font-size: var(--t-small);
+  margin: var(--space-1) 0 0;
+}
+
+.mast__tools {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.kpi {
+  min-width: 0;
+}
+.kpi__value {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.kpi__label {
+  font-size: var(--t-small);
+  color: var(--ink);
+  margin-top: 2px;
+}
+.kpi__note {
+  margin-top: 2px;
+}
+
+.scopeline {
+  margin: var(--space-1) 0 0;
+}
+
+.panel {
+  min-width: 0;
+  margin-top: var(--space-4);
+}
+.panel--band {
+  margin-top: var(--space-3);
+}
+
+.panel__h {
+  font-size: var(--t-h2);
+  line-height: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: var(--space-2);
+}
+.panel__cut {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--t-small);
+  color: var(--ink-muted);
+  letter-spacing: 0;
+}
+
+.chartfig {
+  margin: 0;
+  min-width: 0;
+}
+.chartfig__cap {
+  font-size: var(--t-small);
+  margin-bottom: var(--space-1);
+  max-width: 76ch;
+}
+.chart {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.three,
+.four {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.degenerate {
+  background: var(--bg-raised);
+  border-left: 3px solid var(--field);
+  padding: var(--space-2);
+  font-size: var(--t-small);
+  margin: 0;
+}
+
+.evidence {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--t-small);
+}
+.evidence > li {
+  padding-left: var(--space-2);
+  border-left: 2px solid var(--field);
+}
+
+.foot {
+  margin-top: var(--space-5);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--grid);
+}
+
+.skeleton {
+  padding: var(--space-5) var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+}
+.skeleton__bar {
+  height: 18px;
+  background: var(--bg-sunken);
+}
+
+.btn {
+  font: inherit;
+  font-size: var(--t-small);
+  min-height: 32px;
+  padding: 4px 10px;
+  background: var(--bg-raised);
+  color: var(--ink);
+  border: 1px solid var(--field);
+  cursor: pointer;
+}
+.btn:hover {
+  background: var(--band);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+svg [tabindex]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.band__series,
+.spread__bar,
+.spark__dot,
+.phase__row {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .band__series path,
+  .spread__bar,
+  rect,
+  circle {
+    transition:
+      opacity 140ms ease-out,
+      fill 140ms ease-out;
+  }
+}
+
+@media (forced-colors: active) {
+  .chart path,
+  .chart rect,
+  .chart circle,
+  .chart line {
+    forced-color-adjust: none;
+  }
+}
+
+/* responsive: one column below 1100px, no horizontal overflow at 375px */
+@media (min-width: 1100px) {
+  .three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* Three across, not four: the evidence panel is a list and runs roughly twice the height of
+     the three charts beside it, so a four-column row left ~400px of dead space under the other
+     three. It spans the full width underneath instead. The POSTER keeps four across, where the
+     row height is fixed and the panels are sized to it. */
+  /* SCOPED TO .live. The poster is 2560px wide, so it matches this breakpoint too - and an
+     unscoped rule here made the evidence panel span all four poster columns and paint over
+     the panels beside it. The colour PNG hid it behind a light tint; the greyscale
+     simulation showed it immediately, which is the whole reason that image gets read. */
+  .live .four {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+  .live .four > .panel--evidence {
+    grid-column: 1 / -1;
+  }
+  .live .four > .panel--evidence .evidence {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1099px) {
+  .mast {
+    grid-template-columns: 1fr;
+  }
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mast__title {
+    font-size: 32px;
+  }
+}
+@media (max-width: 560px) {
+  .kpis {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------------------------------------------ poster route
+   2560x1440 exactly. Explicit grid ROWS summing to the canvas - not flex, and not a media
+   query on the live layout. Every child names its area: a child without one is placed
+   automatically and silently grows the sheet (dna-kit tokens.css records the three faults
+   this pattern exists to prevent).
+
+   Row budget, measured rather than guessed:
+     36 pad + 150 mast + 16 + 444 band + 16 + 342 three + 16 + 332 four + 56 foot + 32 pad = 1440
+   Each panel spends its row on heading + caption + chart + note, so a chart's height is the
+   row less the text around it - which is why the chart sizes live in Dashboard.tsx beside
+   this table rather than being inferred from the container. */
+.poster {
+  width: 2560px;
+  height: 1440px;
+  padding: 36px 48px 32px;
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 150px 16px 444px 16px 342px 16px 332px 56px;
+  grid-template-areas:
+    "mast"
+    "gap1"
+    "band"
+    "gap2"
+    "three"
+    "gap3"
+    "four"
+    "foot";
+  overflow: hidden;
+}
+
+.poster .live-only {
+  display: none;
+}
+
+.poster > .mast {
+  grid-area: mast;
+  padding-bottom: 8px;
+  align-items: end;
+}
+.poster > .panel--band {
+  grid-area: band;
+  margin: 0;
+  min-height: 0;
+}
+.poster > .three {
+  grid-area: three;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  min-height: 0;
+}
+.poster > .four {
+  grid-area: four;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  min-height: 0;
+}
+.poster > .foot {
+  grid-area: foot;
+  margin: 0;
+  padding-top: 6px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-content: start;
+  border-top: 1px solid var(--grid);
+}
+
+.poster .mast__title {
+  font-size: 60px;
+  line-height: 1;
+}
+.poster .mast__thesis {
+  font-size: 26px;
+}
+.poster .mast__sub {
+  margin-top: 4px;
+}
+.poster .kpi__value {
+  font-size: 36px;
+}
+.poster .panel {
+  margin: 0;
+  min-height: 0;
+}
+.poster .panel__h {
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+.poster .chartfig__cap {
+  font-size: 14px;
+  line-height: 1.35;
+  margin-bottom: 4px;
+  max-width: none;
+}
+.poster .panel__note,
+.poster .axisnote,
+.poster .foot__line,
+.poster .kpi__note,
+.poster .panel__cut,
+.poster .evidence {
+  font-size: 13px;
+  line-height: 1.35;
+}
+.poster .panel__note,
+.poster .axisnote {
+  margin-top: 4px;
+}
+.poster .foot__line {
+  margin: 0;
+}
+.poster .evidence {
+  gap: 4px;
+}
+.poster .evidence > li {
+  padding-left: 8px;
+}
+.poster .chart {
+  max-width: none;
+  height: auto;
+}

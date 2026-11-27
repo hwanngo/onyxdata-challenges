@@ -1,0 +1,428 @@
+// Semantic layer — 2026/11 Health System Performance (Gate G4)
+//
+// Thesis: every system was hit, and hit almost identically. The gap opened afterwards - and
+// nothing in this file says why.
+//
+// Design rules the model ENFORCES, carried from model/build.py and assumptions.md. Several exist
+// so the model cannot express an answer this archive does not support:
+//
+//   1. Every measure is a MEAN. The archive's technical hints say "Use Average ... never Sum",
+//      because every column is a rate, a share, a per-person figure or an index. There is no
+//      `sum()` measure anywhere in this file for any of the 18 measures.
+//   2. A pooled mean and a mean of country means are DIFFERENT NAMED MEASURES. 5,936
+//      region-quarters weight the UK and US at 12 regions each against 4 for thirteen countries,
+//      so `pooled_*` (on the region fact) and the same measure on `country` (32 rows) are never
+//      aliased. Both are published; a panel states which it shows.
+//   3. A country ranking is only expressible on `country`, which has 32 rows. The region fact
+//      carries no country-ranking view, so the design effect of up to 183 cannot be smuggled in.
+//   4. `hospitals_count` has no cross-country measure. Its implied beds-per-hospital divisor
+//      spans 9.5x and is undocumented (contract claim C-hosp-across).
+//   5. p-values, permutation results and MDEs are read from `evidence`, never recomputed, because
+//      a seeded statistic with a different replication count is a different number.
+//
+// Backticks: `year`, `quarter`, `month`, `date`, `rows`, `second`, `days`, `share`, `rule` are
+// DuckDB/Malloy reserved words. Running total from LEARNINGS; quote every alias.
+
+source: calendar is duckdb.table('../data/curated/dim_date.parquet') extend {
+  primary_key: date_id
+  // `quarters` is a Malloy reserved word - new entry for the LEARNINGS running total
+  measure: quarter_count is count()
+}
+
+source: measure_meta is duckdb.table('../data/curated/dim_measure.parquet') extend {
+  primary_key: measure
+
+  measure:
+    measures is count()
+    mean_country_share is var_country.avg()
+    max_design_effect is design_effect.max()
+    min_effective_n is effective_n.min()
+    responded is count() { where: responded_to_pandemic }
+    not_comparable is count() { where: not cross_country_comparable }
+
+  // Why a country comparison carries n = 32: the design effect, as data rather than as a caption
+  view: design_effect_table is {
+    where: fact = 'fct_region_quarter' or fact = 'fct_region_year'
+    group_by: measure, label, unit
+    aggregate:
+      country_share is var_country.avg()
+      region_share is var_region.avg()
+      area_type_share is var_area_type.avg()
+      design_effect is design_effect.avg()
+      effective_n is effective_n.avg()
+      se_inflation is se_inflation.avg()
+    order_by: country_share desc
+  }
+
+  // D1 as a table: the only region attribute the archive supplies, against every measure
+  view: area_type_null is {
+    where: area_type_perm_p is not null
+    group_by: measure, label
+    aggregate:
+      eta2 is area_type_eta2.avg()
+      perm_p is area_type_perm_p.avg()
+      region_identity_r is region_split_half_r.avg()
+    order_by: perm_p asc
+  }
+}
+
+source: contract is duckdb.table('../data/curated/dim_contract.parquet') extend {
+  primary_key: claim_id
+  measure:
+    claims is count()
+    holds is count() { where: verdict = 'HOLDS' }
+    fails is count() { where: verdict = 'FAILS' }
+
+  view: scorecard is {
+    group_by: verdict
+    aggregate: claims
+    order_by: claims desc
+  }
+
+  view: failures is {
+    where: verdict = 'FAILS'
+    group_by: claim_id, claim, observed
+  }
+}
+
+source: evidence is duckdb.table('../data/curated/dim_evidence.parquet') extend {
+  primary_key: evidence_key
+  measure: statistics is count()
+
+  // The grain trap in the brief's own guiding question 9, as five rows
+  view: burnout_vacancy_grains is {
+    where: evidence_key ~ r'burnout_vacancy.r.%'
+    group_by: evidence_key, kind, note
+    aggregate: r is value.avg(), observations is n.avg(), lo is ci_lo.avg(), hi is ci_hi.avg()
+    order_by: observations desc
+  }
+
+  // I5: the null and its positive control, side by side at the same n
+  view: null_and_control is {
+    where: evidence_key ~ r'recovery.r.%' or evidence_key ~ r'control.r.%'
+    group_by:
+      family is pick 'recovery (change)' when evidence_key ~ r'recovery.%' else 'level (control)'
+      evidence_key
+    aggregate: r is value.avg(), p is p_value.avg(), lo is ci_lo.avg(), hi is ci_hi.avg()
+    order_by: family, p asc
+  }
+}
+
+source: country is duckdb.table('../data/curated/mart_country.parquet') extend {
+  primary_key: country_id
+
+  dimension:
+    // The two comparison sets the brief asks for are not the same set and overlap, so both exist.
+    comparison_set is pick 'United Kingdom' when is_uk else peer_group
+    recovery_band is
+      pick 'Back within 5%' when recovery_ratio_2024 <= 1.05
+      pick 'Within 25%' when recovery_ratio_2024 <= 1.25
+      pick 'Within 50%' when recovery_ratio_2024 <= 1.50
+      else 'Over 50% above 2019'
+
+  measure:
+    countries is count()
+    // every one of these is a mean of country means - the only defensible country-level cut
+    wait_2019_mean is wait_2019.avg()
+    wait_2021_mean is wait_2021.avg()
+    wait_2024_mean is wait_2024.avg()
+    shock_ratio is shock_ratio_2021.avg()
+    recovery_ratio is recovery_ratio_2024.avg()
+    icu_shock is icu_shock_pp.avg()
+    ed_drop is ed_recovery_drop_pp.avg()
+    burnout_fall is burnout_change.avg()
+    vacancy is vacancy_rate_pct.avg()
+    burnout is burnout_index.avg()
+    spend is health_spend_per_capita_usd.avg()
+    beds is beds_per_1000.avg()
+    doctors is doctors_per_1000.avg()
+    nurses is nurses_per_1000.avg()
+    cancer is cancer_incidence_per_100k.avg()
+    resp_closed is resp_post_to_pre.avg()
+    recovered_count is count() { where: recovered }
+    back_to_2019 is count() { where: recovery_ratio_2024 <= 1.0 }
+    // share of parent, without a self-join
+    share_of_countries is count() / all(count())
+    // the two comparison measures the brief's DAX hints ask for, as measures not filters
+    uk_wait_2024 is wait_2024.avg() { where: is_uk }
+    eu_wait_2024 is wait_2024.avg() { where: is_eu_member }
+    uk_to_eu_wait_2024 is uk_wait_2024 / eu_wait_2024
+    uk_spend is health_spend_per_capita_usd.avg() { where: is_uk }
+    eu_spend is health_spend_per_capita_usd.avg() { where: is_eu_member }
+    uk_to_eu_spend is uk_spend / eu_spend
+    uk_vacancy is vacancy_rate_pct.avg() { where: is_uk }
+    eu_vacancy is vacancy_rate_pct.avg() { where: is_eu_member }
+    uk_to_eu_vacancy is uk_vacancy / eu_vacancy
+    uk_burnout_change is burnout_change.avg() { where: is_uk }
+    other_hi_burnout_change is burnout_change.avg() { where: in_other_high_income }
+
+  // I1 + I3: the shock was shared, the recovery was not. One row per country, 32 rows.
+  view: shock_and_recovery is {
+    group_by: country_name, comparison_set
+    aggregate:
+      icu_shock, shock_ratio, recovery_ratio
+      rank_2024 is recovery_rank.avg()
+    order_by: recovery_ratio asc
+  }
+
+  view: recovery_distribution is {
+    group_by: recovery_band
+    aggregate: countries, share_of_countries, recovery_ratio
+    order_by: recovery_ratio asc
+  }
+
+  // I4: the United Kingdom against each comparison set the brief names
+  view: uk_against_its_peers is {
+    group_by: comparison_set
+    aggregate: countries, shock_ratio, recovery_ratio, vacancy, burnout_fall, spend
+    order_by: recovery_ratio desc
+  }
+
+  view: uk_comparison_measures is {
+    aggregate:
+      uk_wait_2024, eu_wait_2024, uk_to_eu_wait_2024,
+      uk_spend, eu_spend, uk_to_eu_spend,
+      uk_vacancy, eu_vacancy, uk_to_eu_vacancy,
+      uk_burnout_change, other_hi_burnout_change
+  }
+
+  // I1's caveat made checkable: 32 of 32 rose, and the spread is wide
+  view: shock_uniformity is {
+    aggregate:
+      countries
+      rose is count() { where: icu_shock_pp > 0 }
+      fell is count() { where: icu_shock_pp < 0 }
+      smallest is icu_shock_pp.min()
+      largest is icu_shock_pp.max()
+      mean_rise is icu_shock
+  }
+
+  view: nobody_recovered is {
+    aggregate: countries, back_to_2019, recovered_count, recovery_ratio, resp_closed
+  }
+
+  // the five the brief singles out, against everyone else
+  view: brief_follow_up_five is {
+    group_by: group_label is pick 'The five the brief names' when is_brief_follow_up else 'The other 27'
+    aggregate:
+      countries
+      h2_2022 is ratio_h2_2022.avg()
+      recovery_ratio
+    order_by: recovery_ratio asc
+  }
+
+  // I5: the levels that do associate, grouped the one way that works
+  view: income_group_levels is {
+    group_by: income_group
+    aggregate: countries, spend, beds, doctors, nurses, cancer, recovery_ratio
+    order_by: spend desc
+  }
+}
+
+// ------------------------------------------------------------------ the quarterly series
+source: country_quarter is duckdb.table('../data/curated/mart_country_quarter.parquet') extend {
+  join_one: calendar on date_id = calendar.date_id
+  join_one: country on country_id = country.country_id
+
+  measure:
+    country_quarters is count()
+    // means of country means: the country is the unit, the quarter is the axis
+    icu is icu_occupancy_pct.avg()
+    ed is ed_4hr_pct.avg()
+    wait is elective_wait_weeks.avg()
+    resp is respiratory_illness_pct.avg()
+    excess_mortality is excess_mortality_per_100k.avg()
+    readmission is readmission_30d_pct.avg()
+    length_of_stay is avg_length_of_stay_days.avg()
+    // phase baselines as measures, so a "vs pre-pandemic" figure needs no self-join
+    ed_pre is ed { where: calendar.pandemic_phase = 'Pre-Pandemic' }
+    ed_vs_pre is ed - ed_pre
+    icu_pre is icu { where: calendar.pandemic_phase = 'Pre-Pandemic' }
+    icu_vs_pre is icu - icu_pre
+
+  // I2, the signature series: the deepest fall came after the acute phase
+  view: acute_care_timeline is {
+    group_by: calendar.year_quarter, calendar.pandemic_phase, calendar.phase_order
+    aggregate: icu, ed, wait, resp, excess_mortality
+    order_by: year_quarter
+  }
+
+  view: by_phase is {
+    group_by: calendar.pandemic_phase, calendar.phase_order
+    aggregate: icu, ed, wait, resp, excess_mortality, readmission, length_of_stay, country_quarters
+    order_by: phase_order
+  }
+
+  // S5: the two measures that never moved, beside one that did
+  view: what_moved is {
+    group_by: calendar.pandemic_phase, calendar.phase_order
+    aggregate: icu, readmission, length_of_stay
+    order_by: phase_order
+  }
+
+  // one country's series, for the drill path
+  view: uk_timeline is {
+    where: country.is_uk
+    group_by: calendar.year_quarter, calendar.pandemic_phase
+    aggregate: icu, ed, wait, resp
+    order_by: year_quarter
+  }
+}
+
+source: country_year is duckdb.table('../data/curated/mart_country_year.parquet') extend {
+  join_one: country on country_id = country.country_id
+
+  measure:
+    country_years is count()
+    burnout is burnout_index.avg()
+    vacancy is vacancy_rate_pct.avg()
+    doctors is doctors_per_1000.avg()
+    nurses is nurses_per_1000.avg()
+    international_recruit is international_recruit_pct.avg()
+    wait is elective_wait_weeks.avg()
+    spend is health_spend_per_capita_usd.avg()
+    cancer is cancer_incidence_per_100k.avg()
+    cardiovascular is cardiovascular_prevalence_pct.avg()
+    diabetes is diabetes_prevalence_pct.avg()
+    uk_spend is spend { where: country.is_uk }
+    eu_spend is spend { where: country.is_eu_member }
+    uk_to_eu_spend is uk_spend / eu_spend
+    uk_vacancy is vacancy { where: country.is_uk }
+    eu_vacancy is vacancy { where: country.is_eu_member }
+
+  // S2: burnout is a clock, not a geography
+  view: burnout_clock is {
+    group_by: `year`
+    aggregate: burnout, vacancy, country_years
+    order_by: `year`
+  }
+
+  // Q7 + I4: the spending gap that does not move
+  view: uk_eu_spending is {
+    group_by: `year`
+    aggregate: uk_spend, eu_spend, uk_to_eu_spend
+    order_by: `year`
+  }
+
+  view: uk_eu_vacancy is {
+    group_by: `year`
+    aggregate: uk_vacancy, eu_vacancy
+    order_by: `year`
+  }
+
+  // Q12: one global disease trend, six starting levels. n is on the face of the view because two
+  // of the six WHO regions are a single country.
+  view: disease_trend_by_who_region is {
+    group_by: country.who_region
+    aggregate:
+      countries is count(country_id)
+      cvd_2018 is cardiovascular { where: `year` = 2018 }
+      cvd_2024 is cardiovascular { where: `year` = 2024 }
+      cvd_slope is (cardiovascular { where: `year` = 2024 } - cardiovascular { where: `year` = 2018 }) / 6
+      diabetes_2018 is diabetes { where: `year` = 2018 }
+      diabetes_2024 is diabetes { where: `year` = 2024 }
+      diabetes_slope is (diabetes { where: `year` = 2024 } - diabetes { where: `year` = 2018 }) / 6
+    order_by: cvd_slope asc
+  }
+
+  // S3: recorded cancer incidence diverges between rich and poor
+  view: recorded_cancer_divergence is {
+    where: country.income_group = 'High income' or country.income_group = 'Low income'
+    group_by: country.income_group, `year`
+    aggregate: cancer, countries is count(country_id)
+    order_by: income_group, `year`
+  }
+
+  view: uk_vs_other_high_income_burnout is {
+    where: country.is_uk or country.in_other_high_income
+    group_by:
+      group_label is pick 'United Kingdom' when country.is_uk else 'Other high income'
+      `year`
+    aggregate: burnout, vacancy, countries is count(country_id)
+    order_by: group_label, `year`
+  }
+}
+
+// ------------------------------------------------------------------ regions: real and unexplained
+source: region is duckdb.table('../data/curated/mart_region.parquet') extend {
+  primary_key: system_id
+  join_one: country on country_id = country.country_id
+
+  measure:
+    regions is count()
+    readmission is readmission_30d_pct.avg()
+    burnout is burnout_index.avg()
+    vacancy is vacancy_rate_pct.avg()
+    wait is elective_wait_weeks.avg()
+    population is population_thousands.avg()
+
+  // D1: the archive's only region attribute, against the measures it is documented not to drive -
+  // and against the two it is documented to drive. The contrast is the finding.
+  view: area_type_contrast is {
+    group_by: area_type
+    aggregate: regions, population, readmission, burnout, vacancy, wait
+    order_by: population desc
+  }
+
+  // the region-level spread that nothing in the file explains
+  view: region_spread_within_country is {
+    group_by: country.country_name
+    aggregate:
+      regions
+      lowest is readmission_30d_pct.min()
+      highest is readmission_30d_pct.max()
+      spread is readmission_30d_pct.max() - readmission_30d_pct.min()
+    order_by: spread desc
+    limit: 10
+  }
+}
+
+// ------------------------------------------------------------------ the region fact
+// Carries NO country-ranking view by design: a country comparison computed here would pool
+// 5,936 rows whose design effect reaches 183, so the model does not offer the shape.
+source: region_quarter is duckdb.table('../data/curated/fct_region_quarter.parquet') extend {
+  primary_key: perf_id
+  join_one: calendar on date_id = calendar.date_id
+
+  measure:
+    region_quarters is count()
+    regions is count(system_id)
+    // explicitly named "pooled": these weight countries by their region count
+    pooled_icu is icu_occupancy_pct.avg()
+    pooled_ed is ed_4hr_pct.avg()
+    pooled_wait is elective_wait_weeks.avg()
+    pooled_resp is respiratory_illness_pct.avg()
+    pooled_excess_mortality is excess_mortality_per_100k.avg()
+
+  // published beside the country-mean version, so the difference between the two cuts is visible
+  view: pooled_by_phase is {
+    group_by: calendar.pandemic_phase, calendar.phase_order
+    aggregate: region_quarters, regions, pooled_icu, pooled_ed, pooled_wait, pooled_resp,
+               pooled_excess_mortality
+    order_by: phase_order
+  }
+
+  view: grain_check is {
+    aggregate:
+      region_quarters
+      regions
+      quarter_count is count(date_id)
+  }
+}
+
+source: region_year is duckdb.table('../data/curated/fct_region_year.parquet') extend {
+  primary_key: workforce_id
+  measure:
+    region_years is count()
+    pooled_burnout is burnout_index.avg()
+    pooled_vacancy is vacancy_rate_pct.avg()
+
+  // S1: the pooled correlation the brief asks for, at the grain it asks for, with its n on show.
+  // The country-level answer (r = +0.164, p = 0.369) lives in `evidence` because a correlation
+  // across 32 country means is not expressible on a 1,484-row fact.
+  view: pooled_workforce_by_year is {
+    group_by: survey_year
+    aggregate: region_years, pooled_burnout, pooled_vacancy
+    order_by: survey_year
+  }
+}

@@ -1,0 +1,15 @@
+poster root 2560x1440  (scroll 2560x1440)
+body scroll 2560x1440
+
+direct children:
+  div.sr-only                        h=    1  bottom=36
+  a.skip-link.live-only              h=    0  bottom=0
+  header.mast                        h=  150  bottom=186
+  div.live-only                      h=    0  bottom=0
+  section#band.panel.panel--band     h=  444  bottom=646
+  div.three                          h=  342  bottom=1004
+  div.four                           h=  332  bottom=1352
+  div.live-only                      h=    0  bottom=0
+  footer.foot                        h=   56  bottom=1408
+
+FITS. 0px of vertical slack, 0px horizontal.

@@ -4,10 +4,10 @@
 # Era 1 = Playground-only, gated, no brief. Era 2 = full challenge page, ungated.
 
 meta:
-  verified_on: 2026-09-25
-  total: 67
+  verified_on: 2026-11-27
+  total: 69   # recounted 2026-11-27; era2_count had been stale by one since 2026/10 was registered
   era1_count: 52
-  era2_count: 15
+  era2_count: 17
   playground_index: https://datadna.onyxdata.co.uk/playground/
   challenge_index: https://datadna.onyxdata.co.uk/challenges/
   work_order: era2_oldest_first_then_era1_backfill
@@ -514,6 +514,54 @@ challenges:
       by rent + staffing. Evidence: 11 integrity + 22 model + 14 vitest tests, 22/22 Malloy views, 656
       live / 649 poster DOM metrics reconciled, 8 filter/drill states reconciled to Parquet, 29/29
       interactions, axe zero on all surfaces and tour themes, 1,491ms cold load, exact 2560x1440 fit.
+      Post-deadline practice work. Not deployed.
+    self_scores: {judge_34: 30, ai_storytelling: 5, ai_design: 4, ai_technical: 5, ai_insights: 5, ai_b_accessibility: 5}
+    scores: {judge_34: null, ai_storytelling: null, ai_design: null, ai_technical: null, ai_insights: null}
+
+  - folder: "2026/11"
+    era: 2
+    title: "November 2026 DataDNA - Health System Performance Analytics"
+    playground_url: "https://datadna.onyxdata.co.uk/playground/2026-11-november-2026-datadna-health-system-performance-analytics-challenge/"
+    challenge_url: "https://datadna.onyxdata.co.uk/challenges/november-2026-datadna-health-system-performance-analytics-challenge/"
+    dataset_url: "https://datadna.onyxdata.co.uk/wp-content/uploads/2026/11/DataDNA-Dataset-Challenge-2026-11-Health-System-Performance-1.zip"
+    dataset_folder: "DataDNA-Dataset-Challenge-2026-11-Health-System-Performance-1"
+    formats: [CSV, MD]   # verified from the ZIP at G1: 5 CSV tables, README.md, CHALLENGE_BRIEF.md, docs/DATA_DICTIONARY.md
+    status: done
+    sha256: "57bd37fcf162da62f75e7577fc746510ed2e0b112031f1f5ce12dff3191d50bd"
+    notes: |
+      Registered 2026-11-27 at G1 as post-deadline practice work (deadline was 2026-11-24).
+      CORRECTED REISSUE. The page states: "This is a corrected reissue of the November challenge
+      dataset. It replaces the version first published this month, so please build on the new file
+      only." The withdrawn file's URL (same name without the WordPress "-1" suffix) now 404s, so only
+      the corrected archive is obtainable - the `-1` suffix IS the corrected file, not a duplicate.
+      The page also records that the withdrawn file contained no findable pattern: "A participant who
+      reported that no pattern could be found in the withdrawn November file is not penalised."
+      Treat the corrected file as deliberately seeded and ask what the seeding implies, per G3.
+      Unlike 2026/10, the page's analysis block is subject-correct (health), not carried over from the
+      previous month - but still compare it against the ZIP's CHALLENGE_BRIEF.md before trusting it.
+      This is the first month whose page publishes its own judging criteria (five named dimensions)
+      in addition to the standard four AI dimensions; see brief.md.
+    summary: >-
+      Everyone was hit. The gap opened afterwards. 32 countries x 212 regions x 28 quarters: the
+      shock is near-unanimous (ICU occupancy up in 32/32, +10.15pp on country means; elective waits
+      x1.883 in 2021 with 32/32 up; respiratory illness +21.0%), and the divergence is a recovery
+      property. ED 4-hour performance lost 3.8pp in the Acute phase and 16.3pp in the phase the
+      archive labels Recovery, troughing 2022 Q3 and still 9.1pp down at 2024 Q4 with 45.6% of the
+      gap closed. 0 of 32 countries are back to their 2019 elective wait; the five the brief names
+      sit at 1.01-1.03 and the UK is last of 32 at 1.99. The UK's shock was MILDER than the EU's
+      (9 of 10 EU members worse in 2021, 1 in 2024) while its vacancy rate is x1.66 the EU mean with
+      0 of 10 above it, its burnout recovered -4.25pp against -8.83pp for 18 high-income peers, and
+      its spend gap is a 13.65% constant (ratio 0.860-0.866 across seven years). Nothing explains
+      recovery: six predictors null at n=32 (80% power needs |r|>=0.478) while six level
+      associations survive Bonferroni in the same design. 39 of 40 documented claims hold; the one
+      failure is hospitals_count, exact within a country and carrying an undocumented 9.5x
+      beds-per-hospital divisor across them. Both declared absences confirmed with positive
+      controls - and every wrong version of those two null tests reported a confident violation.
+      Signature: THE BAND, 32 trajectories indexed to each country's own 2019 mean with a
+      dispersion strip showing the spread 5.4x its pre-shock level and never closing. Evidence:
+      42 live + 42 poster metrics reconciled, 29 model + 23 integrity + 27 vitest tests, 29/29
+      Malloy views, 41/41 interactions, axe zero on four surfaces and the tour in both themes,
+      1.7-2.2s cold load, 1ms max interaction, exact 2560x1440 fit, four CVD/greyscale renders.
       Post-deadline practice work. Not deployed.
     self_scores: {judge_34: 30, ai_storytelling: 5, ai_design: 4, ai_technical: 5, ai_insights: 5, ai_b_accessibility: 5}
     scores: {judge_34: null, ai_storytelling: null, ai_design: null, ai_technical: null, ai_insights: null}

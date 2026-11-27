@@ -1,0 +1,43 @@
+PASS  32 trajectories render on the band
+PASS  in-scope count starts at 32
+PASS  0 of 32 countries are back to their 2019 wait
+PASS  32 of 32 countries saw ICU occupancy rise
+PASS  39 of 40 documented claims hold
+PASS  the UK recovery ratio is 1.987173  got 1.987173
+PASS  the spread at the final quarter is 5.4x the pre-shock level  got 5.443499596583477
+PASS  30 of 32 are above their own 2019 level at 2024 Q4
+PASS  the band draws 26 field lines, 5 returned and 1 adrift  {"field":26,"returned":5,"adrift":1}
+PASS  the single adrift trajectory is the United Kingdom
+PASS  clicking a trajectory cross-filters within budget (19ms, budget 200ms)
+PASS  the chip bar shows the active filter
+PASS  the URL encodes the filter state
+PASS  the band still draws a trajectory under the filter
+PASS  the ED panel recomputed under the filter  got -2.5792529999999942
+PASS  a one-country scope keeps the band and drops the strip, saying why
+PASS  the caption drops the spread figure it can no longer compute
+PASS  clear-all restores all 32 countries
+PASS  clear-all restores the ED figure
+PASS  the country ranking is a second cross-filter emitter
+PASS  it filters to the country that was clicked
+PASS  a phase bar emits a filter
+PASS  the band survives a phase filter with all 32 trajectories
+PASS  Enter on a focused trajectory applies the filter
+PASS  the drill offers a target
+PASS  drilling in shows a breadcrumb
+PASS  the drill narrows the region panel to one country
+PASS  the breadcrumb returns to all 32 countries
+PASS  chart marks are keyboard focusable
+PASS  every trajectory carries an accessible name
+PASS  every figure exposes a screen-reader table  9 tables
+PASS  the band table carries one row per country
+PASS  the tour opens from the ? button
+PASS  focus moves into the tour dialog
+PASS  Escape closes the tour
+PASS  the mandatory synthetic-data footer is present exactly once
+PASS  every panel states its cut
+PASS  the poster carries the footer too
+PASS  the poster hides every live-only control
+PASS  the poster draws all 32 trajectories
+PASS  no console errors on either route
+
+41/41 interaction assertions pass

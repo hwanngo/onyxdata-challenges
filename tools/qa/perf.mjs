@@ -103,6 +103,14 @@ for (let i = 0; i < 5; i++) {
   // in the DOM - the classic shape of a cross-cutting "fix". So: walk candidates until one
   // click BOTH lands AND moves a rendered number. That is the thing being measured.
   let ok = false;
+  // The cap stays at 16, and the reason is worth recording. 2026/11 opens with a 32-line
+  // spaghetti chart whose paths all overlap, so its first 32 candidates are obscured and this
+  // tool reports NOT MEASURED on a page whose cross-filter works in 1ms. Raising the cap to 48
+  // does fix that case - and makes the FAILURE path take five minutes, because each attempt
+  // carries a 1.2s click timeout and a 2.5s metric-change timeout. A tool that takes five
+  // minutes to tell you it measured nothing is worse than one that tells you in thirty
+  // seconds. The month supplies QA_CLICK_SEL instead; the tool already prints it on success
+  // so the number stays reproducible from the repo.
   for (let k = 0; k < Math.min(els.length, 16) && !ok; k++) {
     const cand = els[(i + k) % els.length];
     try { await cand.click({ timeout: 1200 }); } catch { continue; /* obscured */ }
