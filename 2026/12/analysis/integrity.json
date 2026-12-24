@@ -1,0 +1,228 @@
+{
+ "contract": [
+  {
+   "id": "rows.dim_date",
+   "promise": "dim_date has 1,004 rows",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "rows.dim_location",
+   "promise": "dim_location has 64 rows",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "rows.dim_grade",
+   "promise": "dim_grade has 8 rows",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "rows.dim_job",
+   "promise": "dim_job has 57 rows",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "rows.dim_employee",
+   "promise": "dim_employee has 5,492 rows",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "rows.fact_headcount_monthly",
+   "promise": "fact_headcount_monthly has 94,223 rows",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "rows.fact_recruitment",
+   "promise": "fact_recruitment has 2,921 rows",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "rows.fact_absence",
+   "promise": "fact_absence has 7,260 rows",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "rows.fact_engagement_survey",
+   "promise": "fact_engagement_survey has 4,948 rows",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "key.dim_date",
+   "promise": "dim_date.date is unique",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "key.dim_location",
+   "promise": "dim_location.location_id is unique",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "key.dim_employee",
+   "promise": "dim_employee.employee_id is unique",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "key.fact_headcount_monthly",
+   "promise": "fact_headcount_monthly.snapshot_id is unique",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "key.fact_recruitment",
+   "promise": "fact_recruitment.requisition_id is unique",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "key.fact_absence",
+   "promise": "fact_absence.absence_id is unique",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "key.fact_engagement_survey",
+   "promise": "fact_engagement_survey.response_id is unique",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "grain.headcount",
+   "promise": "One row per colleague per calendar month employed",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "grain.months",
+   "promise": "Every employed month has a row and no unemployed month does",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "grain.leaving_row",
+   "promise": "Every leaver has a leaving row in the month of termination",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "flag.headcount",
+   "promise": "headcount_flag is TRUE when employed on the last day of the month",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "pay.hourly",
+   "promise": "hourly_rate is base_salary_fte / 1,950",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "pay.fte",
+   "promise": "fte is contracted hours / 37.5",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "pay.bands",
+   "promise": "Base salary sits inside the grade band for the pay year",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "reset.min16",
+   "promise": "No part-time store colleague is contracted below 16 hours from April 2025",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "shift.night",
+   "promise": "Night shift exists only at the distribution centres",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "site.opened",
+   "promise": "Nobody is hired at a site before it opened",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "absence.lost",
+   "promise": "working_days_lost is duration x FTE",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "absence.long",
+   "promise": "is_long_term means 20 working days or more",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "absence.employed",
+   "promise": "Absence falls inside employment",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "recruit.days",
+   "promise": "days_to_fill is filled_date minus opened_date",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "recruit.funnel",
+   "promise": "The recruitment funnel only narrows",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "recruit.source",
+   "promise": "The requisition's channel matches the hired colleague's",
+   "violations": 0,
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "manager.null",
+   "promise": "Only the Chief Executive has no line manager",
+   "violations": 0,
+   "verdict": "HOLDS"
+  }
+ ],
+ "evidence": {
+  "reps": 10000.0,
+  "did": -15.925253922261573,
+  "did_lo": -22.248139901180547,
+  "did_hi": -9.818285891537805,
+  "ctl_change_lo": -6.121703475692322,
+  "ctl_change_hi": 3.3198768738531688,
+  "store_response_p": 0.09862239867557418,
+  "store_level_post_p": 2.4869946936263373e-15,
+  "rising_observed": 10.0,
+  "rising_expected": 6.7416,
+  "rising_lo": 2.0,
+  "rising_hi": 12.0,
+  "store_rank_rho": 0.6720020023718726,
+  "pre_quarters_p": 0.45433122426023076,
+  "career_rate_p": 0.04794621957840253,
+  "enps_oct24_rho": -0.29023647170495215,
+  "enps_oct24_p": 0.03686924953299013,
+  "enps_oct24_n": 52.0,
+  "enps_oct25_rho": -0.5261105865560476,
+  "enps_oct25_p": 3.702259568559871e-05,
+  "enps_oct25_n": 55.0,
+  "referral_board_p": 1.9562644412119465e-21,
+  "gap_at_mens_grade_mix": -0.07047216349541781,
+  "g4_gap_p": 0.09812460467464436
+ }
+}

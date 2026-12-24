@@ -1,0 +1,34 @@
+
+=== BASE  (background #ece7f1)
+    token              value        ratio   needs  verdict
+    border-strong      #85788f      3.40:1     3.0  PASS
+    ink                #23152e     14.17:1     4.5  PASS
+    ink-muted          #5c4d67      6.37:1     4.5  PASS
+    ink-inverse        #fbfafd     16.58:1     4.5  PASS  on accent
+    career             #c03a0b      4.48:1     3.0  PASS
+    pay                #0e5a6b      6.41:1     3.0  PASS
+    hours              #2f7f8e      3.80:1     3.0  PASS
+    rest               #7a6e85      3.93:1     3.0  PASS
+    accent             #23152e     14.17:1     3.0  PASS
+    good               #23152e     14.17:1     3.0  PASS
+    bad                #23152e     14.17:1     3.0  PASS
+    warn               #23152e     14.17:1     3.0  PASS
+    accent-weak        #ded6e6     12.20:1     4.5  PASS  ink ON this surface
+
+=== :ROOT[DATA-THEME="DARK"]  (background #17101d)
+    token              value        ratio   needs  verdict
+    border-strong      #93859d      5.39:1     3.0  PASS
+    ink                #f3edf7     16.19:1     4.5  PASS
+    ink-muted          #bfb1c9      9.17:1     4.5  PASS
+    ink-inverse        #17101d     16.19:1     4.5  PASS  on accent
+    career             #ff8a5c      8.01:1     3.0  PASS
+    pay                #8fd3e0     11.13:1     3.0  PASS
+    hours              #4a9cac      5.89:1     3.0  PASS
+    rest               #887b93      4.70:1     3.0  PASS
+    accent             #f3edf7     16.19:1     3.0  PASS
+    good               #f3edf7     16.19:1     3.0  PASS
+    bad                #f3edf7     16.19:1     3.0  PASS
+    warn               #f3edf7     16.19:1     3.0  PASS
+    accent-weak        #33273c     12.21:1     4.5  PASS  ink ON this surface
+
+All pairs clear WCAG 2.1 AA.

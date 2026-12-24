@@ -1,0 +1,28 @@
+PASS  baseline: store turnover before
+PASS  baseline: store turnover after
+PASS  signature: 11 quarters x 3 clickable reasons
+PASS  region strip: 12 regions
+PASS  reason filter applies in 50ms (budget 200ms)
+PASS  reason: turnover counts only career leavers
+PASS  reason: career share is not filtered to 100%
+PASS  reason: the hero still draws its marks
+PASS  reason: the survey panel says it cannot be split
+PASS  clear all restores the baseline
+PASS  drill to West Midlands: turnover matches
+PASS  drill lists all 6 stores in the region
+PASS  drill to one store (Wolverhampton)
+PASS  deep link restores the store view
+PASS  no NaN in a single-store view
+PASS  distribution centres: turnover matches
+PASS  distribution centres: absence average is theirs, not the company's
+PASS  distribution centres: no self-comparison
+PASS  site type and channel combine
+PASS  impossible selection offers a way out
+PASS  arrow key moves along the marks
+PASS  Enter filters from the keyboard
+PASS  method lists every promise
+PASS  Escape closes it and focus returns
+PASS  theme toggle applies
+PASS  no uncaught page errors
+
+All interaction checks pass.

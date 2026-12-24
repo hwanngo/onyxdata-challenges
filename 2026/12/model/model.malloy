@@ -1,0 +1,153 @@
+// Semantic layer - 2026/12 Wealdmere Group people analytics (Gate G4)
+//
+//   1. Turnover is leaving ROWS over month-end headcount ROWS x 1200. Headcount is never a raw sum on
+//      its own: `headcount_months` is named for what it is, and `closing_headcount` fixes one month.
+//   2. Leaver, site, shift, grade and age all come from the same monthly row.
+//   3. Transition is a third reset_period. No measure adds it to Pre or Post.
+//   4. Absence is lost days over available days, in two sources, joined only by a compatible grain.
+//   5. The pay gap is a ratio of two medians at ONE snapshot; the source below is that snapshot.
+
+source: site is duckdb.table('../data/curated/dim_site.parquet') extend { primary_key: site_id }
+source: calendar is duckdb.table('../data/curated/dim_month.parquet') extend { primary_key: month_end_date }
+source: employee is duckdb.table('../data/curated/dim_employee.parquet') extend { primary_key: employee_id }
+
+source: employee_month is duckdb.table('../data/curated/fct_employee_month.parquet') extend {
+  primary_key: snapshot_id
+  join_one: site with site_id
+  join_one: calendar with month_end_date
+  join_one: employee with employee_id
+
+  dimension:
+    in_reset is site.site_type = 'Store'
+    in_comparison is site.site_type = 'Distribution Centre' | 'Contact Centre'
+    site_group is pick 'Stores' when in_reset pick 'Comparison sites' when in_comparison else 'Head Office'
+
+  measure:
+    headcount_months is count() { where: headcount_flag }
+    closing_headcount is count() { where: headcount_flag and month_end_date = @2026-09-30 }
+    vol_leavers is count() { where: is_vol_leaving }
+    turnover is 1200.0 * vol_leavers / nullif(headcount_months, 0)
+    pre_turnover is turnover { where: calendar.reset_period = 'Pre-Reset' }
+    post_turnover is turnover { where: calendar.reset_period = 'Post-Reset' }
+    turnover_change is post_turnover - pre_turnover
+    targeted_leavers is vol_leavers { where: vol_reason = 'Pay' | 'Hours and Scheduling' }
+    career_leavers is vol_leavers { where: vol_reason = 'Career Progression' }
+    career_leaver_pct is 100.0 * career_leavers / nullif(vol_leavers, 0)
+    targeted_turnover is 1200.0 * targeted_leavers / nullif(headcount_months, 0)
+
+  // I1
+  view: reset_effect is {
+    group_by: site_group
+    aggregate: pre_turnover, post_turnover, turnover_change
+    order_by: turnover_change
+  }
+  // I2
+  view: reasons_by_period is {
+    where: in_reset and calendar.reset_period != 'Transition'
+    group_by: calendar.reset_period
+    aggregate: vol_leavers, targeted_turnover, career_leaver_pct
+    order_by: reset_period desc
+    nest: by_reason is {
+      where: is_vol_leaving
+      group_by: vol_reason
+      aggregate: vol_leavers
+      order_by: vol_leavers desc
+    }
+  }
+  view: quarter_trend is {
+    where: in_reset
+    group_by: calendar.quarter_label
+    aggregate: turnover, targeted_turnover
+    calculate: change_on_prior is turnover - lag(turnover)
+    order_by: quarter_label
+  }
+  // I5 drill: region -> store, with rank inside the region
+  view: region_store_drill is {
+    where: in_reset
+    group_by: site.region
+    aggregate: pre_turnover, post_turnover
+    order_by: post_turnover desc
+    nest: stores_in_region is {
+      group_by: site.site_name
+      aggregate: pre_turnover, post_turnover, turnover_change
+      calculate: rank_in_region is rank()
+      order_by: post_turnover desc
+    }
+  }
+  // I7
+  view: age_turnover is {
+    group_by: age_band
+    aggregate: vol_leavers, turnover
+    order_by: age_band
+  }
+  view: headcount_check is { aggregate: closing_headcount }
+}
+
+// ------------------------------------------------------------------ hiring (I6)
+source: hire is employee extend {
+  measure:
+    cohort_hires is count() { where: in_first_year_cohort }
+    cohort_resigned is count() { where: in_first_year_cohort and resigned_first_year }
+    first_year_resignation_pct is 100.0 * cohort_resigned / nullif(cohort_hires, 0)
+  view: first_year_by_source is {
+    where: in_first_year_cohort
+    group_by: recruitment_source
+    aggregate: cohort_hires, first_year_resignation_pct
+    order_by: first_year_resignation_pct
+  }
+}
+source: requisition is duckdb.table('../data/curated/fct_requisition.parquet') extend {
+  primary_key: requisition_id
+  measure:
+    filled is count() { where: days_to_fill is not null }
+    offer_acceptance_pct is 100.0 * offers_accepted.sum() / nullif(offers.sum(), 0)
+  view: acceptance_by_source is {
+    where: recruitment_source != 'Internal'
+    group_by: recruitment_source
+    aggregate: offer_acceptance_pct
+    order_by: offer_acceptance_pct desc
+  }
+}
+// (run_malloy.mjs finds a view's owner on one line, so each SQL source stays on one line.)
+// Malloy has no median aggregate, and a mean of a skewed duration would mislead, so medians are taken in SQL
+// at the one grain each question needs. Nothing here can be re-aggregated.
+source: fill_time is duckdb.sql("""SELECT job_family, count(days_to_fill) AS filled, median(days_to_fill) AS median_days FROM '../data/curated/fct_requisition.parquet' WHERE recruitment_source <> 'Internal' GROUP BY 1""") extend {
+  view: time_to_fill is { select: job_family, filled, median_days order_by: median_days }
+}
+
+// ------------------------------------------------------------------ absence (I8): both sides at site x shift x month
+source: absence_rate is duckdb.sql("""WITH a AS (SELECT site_id, shift, month_end_date, sum(working_days_lost) lost FROM '../data/curated/fct_absence.parquet' GROUP BY ALL), b AS (SELECT site_id, shift, month_end_date, sum(available_working_days) avail FROM '../data/curated/fct_employee_month.parquet' GROUP BY ALL) SELECT b.*, coalesce(lost, 0) AS lost FROM b LEFT JOIN a USING (site_id, shift, month_end_date)""") extend {
+  join_one: site with site_id
+  join_one: calendar with month_end_date
+  measure:
+    absence_pct is 100.0 * lost.sum() / nullif(avail.sum(), 0)
+  view: absence_by_group is {
+    group_by: site.site_type, shift
+    aggregate: absence_pct
+    order_by: absence_pct desc
+    nest: by_quarter is { group_by: calendar.quarter_of_year aggregate: absence_pct order_by: quarter_of_year }
+  }
+}
+
+// ------------------------------------------------------------------ pay gap (I9): one snapshot only
+source: pay_snapshot is duckdb.sql("""SELECT coalesce(grade_id::VARCHAR, 'All') AS grade, count(*) FILTER (gender = 'Female') AS women, count(*) FILTER (gender = 'Male') AS men, median(hourly_rate) FILTER (gender = 'Male') AS median_men, median(hourly_rate) FILTER (gender = 'Female') AS median_women FROM '../data/curated/fct_employee_month.parquet' JOIN '../data/curated/dim_employee.parquet' USING (employee_id) WHERE month_end_date = DATE '2026-04-30' AND headcount_flag GROUP BY ROLLUP (grade_id)""") extend {
+  dimension: gap_pct is 100.0 * (median_men - median_women) / median_men
+  view: pay_gap is { select: grade, women, men, median_men, median_women, gap_pct order_by: grade }
+}
+
+// ------------------------------------------------------------------ survey (I10): anonymous, site is the finest grain
+source: survey is duckdb.table('../data/curated/fct_survey.parquet') extend {
+  primary_key: response_id
+  join_one: site with site_id
+  measure:
+    responses is count()
+    enps is 100.0 * (count() { where: enps_score >= 9 } - count() { where: enps_score <= 6 }) / count()
+    career_score is q_career.avg()
+    rota_score is q_rota_hours.avg()
+    pay_score is q_fair_pay.avg()
+  view: enps_by_wave is {
+    group_by: site.site_type, wave_close_date
+    aggregate: responses, enps, career_score, rota_score, pay_score
+    order_by: site_type, wave_close_date
+  }
+}

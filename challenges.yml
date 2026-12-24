@@ -4,10 +4,10 @@
 # Era 1 = Playground-only, gated, no brief. Era 2 = full challenge page, ungated.
 
 meta:
-  verified_on: 2026-11-27
-  total: 69   # recounted 2026-11-27; era2_count had been stale by one since 2026/10 was registered
+  verified_on: 2026-12-24
+  total: 70
   era1_count: 52
-  era2_count: 17
+  era2_count: 18
   playground_index: https://datadna.onyxdata.co.uk/playground/
   challenge_index: https://datadna.onyxdata.co.uk/challenges/
   work_order: era2_oldest_first_then_era1_backfill
@@ -564,6 +564,28 @@ challenges:
       1.7-2.2s cold load, 1ms max interaction, exact 2560x1440 fit, four CVD/greyscale renders.
       Post-deadline practice work. Not deployed.
     self_scores: {judge_34: 30, ai_storytelling: 5, ai_design: 4, ai_technical: 5, ai_insights: 5, ai_b_accessibility: 5}
+    scores: {judge_34: null, ai_storytelling: null, ai_design: null, ai_technical: null, ai_insights: null}
+
+  - folder: "2026/12"
+    era: 2
+    title: "December 2026 DataDNA - Wealdmere Group People Analytics"
+    playground_url: "https://datadna.onyxdata.co.uk/playground/2026-12-december-2026-datadna-wealdmere-group-people-analytics-challenge/"
+    challenge_url: "https://datadna.onyxdata.co.uk/challenges/december-2026-datadna-wealdmere-group-people-analytics-challenge/"
+    dataset_url: "https://datadna.onyxdata.co.uk/wp-content/uploads/2026/11/DataDNA-2026-12-Wealdmere-People-Analytics.zip"
+    dataset_folder: "DataDNA-2026-12-Wealdmere-People-Analytics"
+    formats: [CSV, MD]   # verified from the ZIP at G1: 9 CSV tables, README.md, CHALLENGE_BRIEF.md, docs/DATA_DICTIONARY.md
+    status: done
+    sha256: "49a18c3d81b4da03b6c31dd8385071ca6a6173554c4302bdd89f943afb3a8775"
+    notes: |
+      Registered 2026-12-24 as post-deadline practice work (deadline was 2026-12-15). No reissue notice on the page.
+      The page publishes its own five judging criteria and requires the synthetic-data footer; see brief.md.
+      The source has no leaver flag: turnover comes from matching termination month to the monthly snapshot.
+    summary: >-
+      The Reset cut leaving over pay and hours. It didn't touch career. Store voluntary turnover fell from 41.8 to 24.4
+      per 100 a year, -15.9 against comparison sites (95% interval -22.2 to -9.8). Pay and hours are 90% of the fall;
+      career went from 14% to 30% of store leavers and is now the top reason. Full-timers fell as much as part-timers.
+      Ten of 60 stores rose, about what chance gives. The pay gap is grade mix: 6.3% overall, near zero at men's mix.
+      33 of 33 documented promises hold.
     scores: {judge_34: null, ai_storytelling: null, ai_design: null, ai_technical: null, ai_insights: null}
 
   # ---------- ERA 1 (gated; see docs/DATA_ACCESS.md before attempting) ----------

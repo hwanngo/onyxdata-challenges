@@ -1,0 +1,40 @@
+metric                                           rendered         recomputed  
+--------------------------------------------------------------------------------
+absence.company                                    2.7131             2.7131  ok
+ft.fall                                           43.0031            43.0031  ok
+gap.mix                                           -0.0705            -0.0705  ok
+gap.now                                            6.2720             6.2720  ok
+kpi.career_post                                   30.3085            30.3085  ok
+kpi.career_pre                                    13.9762            13.9762  ok
+kpi.did                                          -15.9253           -15.9253  ok
+kpi.did_hi                                        -9.8183            -9.8183  ok
+kpi.did_lo                                       -22.2481           -22.2481  ok
+kpi.first_year                                    52.3831            52.3831  ok
+kpi.post                                          24.4274            24.4274  ok
+kpi.pre                                           41.8073            41.8073  ok
+kpi.targeted                                      89.9559            89.9559  ok
+promo.n_post                                      20.0000            20.0000  ok
+promo.n_pre                                       23.0000            23.0000  ok
+promo.post                                         1.1585             1.1585  ok
+promo.pre                                          1.4625             1.4625  ok
+pt.fall                                           40.6615            40.6615  ok
+rec.board_fy                                      53.6585            53.6585  ok
+rec.board_hires                                  697.0000           697.0000  ok
+rec.career_early                                  56.8862            56.8862  ok
+rec.cc_rota                                        2.6772             2.6772  ok
+rec.cc_targeted                                    9.9268             9.9268  ok
+rec.day                                            2.7817             2.7817  ok
+rec.gap_after                                      5.1852             5.1852  ok
+rec.gap_before                                     7.1542             7.1542  ok
+rec.gap_next                                       6.2720             6.2720  ok
+rec.night                                          5.8033             5.8033  ok
+rec.night_q4                                       7.0269             7.0269  ok
+rec.ref_fy                                        20.6642            20.6642  ok
+rec.ref_hires                                    271.0000           271.0000  ok
+rec.store_rota                                     2.9085             2.9085  ok
+rise.expected                                      6.7416             6.7416  ok
+rise.observed                                     10.0000            10.0000  ok
+--------------------------------------------------------------------------------
+Specified but not rendered (7): career.first, career.last, enps.first, enps.last, enps.n, enps.rho, fill.tech_n
+
+All 34 rendered metrics reconcile.

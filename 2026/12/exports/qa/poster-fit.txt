@@ -1,0 +1,13 @@
+poster root 2560x1440  (scroll 2560x1440)
+body scroll 2560x1440
+
+direct children:
+  main.poster-sheet                  h= 1440  bottom=1440
+
+note - content growing into its own padding (not clipped, nothing lost):
+  section.panel.p-hero               6px into padding
+  section.panel.p-stores             4px into padding
+  section.panel.p-hiring             4px into padding
+  section.panel.p-pay                2px into padding
+
+FITS. 0px of vertical slack, 0px horizontal.

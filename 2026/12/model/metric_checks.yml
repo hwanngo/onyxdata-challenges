@@ -1,0 +1,82 @@
+# G7 verification spec: every number the UI renders and the SQL that reproduces it from Parquet.
+# DuckDB over the monthly fact is a different engine, grain and code path from app/src/data.ts, which
+# rebuilds months from one record per colleague. Tolerance 1e-6 relative.
+# dim_evidence rows are resampling or rank statistics computed once in analysis/integrity.py.
+metrics:
+  kpi.pre: |
+    SELECT 1200.0 * count(*) FILTER (is_vol_leaving) / count(*) FILTER (headcount_flag) FROM fct_employee_month
+    JOIN dim_month USING (month_end_date) JOIN dim_site USING (site_id) WHERE site_type = 'Store' AND reset_period = 'Pre-Reset'
+  kpi.post: |
+    SELECT 1200.0 * count(*) FILTER (is_vol_leaving) / count(*) FILTER (headcount_flag) FROM fct_employee_month
+    JOIN dim_month USING (month_end_date) JOIN dim_site USING (site_id) WHERE site_type = 'Store' AND reset_period = 'Post-Reset'
+  kpi.did: |
+    WITH r AS (SELECT site_type = 'Store' AS s, reset_period AS p,
+        1200.0 * count(*) FILTER (is_vol_leaving) / count(*) FILTER (headcount_flag) AS v
+      FROM fct_employee_month JOIN dim_month USING (month_end_date) JOIN dim_site USING (site_id)
+      WHERE site_type <> 'Head Office' GROUP BY ALL)
+    SELECT sum(v * (CASE WHEN p = 'Post-Reset' THEN 1 ELSE -1 END) * (CASE WHEN s THEN 1 ELSE -1 END)) FROM r WHERE p <> 'Transition'
+  kpi.did_lo: SELECT value FROM dim_evidence WHERE stat = 'did_lo'
+  kpi.did_hi: SELECT value FROM dim_evidence WHERE stat = 'did_hi'
+  kpi.targeted: |
+    WITH r AS (SELECT reset_period AS p, count(*) FILTER (headcount_flag) AS n, count(*) FILTER (is_vol_leaving) AS k,
+        count(*) FILTER (vol_reason IN ('Pay', 'Hours and Scheduling')) AS t
+      FROM fct_employee_month JOIN dim_month USING (month_end_date) JOIN dim_site USING (site_id) WHERE site_type = 'Store' GROUP BY 1),
+      a AS (SELECT * FROM r WHERE p = 'Pre-Reset'), b AS (SELECT * FROM r WHERE p = 'Post-Reset')
+    SELECT 100.0 * (a.t / a.n - b.t / b.n) / (a.k / a.n - b.k / b.n) FROM a, b
+  kpi.career_pre: |
+    SELECT 100.0 * count(*) FILTER (vol_reason = 'Career Progression') / count(*) FROM fct_employee_month JOIN dim_month USING (month_end_date)
+    JOIN dim_site USING (site_id) WHERE is_vol_leaving AND site_type = 'Store' AND reset_period = 'Pre-Reset'
+  kpi.career_post: |
+    SELECT 100.0 * count(*) FILTER (vol_reason = 'Career Progression') / count(*) FROM fct_employee_month JOIN dim_month USING (month_end_date)
+    JOIN dim_site USING (site_id) WHERE is_vol_leaving AND site_type = 'Store' AND reset_period = 'Post-Reset'
+  kpi.first_year: SELECT 100.0 * count(*) FILTER (days_employed < 365) / count(*) FROM dim_employee WHERE leaver_type = 'Voluntary'
+
+  ft.fall: |
+    WITH r AS (SELECT reset_period p, count(*) FILTER (is_vol_leaving) / count(*) FILTER (headcount_flag) v FROM fct_employee_month
+      JOIN dim_month USING (month_end_date) JOIN dim_site USING (site_id) JOIN dim_employee USING (employee_id)
+      WHERE site_type = 'Store' AND contract_type = 'Full Time' GROUP BY 1)
+    SELECT 100 * (1 - (SELECT v FROM r WHERE p = 'Post-Reset') / (SELECT v FROM r WHERE p = 'Pre-Reset'))
+  pt.fall: |
+    WITH r AS (SELECT reset_period p, count(*) FILTER (is_vol_leaving) / count(*) FILTER (headcount_flag) v FROM fct_employee_month
+      JOIN dim_month USING (month_end_date) JOIN dim_site USING (site_id) JOIN dim_employee USING (employee_id)
+      WHERE site_type = 'Store' AND contract_type = 'Part Time' GROUP BY 1)
+    SELECT 100 * (1 - (SELECT v FROM r WHERE p = 'Post-Reset') / (SELECT v FROM r WHERE p = 'Pre-Reset'))
+  promo.n_pre: SELECT count(*) FROM fct_employee_month JOIN dim_site USING (site_id) WHERE site_type = 'Store' AND prior_grade_id = 1 AND grade_id > 1 AND month_end_date <= DATE '2025-03-31'
+  promo.n_post: SELECT count(*) FROM fct_employee_month JOIN dim_site USING (site_id) WHERE site_type = 'Store' AND prior_grade_id = 1 AND grade_id > 1 AND month_end_date >= DATE '2025-07-31'
+  promo.pre: SELECT 1200.0 * count(*) FILTER (grade_id > 1) / count(*) FROM fct_employee_month JOIN dim_site USING (site_id) WHERE site_type = 'Store' AND prior_grade_id = 1 AND month_end_date <= DATE '2025-03-31'
+  promo.post: SELECT 1200.0 * count(*) FILTER (grade_id > 1) / count(*) FROM fct_employee_month JOIN dim_site USING (site_id) WHERE site_type = 'Store' AND prior_grade_id = 1 AND month_end_date >= DATE '2025-07-31'
+  rise.observed: |
+    SELECT count(*) FROM (SELECT site_id, count(*) FILTER (is_vol_leaving AND reset_period = 'Pre-Reset') / count(*) FILTER (headcount_flag AND reset_period = 'Pre-Reset') a,
+      count(*) FILTER (is_vol_leaving AND reset_period = 'Post-Reset') / count(*) FILTER (headcount_flag AND reset_period = 'Post-Reset') b
+      FROM fct_employee_month JOIN dim_month USING (month_end_date) JOIN dim_site USING (site_id) WHERE site_type = 'Store' GROUP BY 1) WHERE b > a
+  rise.expected: SELECT value FROM dim_evidence WHERE stat = 'rising_expected'
+
+  absence.company: SELECT 100.0 * (SELECT sum(working_days_lost) FROM fct_absence) / (SELECT sum(available_working_days) FROM fct_employee_month)
+  gap.now: |
+    SELECT 100 * (median(hourly_rate) FILTER (gender = 'Male') - median(hourly_rate) FILTER (gender = 'Female')) / median(hourly_rate) FILTER (gender = 'Male')
+    FROM fct_employee_month JOIN dim_employee USING (employee_id) WHERE headcount_flag AND month_end_date = DATE '2026-04-30'
+  gap.mix: SELECT value FROM dim_evidence WHERE stat = 'gap_at_mens_grade_mix'
+  enps.first: SELECT 100.0 * (count(*) FILTER (enps_score >= 9) - count(*) FILTER (enps_score <= 6)) / count(*) FROM fct_survey JOIN dim_site USING (site_id) WHERE site_type = 'Store' AND survey_wave = 'October 2024'
+  enps.last: SELECT 100.0 * (count(*) FILTER (enps_score >= 9) - count(*) FILTER (enps_score <= 6)) / count(*) FROM fct_survey JOIN dim_site USING (site_id) WHERE site_type = 'Store' AND survey_wave = 'June 2026'
+  career.first: SELECT avg(q_career) FROM fct_survey JOIN dim_site USING (site_id) WHERE site_type = 'Store' AND survey_wave = 'October 2024'
+  career.last: SELECT avg(q_career) FROM fct_survey JOIN dim_site USING (site_id) WHERE site_type = 'Store' AND survey_wave = 'June 2026'
+  enps.rho: SELECT value FROM dim_evidence WHERE stat = 'enps_oct25_rho'
+  enps.n: SELECT count(*) FROM (SELECT site_id FROM fct_survey JOIN dim_site USING (site_id) WHERE site_type = 'Store' AND survey_wave = 'October 2025' GROUP BY 1 HAVING count(*) >= 10)
+  fill.tech_n: SELECT count(days_to_fill) FROM fct_requisition WHERE job_family = 'Technology' AND recruitment_source <> 'Internal'
+
+  rec.cc_targeted: SELECT 1200.0 * count(*) FILTER (vol_reason IN ('Pay', 'Hours and Scheduling')) / count(*) FILTER (headcount_flag) FROM fct_employee_month JOIN dim_month USING (month_end_date) JOIN dim_site USING (site_id) WHERE site_type = 'Contact Centre' AND reset_period = 'Post-Reset'
+  rec.cc_rota: SELECT avg(q_rota_hours) FROM fct_survey JOIN dim_site USING (site_id) WHERE site_type = 'Contact Centre' AND survey_wave = 'June 2026'
+  rec.store_rota: SELECT avg(q_rota_hours) FROM fct_survey JOIN dim_site USING (site_id) WHERE site_type = 'Store' AND survey_wave = 'October 2024'
+  rec.career_early: |
+    SELECT 100.0 * count(*) FILTER (days_employed < 365) / count(*) FROM fct_employee_month JOIN dim_employee USING (employee_id)
+    JOIN dim_site USING (site_id) WHERE vol_reason = 'Career Progression' AND site_type = 'Store' AND month_end_date >= DATE '2025-07-31'
+  rec.board_hires: SELECT count(*) FROM dim_employee WHERE in_first_year_cohort AND recruitment_source = 'Job Board'
+  rec.ref_hires: SELECT count(*) FROM dim_employee WHERE in_first_year_cohort AND recruitment_source = 'Employee Referral'
+  rec.board_fy: SELECT 100.0 * avg(resigned_first_year::INT) FROM dim_employee WHERE in_first_year_cohort AND recruitment_source = 'Job Board'
+  rec.ref_fy: SELECT 100.0 * avg(resigned_first_year::INT) FROM dim_employee WHERE in_first_year_cohort AND recruitment_source = 'Employee Referral'
+  rec.night: SELECT 100.0 * (SELECT sum(working_days_lost) FROM fct_absence WHERE shift = 'Night') / (SELECT sum(available_working_days) FROM fct_employee_month WHERE shift = 'Night')
+  rec.day: SELECT 100.0 * (SELECT sum(working_days_lost) FROM fct_absence JOIN dim_site USING (site_id) WHERE shift = 'Day' AND site_type = 'Distribution Centre') / (SELECT sum(available_working_days) FROM fct_employee_month JOIN dim_site USING (site_id) WHERE shift = 'Day' AND site_type = 'Distribution Centre')
+  rec.night_q4: SELECT 100.0 * (SELECT sum(working_days_lost) FROM fct_absence WHERE shift = 'Night' AND quarter(start_date) = 4) / (SELECT sum(available_working_days) FROM fct_employee_month WHERE shift = 'Night' AND quarter(month_end_date) = 4)
+  rec.gap_before: SELECT 100 * (median(hourly_rate) FILTER (gender = 'Male') - median(hourly_rate) FILTER (gender = 'Female')) / median(hourly_rate) FILTER (gender = 'Male') FROM fct_employee_month JOIN dim_employee USING (employee_id) WHERE headcount_flag AND month_end_date = DATE '2025-03-31'
+  rec.gap_after: SELECT 100 * (median(hourly_rate) FILTER (gender = 'Male') - median(hourly_rate) FILTER (gender = 'Female')) / median(hourly_rate) FILTER (gender = 'Male') FROM fct_employee_month JOIN dim_employee USING (employee_id) WHERE headcount_flag AND month_end_date = DATE '2025-04-30'
+  rec.gap_next: SELECT 100 * (median(hourly_rate) FILTER (gender = 'Male') - median(hourly_rate) FILTER (gender = 'Female')) / median(hourly_rate) FILTER (gender = 'Male') FROM fct_employee_month JOIN dim_employee USING (employee_id) WHERE headcount_flag AND month_end_date = DATE '2026-04-30'
